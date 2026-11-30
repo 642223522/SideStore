@@ -48,8 +48,11 @@ final class TabBarController: UITabBarController
         let sourcesNavigationController = self.viewControllers![Tab.sources.rawValue] as! UINavigationController
         self.sourcesViewController = sourcesNavigationController.viewControllers.first as? SourcesViewController
 
-        // zh-hans mod: remove the Sources tab entirely (tab indices after removal: news 0, browse 1, myApps 2, settings 3)
-        self.viewControllers = self.viewControllers?.filter { $0 !== sourcesNavigationController }
+        let newsViewController = self.viewControllers![Tab.news.rawValue]
+
+        // zh-hans mod: remove News, Sources and Browse tabs; keep only My Apps and Settings
+        // (tab indices after removal: myApps 0, settings 1)
+        self.viewControllers = self.viewControllers?.filter { $0 !== sourcesNavigationController && $0 !== newsViewController && $0 !== browseNavigationController }
     }
     
     override func viewDidAppear(_ animated: Bool)
@@ -104,13 +107,13 @@ private extension TabBarController
 {
     @objc func importApp(_ notification: Notification)
     {
-        // zh-hans mod: myApps index is 2 after Sources tab removal (was 3)
-        self.selectedIndex = Tab.myApps.rawValue - 1
+        // zh-hans mod: myApps index is 0 after News/Sources/Browse removal (was 3)
+        self.selectedIndex = Tab.myApps.rawValue - 3
     }
 
     @objc func openErrorLog(_ notification: Notification)
     {
-        // zh-hans mod: settings index is 3 after Sources tab removal (was 4)
-        self.selectedIndex = Tab.settings.rawValue - 1
+        // zh-hans mod: settings index is 1 after News/Sources/Browse removal (was 4)
+        self.selectedIndex = Tab.settings.rawValue - 3
     }
 }
