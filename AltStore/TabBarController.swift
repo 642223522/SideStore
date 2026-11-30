@@ -37,16 +37,19 @@ final class TabBarController: UITabBarController
         NotificationCenter.default.addObserver(self, selector: #selector(TabBarController.openErrorLog(_:)), name: ToastView.openErrorLogNotification, object: nil)
     }
     
-    override func viewDidLoad() 
+    override func viewDidLoad()
     {
         super.viewDidLoad()
         debugLog("[TabBarController] viewDidLoad()")
-        
+
         let browseNavigationController = self.viewControllers![Tab.browse.rawValue] as! UINavigationController
         browseNavigationController.tabBarItem.image = UIImage(systemName: "bag")
-        
+
         let sourcesNavigationController = self.viewControllers![Tab.sources.rawValue] as! UINavigationController
         self.sourcesViewController = sourcesNavigationController.viewControllers.first as? SourcesViewController
+
+        // zh-hans mod: remove the Sources tab entirely (tab indices after removal: news 0, browse 1, myApps 2, settings 3)
+        self.viewControllers = self.viewControllers?.filter { $0 !== sourcesNavigationController }
     }
     
     override func viewDidAppear(_ animated: Bool)
@@ -91,8 +94,9 @@ extension TabBarController
         {
             self.sourcesViewController?.deepLinkSourceURL = sourceURL
         }
-        
-        self.selectedIndex = Tab.sources.rawValue
+
+        // zh-hans mod: Sources tab removed; ignore add-source deep links
+        return
     }
 }
 
@@ -100,11 +104,13 @@ private extension TabBarController
 {
     @objc func importApp(_ notification: Notification)
     {
-        self.selectedIndex = Tab.myApps.rawValue
+        // zh-hans mod: myApps index is 2 after Sources tab removal (was 3)
+        self.selectedIndex = Tab.myApps.rawValue - 1
     }
 
     @objc func openErrorLog(_ notification: Notification)
     {
-        self.selectedIndex = Tab.settings.rawValue
+        // zh-hans mod: settings index is 3 after Sources tab removal (was 4)
+        self.selectedIndex = Tab.settings.rawValue - 1
     }
 }

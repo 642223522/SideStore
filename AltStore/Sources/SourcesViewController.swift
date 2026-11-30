@@ -71,8 +71,8 @@ final class SourcesViewController: UICollectionViewController
         
         self.placeholderView = PlaceholderView(frame: .zero)
         self.placeholderView.translatesAutoresizingMaskIntoConstraints = false
-        self.placeholderView.textLabel.text = NSLocalizedString("Add More Sources!", comment: "")
-        self.placeholderView.detailTextLabel.text = NSLocalizedString("Sources determine what apps are available in SideStore. The more sources you add, the better your SideStore experience will be.\n\nDon’t know where to start? Try adding one of our Recommended Sources!", comment: "")
+        self.placeholderView.textLabel.text = NSLocalizedString("Add More Sources!", value: "添加更多源！", comment: "")
+        self.placeholderView.detailTextLabel.text = NSLocalizedString("Sources determine what apps are available in SideStore. The more sources you add, the better your SideStore experience will be.\n\nDon’t know where to start? Try adding one of our Recommended Sources!", value: "源决定了 SideStore 中可用的应用。添加的源越多，SideStore 的体验就越好。\\n\\n不知道从何开始？试着添加一个我们的推荐源！", comment: "")
         self.placeholderView.detailTextLabel.textAlignment = .natural
         backgroundView.addSubview(self.placeholderView)
         
@@ -81,7 +81,7 @@ final class SourcesViewController: UICollectionViewController
         self.placeholderView.detailTextLabel.font = UIFont.preferredFont(forTextStyle: .body)
         self.placeholderView.detailTextLabel.textAlignment = .natural
         
-        self.placeholderViewButton = UIButton(type: .system, primaryAction: UIAction(title: NSLocalizedString("View Recommended Sources", comment: "")) { [weak self] _ in
+        self.placeholderViewButton = UIButton(type: .system, primaryAction: UIAction(title: NSLocalizedString("View Recommended Sources", value: "查看推荐源", comment: "")) { [weak self] _ in
             self?.performSegue(withIdentifier: "addSource", sender: nil)
         })
         self.placeholderViewButton.titleLabel?.font = UIFont.preferredFont(forTextStyle: .body)
@@ -157,7 +157,7 @@ private extension SourcesViewController
                 // Prevent users from removing AltStore source.
                 
                 let removeAction = UIContextualAction(style: .destructive,
-                                                      title: NSLocalizedString("Remove", comment: "")) { _, _, completion in
+                                                      title: NSLocalizedString("Remove", value: "移除", comment: "")) { _, _, completion in
                     self.remove(source, completionHandler: completion)
                 }
                 removeAction.image = UIImage(systemName: "trash.fill")
@@ -168,7 +168,7 @@ private extension SourcesViewController
             if let error = source.error
             {
                 let viewErrorAction = UIContextualAction(style: .normal,
-                                                         title: NSLocalizedString("View Error", comment: "")) { _, _, completion in
+                                                         title: NSLocalizedString("View Error", value: "查看错误", comment: "")) { _, _, completion in
                     self.present(error)
                     completion(true)
                 }
@@ -271,10 +271,10 @@ private extension SourcesViewController
             }
             else
             {
-                dateText = NSLocalizedString("Never", comment: "")
+                dateText = NSLocalizedString("Never", value: "从不", comment: "")
             }
                             
-            let text = String(format: NSLocalizedString("Last Updated: %@", comment: ""), dateText)
+            let text = String(format: NSLocalizedString("Last Updated: %@", value: "上次更新：%@", comment: ""), dateText)
             cell.bannerView.subtitleLabel.text = text
             cell.bannerView.subtitleLabel.numberOfLines = 1
             
@@ -352,12 +352,12 @@ private extension SourcesViewController
                     case .failure(let error) where error is CancellationError: break
                         
                     case .failure(var error as SourceError):
-                        let title = String(format: NSLocalizedString("“%@” could not be added to SideStore.", comment: ""), error.$source.name)
+                        let title = String(format: NSLocalizedString("“%@” could not be added to SideStore.", value: "无法将“%@”添加到 SideStore。", comment: ""), error.$source.name)
                         error.errorTitle = title
                         self.present(error)
                         
                     case .failure(let error as NSError):
-                        self.present(error.withLocalizedTitle(NSLocalizedString("Unable to Add Source", comment: "")))
+                        self.present(error.withLocalizedTitle(NSLocalizedString("Unable to Add Source", value: "无法添加源", comment: "")))
                     }
                     
                     self.navigationItem.leftBarButtonItem?.isIndicatingActivity = false
@@ -445,8 +445,8 @@ private extension SourcesViewController
         guard let app = notification.object as? StoreApp else { return }
         self._installingApp = app
         
-        let text = String(format: NSLocalizedString("Downloading %@…", comment: ""), app.name)        
-        let toastView = ToastView(text: text, detailText: NSLocalizedString("Tap to view progress.", comment: ""))
+        let text = String(format: NSLocalizedString("Downloading %@…", value: "正在下载 %@…", comment: ""), app.name)        
+        let toastView = ToastView(text: text, detailText: NSLocalizedString("Tap to view progress.", value: "点按查看进度。", comment: ""))
         toastView.addTarget(self, action: #selector(SourcesViewController.showAppDetail), for: .touchUpInside)
         toastView.show(in: self)
     }

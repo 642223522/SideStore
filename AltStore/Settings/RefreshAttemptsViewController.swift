@@ -53,19 +53,19 @@ private extension RefreshAttemptsViewController
             
             if attempt.isSuccess
             {
-                cell.successLabel.text = NSLocalizedString("Success", comment: "")
+                cell.successLabel.text = NSLocalizedString("Success", value: "成功", comment: "")
                 cell.successLabel.textColor = .refreshGreen
             }
             else
             {
-                cell.successLabel.text = NSLocalizedString("Failure", comment: "")
+                cell.successLabel.text = NSLocalizedString("Failure", value: "失败", comment: "")
                 cell.successLabel.textColor = .refreshRed
             }
         }
         
         let placeholderView = PlaceholderView()
-        placeholderView.textLabel.text = NSLocalizedString("No Refresh Attempts", comment: "")
-        placeholderView.detailTextLabel.text = NSLocalizedString("The more you use SideStore, the more often iOS will allow it to refresh apps in the background.", comment: "")
+        placeholderView.textLabel.text = NSLocalizedString("No Refresh Attempts", value: "暂无刷新记录", comment: "")
+        placeholderView.detailTextLabel.text = NSLocalizedString("The more you use SideStore, the more often iOS will allow it to refresh apps in the background.", value: "你越常使用 SideStore，iOS 就越常允许它在后台刷新应用。", comment: "")
         dataSource.placeholderView = placeholderView
         
         return dataSource

@@ -28,7 +28,7 @@ class ErrorDetailsViewController: UIViewController
         }
         else
         {
-            self.title = NSLocalizedString("Error Details", comment: "")
+            self.title = NSLocalizedString("Error Details", value: "错误详情", comment: "")
         }
 
         self.navigationController?.navigationBar.tintColor = .altPrimary

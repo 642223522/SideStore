@@ -120,16 +120,16 @@ public extension LoggedError
         guard let operation = self.operation else { return nil }
         switch operation
         {
-        case .install: return String(format: NSLocalizedString("Install %@ Failed", comment: ""), self.appName)
-        case .resign: return String(format: NSLocalizedString("Resign %@ Failed", comment: ""), self.appName)
-        case .update: return String(format: NSLocalizedString("Update %@ Failed", comment: ""), self.appName)
-        case .refresh: return String(format: NSLocalizedString("Refresh %@ Failed", comment: ""), self.appName)
-        case .activate: return String(format: NSLocalizedString("Activate %@ Failed", comment: ""), self.appName)
-        case .deactivate: return String(format: NSLocalizedString("Deactivate %@ Failed", comment: ""), self.appName)
-        case .backup: return String(format: NSLocalizedString("Backup %@ Failed", comment: ""), self.appName)
-        case .restore: return String(format: NSLocalizedString("Restore %@ Failed", comment: ""), self.appName)
-        case .remove: return String(format: NSLocalizedString("Remove %@ Failed", comment: ""), self.appName)
-        case .enableJIT: return String(format: NSLocalizedString("Enable JIT for %@ Failed", comment: ""), self.appName)
+        case .install: return String(format: NSLocalizedString("Install %@ Failed", value: "安装 %@ 失败", comment: ""), self.appName)
+        case .resign: return String(format: NSLocalizedString("Resign %@ Failed", value: "重新签名 %@ 失败", comment: ""), self.appName)
+        case .update: return String(format: NSLocalizedString("Update %@ Failed", value: "更新 %@ 失败", comment: ""), self.appName)
+        case .refresh: return String(format: NSLocalizedString("Refresh %@ Failed", value: "刷新 %@ 失败", comment: ""), self.appName)
+        case .activate: return String(format: NSLocalizedString("Activate %@ Failed", value: "启用 %@ 失败", comment: ""), self.appName)
+        case .deactivate: return String(format: NSLocalizedString("Deactivate %@ Failed", value: "停用 %@ 失败", comment: ""), self.appName)
+        case .backup: return String(format: NSLocalizedString("Backup %@ Failed", value: "备份 %@ 失败", comment: ""), self.appName)
+        case .restore: return String(format: NSLocalizedString("Restore %@ Failed", value: "恢复 %@ 失败", comment: ""), self.appName)
+        case .remove: return String(format: NSLocalizedString("Remove %@ Failed", value: "移除 %@ 失败", comment: ""), self.appName)
+        case .enableJIT: return String(format: NSLocalizedString("Enable JIT for %@ Failed", value: "为 %@ 开启 JIT 失败", comment: ""), self.appName)
         }
     }
 }

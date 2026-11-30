@@ -22,13 +22,13 @@ public extension OSLogEntryLog.Level
     var localizedName: String {
         switch self
         {
-        case .undefined: return NSLocalizedString("Undefined", comment: "")
-        case .debug: return NSLocalizedString("Debug", comment: "")
-        case .info: return NSLocalizedString("Info", comment: "")
-        case .notice: return NSLocalizedString("Notice", comment: "")
-        case .error: return NSLocalizedString("Error", comment: "")
-        case .fault: return NSLocalizedString("Fault", comment: "")
-        @unknown default: return NSLocalizedString("Unknown", comment: "")
+        case .undefined: return NSLocalizedString("Undefined", value: "未定义", comment: "")
+        case .debug: return NSLocalizedString("Debug", value: "调试", comment: "")
+        case .info: return NSLocalizedString("Info", value: "信息", comment: "")
+        case .notice: return NSLocalizedString("Notice", value: "提示", comment: "")
+        case .error: return NSLocalizedString("Error", value: "错误", comment: "")
+        case .fault: return NSLocalizedString("Fault", value: "故障", comment: "")
+        @unknown default: return NSLocalizedString("Unknown", value: "未知", comment: "")
         }
     }
 }

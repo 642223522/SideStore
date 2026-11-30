@@ -40,8 +40,8 @@ public extension Date
         
         switch numberOfDays
         {
-        case 0: return NSLocalizedString("Today", comment: "")
-        case 1: return NSLocalizedString("Yesterday", comment: "")
+        case 0: return NSLocalizedString("Today", value: "今天", comment: "")
+        case 1: return NSLocalizedString("Yesterday", value: "昨天", comment: "")
         default: return dateFormatter.string(from: date)
         }
     }

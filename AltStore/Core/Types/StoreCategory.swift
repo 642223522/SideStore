@@ -23,14 +23,14 @@ public enum StoreCategory: String, CaseIterable
     public var localizedName: String {
         switch self
         {
-        case .developer: NSLocalizedString("Developer", comment: "")
-        case .entertainment: NSLocalizedString("Entertainment", comment: "")
-        case .games: NSLocalizedString("Games", comment: "")
-        case .lifestyle: NSLocalizedString("Lifestyle", comment: "")
-        case .photoAndVideo: NSLocalizedString("Photo & Video", comment: "")
-        case .social: NSLocalizedString("Social", comment: "")
-        case .utilities: NSLocalizedString("Utilities", comment: "")
-        case .other: NSLocalizedString("Other", comment: "")
+        case .developer: NSLocalizedString("Developer", value: "开发者", comment: "")
+        case .entertainment: NSLocalizedString("Entertainment", value: "娱乐", comment: "")
+        case .games: NSLocalizedString("Games", value: "游戏", comment: "")
+        case .lifestyle: NSLocalizedString("Lifestyle", value: "生活", comment: "")
+        case .photoAndVideo: NSLocalizedString("Photo & Video", value: "照片与视频", comment: "")
+        case .social: NSLocalizedString("Social", value: "社交", comment: "")
+        case .utilities: NSLocalizedString("Utilities", value: "工具", comment: "")
+        case .other: NSLocalizedString("Other", value: "其他", comment: "")
         }
     }
     

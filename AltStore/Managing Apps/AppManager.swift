@@ -197,7 +197,7 @@ final class AppManager: ObservableObject, @unchecked Sendable
     }
     
     func add(@AsyncManaged _ source: Source,
-             message: String? = NSLocalizedString("Make sure to only add sources that you trust.", comment: ""),
+             message: String? = NSLocalizedString("Make sure to only add sources that you trust.", value: "请只添加你信任的源。", comment: ""),
              presentingViewController: UIViewController) async throws
     {
         let (sourceName, sourceURL) = await $source.perform { ($0.name, $0.sourceURL) }
@@ -205,8 +205,8 @@ final class AppManager: ObservableObject, @unchecked Sendable
         let context = DatabaseManager.shared.persistentContainer.newBackgroundContext()
         async let fetchedSource = try await self.fetchSource(sourceURL: sourceURL, managedObjectContext: context) // Fetch source async while showing alert.
 
-        let title = String(format: NSLocalizedString("Would you like to add the source “%@”?", comment: ""), sourceName)
-        let action = await UIAlertAction(title: NSLocalizedString("Add Source", comment: ""), style: .default)
+        let title = String(format: NSLocalizedString("Would you like to add the source “%@”?", value: "要添加源“%@”吗？", comment: ""), sourceName)
+        let action = await UIAlertAction(title: NSLocalizedString("Add Source", value: "添加源", comment: ""), style: .default)
         try await presentingViewController.presentConfirmationAlert(title: title, message: message ?? "", primaryAction: action)
 
         // Wait for fetch to finish before saving context to make
@@ -227,12 +227,12 @@ final class AppManager: ObservableObject, @unchecked Sendable
     {
         let (sourceName, sourceID) = await $source.perform { ($0.name, $0.identifier) }
         guard sourceID != Source.altStoreIdentifier else {
-            throw OperationError.forbidden(failureReason: NSLocalizedString("The default SideStore source cannot be removed.", comment: ""))
+            throw OperationError.forbidden(failureReason: NSLocalizedString("The default SideStore source cannot be removed.", value: "SideStore 的默认源无法移除。", comment: ""))
         }
         
-        let title = String(format: NSLocalizedString("Are you sure you want to remove the source “%@”?", comment: ""), sourceName)
-        let message = NSLocalizedString("Any apps you've installed from this source will remain, but they'll no longer receive any app updates.", comment: "")
-        let action = await UIAlertAction(title: NSLocalizedString("Remove Source", comment: ""), style: .destructive)
+        let title = String(format: NSLocalizedString("Are you sure you want to remove the source “%@”?", value: "确定要移除源“%@”吗？", comment: ""), sourceName)
+        let message = NSLocalizedString("Any apps you've installed from this source will remain, but they'll no longer receive any app updates.", value: "你从此源安装的应用会保留，但不会再收到应用更新。", comment: "")
+        let action = await UIAlertAction(title: NSLocalizedString("Remove Source", value: "移除源", comment: ""), style: .destructive)
         try await presentingViewController.presentConfirmationAlert(title: title, message: message, primaryAction: action)
         
         let context = DatabaseManager.shared.persistentContainer.newBackgroundContext()
@@ -313,7 +313,7 @@ final class AppManager: ObservableObject, @unchecked Sendable
                     case .success(let fetchedObjectID):
                         fetchedSources.insert(managedObjectContext.object(with: fetchedObjectID) as! Source)
                     case .failure(let nsError as NSError):
-                        let title = String(format: NSLocalizedString("Unable to Refresh “%@” Source", comment: ""), source.name)
+                        let title = String(format: NSLocalizedString("Unable to Refresh “%@” Source", value: "无法刷新源“%@”", comment: ""), source.name)
                         let error = nsError.withLocalizedTitle(title)
                         errors[source] = error
                         source.error = error.sanitizedForSerialization()
@@ -430,7 +430,7 @@ final class AppManager: ObservableObject, @unchecked Sendable
             {
                 if error.localizedTitle == nil
                 {
-                    error = error.withLocalizedTitle(NSLocalizedString("Unable to Refresh Store", comment: ""))
+                    error = error.withLocalizedTitle(NSLocalizedString("Unable to Refresh Store", value: "无法刷新商店", comment: ""))
                 }
                 
                 DispatchQueue.main.async {
@@ -669,7 +669,7 @@ final class AppManager: ObservableObject, @unchecked Sendable
                         appName = installedApp.name
                     }
                     if appName.isEmpty { appName = installedApp.name }
-                    let localizedTitle = String(format: NSLocalizedString("Failed to Enable JIT for %@", comment: ""), appName)
+                    let localizedTitle = String(format: NSLocalizedString("Failed to Enable JIT for %@", value: "为 %@ 开启 JIT 失败", comment: ""), appName)
                     let mappedError = (error as NSError).withLocalizedTitle(localizedTitle)
                     self.log(error, operation: .enableJIT, app: installedApp)
                     completionHandler(.failure(mappedError))
@@ -826,7 +826,7 @@ extension AppManager: PipelineProgress, PipelineExecutionContext, PipelineErrorL
                     appName = app.name
                 }
             } else {
-                appName = NSLocalizedString("Unknown App", comment: "")
+                appName = NSLocalizedString("Unknown App", value: "未知应用", comment: "")
             }
         } else {
             appName = operation.app.name
@@ -835,17 +835,17 @@ extension AppManager: PipelineProgress, PipelineExecutionContext, PipelineErrorL
         let localizedTitle: String
         switch operation
         {
-            case .install:    localizedTitle = String(format: NSLocalizedString("Failed to Install %@",        comment: ""), appName)
-            case .reinstall:  localizedTitle = String(format: NSLocalizedString("Failed to Reinstall %@",      comment: ""), appName)
-            case .refresh:    localizedTitle = String(format: NSLocalizedString("Failed to Refresh %@",        comment: ""), appName)
-            case .update:     localizedTitle = String(format: NSLocalizedString("Failed to Update %@",         comment: ""), appName)
-            case .activate:   localizedTitle = String(format: NSLocalizedString("Failed to Activate %@",       comment: ""), appName)
-            case .deactivate: localizedTitle = String(format: NSLocalizedString("Failed to Deactivate %@",     comment: ""), appName)
-            case .deleteApp:  localizedTitle = String(format: NSLocalizedString("Failed to Deactivate %@",     comment: ""), appName)
-            case .backup:     localizedTitle = String(format: NSLocalizedString("Failed to Backup %@",         comment: ""), appName)
-            case .restore:    localizedTitle = String(format: NSLocalizedString("Failed to Restore %@ Backup", comment: ""), appName)
-            case .resign:     localizedTitle = String(format: NSLocalizedString("Failed to Resign %@",         comment: ""), appName)
-            case .removeApp, .removeDeactivatedApp: localizedTitle = String(format: NSLocalizedString("Failed to Remove %@", comment: ""), appName)
+            case .install:    localizedTitle = String(format: NSLocalizedString("Failed to Install %@", value: "安装 %@ 失败",        comment: ""), appName)
+            case .reinstall:  localizedTitle = String(format: NSLocalizedString("Failed to Reinstall %@", value: "重新安装 %@ 失败",      comment: ""), appName)
+            case .refresh:    localizedTitle = String(format: NSLocalizedString("Failed to Refresh %@", value: "刷新 %@ 失败",        comment: ""), appName)
+            case .update:     localizedTitle = String(format: NSLocalizedString("Failed to Update %@", value: "更新 %@ 失败",         comment: ""), appName)
+            case .activate:   localizedTitle = String(format: NSLocalizedString("Failed to Activate %@", value: "启用 %@ 失败",       comment: ""), appName)
+            case .deactivate: localizedTitle = String(format: NSLocalizedString("Failed to Deactivate %@", value: "停用 %@ 失败",     comment: ""), appName)
+            case .deleteApp:  localizedTitle = String(format: NSLocalizedString("Failed to Deactivate %@", value: "停用 %@ 失败",     comment: ""), appName)
+            case .backup:     localizedTitle = String(format: NSLocalizedString("Failed to Backup %@", value: "备份 %@ 失败",         comment: ""), appName)
+            case .restore:    localizedTitle = String(format: NSLocalizedString("Failed to Restore %@ Backup", value: "恢复 %@ 的备份失败", comment: ""), appName)
+            case .resign:     localizedTitle = String(format: NSLocalizedString("Failed to Resign %@", value: "重新签名 %@ 失败",         comment: ""), appName)
+            case .removeApp, .removeDeactivatedApp: localizedTitle = String(format: NSLocalizedString("Failed to Remove %@", value: "移除 %@ 失败", comment: ""), appName)
         }
         
         let nsError = error as NSError

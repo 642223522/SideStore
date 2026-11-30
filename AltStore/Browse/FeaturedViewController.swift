@@ -66,7 +66,7 @@ class FeaturedViewController: UICollectionViewController
     {
         super.viewDidLoad()
         
-        self.title = NSLocalizedString("Browse", comment: "")
+        self.title = NSLocalizedString("Browse", value: "浏览", comment: "")
         
         let layout = Self.makeLayout()
         self.collectionView.collectionViewLayout = layout
@@ -543,7 +543,7 @@ extension FeaturedViewController
             let storeApp = self.dataSource.item(at: indexPath)
             
             var content = UIListContentConfiguration.plainHeader()
-            content.text = storeApp.source?.name ?? NSLocalizedString("Unknown Source", comment: "")
+            content.text = storeApp.source?.name ?? NSLocalizedString("Unknown Source", value: "未知来源", comment: "")
             content.textProperties.numberOfLines = 1
             
             content.directionalLayoutMargins.leading = 0
@@ -598,9 +598,9 @@ extension FeaturedViewController
             
             switch section
             {
-            case .recentlyUpdated: content.text = NSLocalizedString("New & Updated", comment: "")
-            case .categories: content.text = NSLocalizedString("Categories", comment: "")
-            case .featuredHeader: content.text = NSLocalizedString("Featured", comment: "")
+            case .recentlyUpdated: content.text = NSLocalizedString("New & Updated", value: "新上架与已更新", comment: "")
+            case .categories: content.text = NSLocalizedString("Categories", value: "分类", comment: "")
+            case .featuredHeader: content.text = NSLocalizedString("Featured", value: "精选", comment: "")
             default: break
             }
             
@@ -618,7 +618,7 @@ extension FeaturedViewController
             
             buttonView.tintColor = storeApp.source?.effectiveTintColor?.adjustedForDisplay ?? .altPrimary
             
-            buttonView.button.setTitle(NSLocalizedString("See All", comment: ""), for: .normal)
+            buttonView.button.setTitle(NSLocalizedString("See All", value: "查看全部", comment: ""), for: .normal)
             let font = UIFont.preferredFont(forTextStyle: .body)
             var config = UIButton.Configuration.plain()
             config.cornerStyle = .fixed

@@ -16,11 +16,11 @@ public enum DatabaseError: LocalizedError, CustomNSError, Sendable, Equatable {
     public var errorDescription: String? {
         switch self {
         case .databaseDowngradeDetected:
-            return NSLocalizedString("Database Downgrade Detected", comment: "")
+            return NSLocalizedString("Database Downgrade Detected", value: "检测到数据库降级", comment: "")
         case .migrationFailed:
-            return NSLocalizedString("Database Migration Failed", comment: "")
+            return NSLocalizedString("Database Migration Failed", value: "数据库迁移失败", comment: "")
         case .missingAppGroup:
-            return NSLocalizedString("App Group Container Inaccessible", comment: "")
+            return NSLocalizedString("App Group Container Inaccessible", value: "无法访问 App Group 容器", comment: "")
         }
     }
     
@@ -113,7 +113,7 @@ open class PersistentContainer: NSPersistentContainer, @unchecked Sendable {
         #if !os(tvOS)
         guard FileManager.default.altstoreSharedDirectory != nil else {
             throw DatabaseError.missingAppGroup(
-                reason: NSLocalizedString("Unable to access the shared App Group container. Refusing to create or use a private sandbox fallback database.", comment: "")
+                reason: NSLocalizedString("Unable to access the shared App Group container. Refusing to create or use a private sandbox fallback database.", value: "无法访问共享的 App Group 容器。拒绝创建或使用私有沙盒备用数据库。", comment: "")
             )
         }
         #endif
@@ -149,14 +149,14 @@ open class PersistentContainer: NSPersistentContainer, @unchecked Sendable {
     private func validateMigrationCompatibility(metadata: [String: Any], configuration: String?) throws {
         guard let sourceModel = NSManagedObjectModel.mergedModel(from: Bundle.allBundles, forStoreMetadata: metadata) else {
             throw DatabaseError.databaseDowngradeDetected(
-                reason: NSLocalizedString("The database on disk was created with a newer version of SideStore. Downgrading the database schema is not supported. Please update SideStore or reset your database.", comment: "")
+                reason: NSLocalizedString("The database on disk was created with a newer version of SideStore. Downgrading the database schema is not supported. Please update SideStore or reset your database.", value: "磁盘上的数据库是由更高版本的 SideStore 创建的。不支持降级数据库结构。请更新 SideStore 或重置数据库。", comment: "")
             )
         }
         
         var mappingModel: NSMappingModel?
         guard self.progressiveMigrationManager(forSourceModel: sourceModel, destinationModel: self.managedObjectModel, configuration: configuration, mappingModel: &mappingModel) != nil, mappingModel != nil else {
             throw DatabaseError.databaseDowngradeDetected(
-                reason: NSLocalizedString("No valid migration path exists to downgrade this database. Please update SideStore or reset your database.", comment: "")
+                reason: NSLocalizedString("No valid migration path exists to downgrade this database. Please update SideStore or reset your database.", value: "没有可行的路径降级此数据库。请更新 SideStore 或重置数据库。", comment: "")
             )
         }
     }
@@ -221,14 +221,14 @@ open class PersistentContainer: NSPersistentContainer, @unchecked Sendable {
         
         guard let sourceModel = NSManagedObjectModel.mergedModel(from: Bundle.allBundles, forStoreMetadata: sourceMetadata) else {
             throw DatabaseError.databaseDowngradeDetected(
-                reason: NSLocalizedString("The database on disk was created with a newer version of SideStore. Downgrading the database schema is not supported. Please update SideStore or reset your database.", comment: "")
+                reason: NSLocalizedString("The database on disk was created with a newer version of SideStore. Downgrading the database schema is not supported. Please update SideStore or reset your database.", value: "磁盘上的数据库是由更高版本的 SideStore 创建的。不支持降级数据库结构。请更新 SideStore 或重置数据库。", comment: "")
             )
         }
         
         var mappingModel: NSMappingModel?
         guard let migrationManager = self.progressiveMigrationManager(forSourceModel: sourceModel, destinationModel: model, configuration: configuration, mappingModel: &mappingModel), let finalMappingModel = mappingModel else {
             throw DatabaseError.migrationFailed(
-                reason: NSLocalizedString("Unable to find a valid migration path for the database.", comment: "")
+                reason: NSLocalizedString("Unable to find a valid migration path for the database.", value: "找不到此数据库的有效迁移路径。", comment: "")
             )
         }
         
