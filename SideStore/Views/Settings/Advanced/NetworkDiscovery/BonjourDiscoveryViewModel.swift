@@ -148,7 +148,7 @@ final class BonjourDiscoveryViewModel: ObservableObject {
             }
             return keys.map { DomainSection(id: "group_\($0)", title: "\($0) (\(grouped[$0]?.count ?? 0))", items: grouped[$0] ?? []) }
         } else {
-            return [DomainSection(id: "all_domains", title: "Browsable Domains", items: sorted)]
+            return [DomainSection(id: "all_domains", title: "可浏览域", items: sorted)]
         }
     }
     
@@ -177,13 +177,13 @@ final class BonjourDiscoveryViewModel: ObservableObject {
             
             var sections: [ServiceTypeSection] = []
             if !tcpItems.isEmpty {
-                sections.append(ServiceTypeSection(id: "tcp_types", title: "TCP Services (\(tcpItems.count))", items: tcpItems))
+                sections.append(ServiceTypeSection(id: "tcp_types", title: "TCP 服务（\(tcpItems.count)）", items: tcpItems))
             }
             if !udpItems.isEmpty {
-                sections.append(ServiceTypeSection(id: "udp_types", title: "UDP Services (\(udpItems.count))", items: udpItems))
+                sections.append(ServiceTypeSection(id: "udp_types", title: "UDP 服务（\(udpItems.count)）", items: udpItems))
             }
             if !otherItems.isEmpty {
-                sections.append(ServiceTypeSection(id: "other_types", title: "Other Services (\(otherItems.count))", items: otherItems))
+                sections.append(ServiceTypeSection(id: "other_types", title: "其他服务（\(otherItems.count)）", items: otherItems))
             }
             return sections
             
@@ -193,7 +193,7 @@ final class BonjourDiscoveryViewModel: ObservableObject {
             
             var sections: [ServiceTypeSection] = []
             if !recognized.isEmpty {
-                sections.append(ServiceTypeSection(id: "recognized_types", title: "Recognized Services (\(recognized.count))", items: recognized))
+                sections.append(ServiceTypeSection(id: "recognized_types", title: "已识别服务（\(recognized.count)）", items: recognized))
             }
             if !unknown.isEmpty {
                 sections.append(ServiceTypeSection(id: "unknown_types", title: "Other / Raw Services (\(unknown.count))", items: unknown))
@@ -256,7 +256,7 @@ final class BonjourDiscoveryViewModel: ObservableObject {
                 
                 return "IPv4"
             }
-            let preferredOrder = ["IPv4", "IPv6", "IPv4 & IPv6"]
+            let preferredOrder = ["IPv4", "IPv6", "IPv4 与 IPv6"]
             let keys = grouped.keys.sorted { k1, k2 in
                 let idx1 = preferredOrder.firstIndex(of: k1) ?? 99
                 let idx2 = preferredOrder.firstIndex(of: k2) ?? 99
@@ -305,13 +305,13 @@ final class BonjourDiscoveryViewModel: ObservableObject {
             let clean = raw.strippingInterfaceScope
             let label: String = {
                 if !clean.contains(":") {
-                    return "IPv4 Address"
+                    return "IPv4 地址"
                 } else if raw.lowercased().hasPrefix("fe80:") || raw.contains("%") {
-                    return "IPv6 Address (Link-Local)"
+                    return "IPv6 地址（链路本地）"
                 } else if clean.lowercased().hasPrefix("fd") || clean.lowercased().hasPrefix("fc") {
-                    return "IPv6 Address (Unique-Local)"
+                    return "IPv6 地址（唯一本地）"
                 } else {
-                    return "IPv6 Address"
+                    return "IPv6 地址"
                 }
             }()
             return DiscoveredAddressItem(
@@ -491,11 +491,11 @@ final class BonjourDiscoveryViewModel: ObservableObject {
         guard let resolved = resolvedService else { return nil }
         
         var lines: [String] = []
-        lines.append("Service: \(resolved.name)")
-        lines.append("Type: \(resolved.type)")
-        lines.append("Domain: \(resolved.domain)")
-        lines.append("Hostname: \(resolved.hostname)")
-        lines.append("Port: \(resolved.port)")
+        lines.append("服务：\(resolved.name)")
+        lines.append("类型：\(resolved.type)")
+        lines.append("域：\(resolved.domain)")
+        lines.append("主机名：\(resolved.hostname)")
+        lines.append("端口：\(resolved.port)")
         lines.append("")
         
         if !resolved.addresses.isEmpty {
@@ -507,7 +507,7 @@ final class BonjourDiscoveryViewModel: ObservableObject {
         }
         
         if !resolved.txtRecords.isEmpty {
-            lines.append("TXT Records:")
+            lines.append("TXT 记录：")
             for record in resolved.txtRecords {
                 lines.append("  \(record.key) = \(record.value)")
             }
@@ -523,11 +523,11 @@ final class BonjourDiscoveryViewModel: ObservableObject {
     static func portCategory(for port: UInt16) -> String {
         switch port {
         case 0...1023:
-            return "Well-Known Port"
+            return "知名端口"
         case 1024...49151:
-            return "Registered Port"
+            return "已注册端口"
         default:
-            return "Dynamic / Ephemeral Port"
+            return "动态 / 临时端口"
         }
     }
     
@@ -637,7 +637,7 @@ final class BonjourDiscoveryViewModel: ObservableObject {
         let activeResolved = resolved ?? self.resolvedService
         let isLocal = service.interfaces.contains { $0.type == .loopback }
         let localityStr = isLocal ? "LOCAL DEVICE (This iPhone / iPad — lo0 loopback present)" : "REMOTE DEVICE (Network peer — external only)"
-        let friendlyType = BonjourDiscoveryManager.friendlyName(for: service.type) ?? "Unknown Type"
+        let friendlyType = BonjourDiscoveryManager.friendlyName(for: service.type) ?? "未知类型"
         
         var lines: [String] = []
         lines.append("===================================================")
@@ -674,15 +674,15 @@ final class BonjourDiscoveryViewModel: ObservableObject {
                     let tag: String
                     if isV6 {
                         if addr.lowercased().hasPrefix("fe80:") {
-                            tag = "IPv6 Link-Local"
+                            tag = "IPv6 链路本地"
                         } else if addr == "::1" {
-                            tag = "IPv6 Loopback"
+                            tag = "IPv6 回环"
                         } else {
-                            tag = "IPv6 Global/ULA"
+                            tag = "IPv6 全局/ULA"
                         }
                     } else {
                         if addr.hasPrefix("127.") {
-                            tag = "IPv4 Loopback"
+                            tag = "IPv4 回环"
                         } else {
                             tag = "IPv4"
                         }

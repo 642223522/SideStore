@@ -31,7 +31,7 @@ struct CertificatesPortalListView: View {
 
     var body: some View {
         List {
-            Section(header: Text("Certificates (\(viewModel.certificates.count))"), footer: Text("Certificates registered on your Apple Developer team. Revoking invalidates the certificate on Apple's portal.")) {
+            Section(header: Text("证书（\(viewModel.certificates.count)）"), footer: Text("注册在你的 Apple 开发者团队上的证书。吊销会使证书在 Apple 门户上失效。")) {
                 if filteredCertificates.isEmpty {
                     if viewModel.isLoading {
                         HStack {
@@ -41,7 +41,7 @@ struct CertificatesPortalListView: View {
                         }
                         .padding(.vertical, 8)
                     } else {
-                        Text(searchText.isEmpty ? "No certificates found on Developer Portal." : "No matching certificates found.")
+                        Text(searchText.isEmpty ? "开发者门户上未找到证书。" : "未找到匹配的证书。")
                             .foregroundColor(.secondary)
                             .font(.subheadline)
                     }
@@ -74,7 +74,7 @@ struct CertificatesPortalListView: View {
         }
         #if !os(tvOS)
         .listStyle(InsetGroupedListStyle())
-        .searchable(text: $searchText, placement: .navigationBarDrawer(displayMode: .automatic), prompt: "Search Certificates")
+        .searchable(text: $searchText, placement: .navigationBarDrawer(displayMode: .automatic), prompt: "搜索证书")
         #else
         .listStyle(GroupedListStyle())
         #endif
@@ -84,7 +84,7 @@ struct CertificatesPortalListView: View {
         }
         .alert(isPresented: $showRevokeConfirmation) {
             Alert(
-                title: Text("Revoke Certificate?"),
+                title: Text("吊销证书？"),
                 message: Text("Are you sure you want to revoke '\(certificateToRevoke?.name ?? "this certificate")' on the Apple Developer Portal? This action cannot be undone."),
                 primaryButton: .destructive(Text("Revoke")) {
                     if let cert = certificateToRevoke {
@@ -121,7 +121,7 @@ private struct CertificatePortalRow: View {
                     .font(.headline)
                 Spacer()
                 if isExpired {
-                    Text("Expired")
+                    Text("已过期")
                         .font(.caption2)
                         .fontWeight(.medium)
                         .padding(.horizontal, 6)
@@ -139,7 +139,7 @@ private struct CertificatePortalRow: View {
                         .foregroundColor(.green)
                         .cornerRadius(6)
                 }
-                Text("Expires: \(formatDate(certificate.expiryDate))")
+                Text("到期：\(formatDate(certificate.expiryDate))")
                     .font(.caption)
                     .foregroundColor(isExpired ? .red : .secondary)
             }
@@ -161,7 +161,7 @@ private struct CertificatePortalRow: View {
                     .foregroundColor(.secondary)
             }
 
-            Text("Serial: \(certificate.serialNumber)")
+            Text("序列号：\(certificate.serialNumber)")
                 .font(.system(.caption2, design: .monospaced))
                 .foregroundColor(.secondary.opacity(0.8))
         }

@@ -22,11 +22,11 @@ struct CertificatesListView: View {
     
     var body: some View {
         if viewModel.certificates.isEmpty {
-            Section(header: Text("All Certificates")) {
+            Section(header: Text("全部证书")) {
                 if viewModel.isLoading {
-                    Text("Fetching certificates...").foregroundColor(.secondary)
+                    Text("正在获取证书...").foregroundColor(.secondary)
                 } else {
-                    Text("No local certificates found.").foregroundColor(.secondary)
+                    Text("未找到本地证书。").foregroundColor(.secondary)
                 }
             }
         } else {
@@ -60,7 +60,7 @@ struct CertificatesListView: View {
                                 SwiftUI.Button(role: .destructive) {
                                     onDelete(cert)
                                 } label: {
-                                    Label("Delete", systemImage: "trash")
+                                    Label("删除", systemImage: "trash")
                                 }
                             }
                         }
@@ -87,7 +87,7 @@ struct CertificatesListView: View {
                     CertGroupHeaderView(group: group, viewModel: viewModel)
                 } footer: {
                     if group.id == viewModel.groupedCertificatesList.last?.id {
-                        Text("Suffix (R) indicates the certificate is registered remotely on Apple's developer portal.")
+                        Text("后缀 (R) 表示该证书已在 Apple 开发者门户远程注册。")
                     }
                 }
             }
@@ -108,9 +108,9 @@ private struct CertGroupHeaderView: View {
             let localCount = viewModel.certificates.count
             if viewModel.hasFetchedRemote {
                 let remoteCount = viewModel.remoteSerials.count
-                return "Certificates \(localCount)(\(remoteCount)R)"
+                return "证书 \(localCount)（\(remoteCount)R）"
             } else {
-                return "Certificates \(localCount)"
+                return "证书 \(localCount)"
             }
         }
         return group.name
@@ -138,7 +138,7 @@ private struct CertGroupHeaderView: View {
                 Image(systemName: "arrow.up.arrow.down").font(.system(size: 13)).foregroundColor(.accentColor)
             }
             Menu {
-                Picker("Group By", selection: $viewModel.currentGroup) {
+                Picker("分组方式", selection: $viewModel.currentGroup) {
                     ForEach(GroupOption.allCases) { option in
                         Text(option.rawValue).tag(option)
                     }
@@ -152,7 +152,7 @@ private struct CertGroupHeaderView: View {
             } label: {
                 Image(systemName: "arrow.up.arrow.down").font(.system(size: 13)).foregroundColor(.accentColor)
             }
-            .confirmationDialog("Sort Certificates", isPresented: $showSortDialog) {
+            .confirmationDialog("证书排序", isPresented: $showSortDialog) {
                 ForEach(SortOption.allCases) { option in
                     SwiftUI.Button("\(option.rawValue) \(viewModel.currentSort == option && viewModel.isAscending ? "↑" : "↓")") {
                         if viewModel.currentSort == option { viewModel.isAscending.toggle() }
@@ -165,7 +165,7 @@ private struct CertGroupHeaderView: View {
             } label: {
                 Image(systemName: "rectangle.3.group").font(.system(size: 13)).foregroundColor(.accentColor)
             }
-            .confirmationDialog("Group Certificates", isPresented: $showGroupDialog) {
+            .confirmationDialog("证书分组", isPresented: $showGroupDialog) {
                 ForEach(GroupOption.allCases) { option in
                     SwiftUI.Button(option.rawValue) {
                         viewModel.currentGroup = option

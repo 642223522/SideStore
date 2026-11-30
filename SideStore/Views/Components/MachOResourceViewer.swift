@@ -21,7 +21,7 @@ struct MachOResourceViewer: View {
     var body: some View {
         List {
             if let parser = parser {
-                Section(header: Text("Binary Summary")) {
+                Section(header: Text("二进制摘要")) {
                     InfoRow(label: "Name", value: url.lastPathComponent)
                     InfoRow(label: "Path", value: url.path)
                     InfoRow(label: "Size", value: formatSize(url))
@@ -34,11 +34,11 @@ struct MachOResourceViewer: View {
                     }
 
                     if let minOS = parser.minimumOSVersion() {
-                        InfoRow(label: "Min OS Version", value: minOS)
+                        InfoRow(label: "最低系统版本", value: minOS)
                     }
 
                     InfoRow(
-                        label: "Encrypted (DRM)",
+                        label: "已加密 (DRM)",
                         value: parser.isEncrypted() ? "Yes" : "No",
                         valueColor: parser.isEncrypted() ? .orange : .green
                     )
@@ -48,11 +48,11 @@ struct MachOResourceViewer: View {
                     }
 
                     if let teamID = parser.teamID() {
-                        InfoRow(label: "Team ID", value: teamID)
+                        InfoRow(label: "团队 ID", value: teamID)
                     }
 
                     if let entryOff = parser.entryPoint() {
-                        InfoRow(label: "Entry Point", value: String(format: "0x%llX", entryOff))
+                        InfoRow(label: "入口点", value: String(format: "0x%llX", entryOff))
                     }
 
                     let cdHashes = parser.getCDHashes()
@@ -63,13 +63,13 @@ struct MachOResourceViewer: View {
 
                 let x509Certs = parser.x509Certificates()
                 if !x509Certs.isEmpty {
-                    Section(header: Text("Signatures & Certificates (\(x509Certs.count))")) {
+                    Section(header: Text("签名与证书（\(x509Certs.count)）")) {
                         ForEach(Array(x509Certs.enumerated()), id: \.offset) { index, cert in
                             VStack(alignment: .leading, spacing: 4) {
                                 Text(cert.name)
                                     .font(.subheadline)
                                     .foregroundColor(.primary)
-                                Text("Serial: \(cert.serialNumber)")
+                                Text("序列号：\(cert.serialNumber)")
                                     .font(.caption)
                                     .foregroundColor(.secondary)
                                 if cert.expiryDate != Date.distantPast {
@@ -89,7 +89,7 @@ struct MachOResourceViewer: View {
                             HStack {
                                 Image(systemName: "lock.doc.fill")
                                     .foregroundColor(.green)
-                                Text("Embedded Entitlements")
+                                Text("内嵌权限")
                                     .font(.subheadline)
                                 Spacer()
                                 Text("XML")
@@ -102,7 +102,7 @@ struct MachOResourceViewer: View {
 
                 let libs = parser.linkedLibraries()
                 if !libs.isEmpty {
-                    Section(header: Text("Linked Libraries (\(libs.count))")) {
+                    Section(header: Text("链接库（\(libs.count)）")) {
                         ForEach(libs, id: \.self) { lib in
                             HStack(alignment: .top, spacing: 8) {
                                 Image(systemName: "cpu")
@@ -120,7 +120,7 @@ struct MachOResourceViewer: View {
 
                 let segs = parser.segments()
                 if !segs.isEmpty {
-                    Section(header: Text("Segments (\(segs.count))")) {
+                    Section(header: Text("段（\(segs.count)）")) {
                         ForEach(segs, id: \.name) { seg in
                             HStack {
                                 Text(seg.name)
@@ -135,12 +135,12 @@ struct MachOResourceViewer: View {
                     }
                 }
 
-                Section(header: Text("Raw Dump")) {
-                    NavigationLink(destination: ResourceTextViewer(title: "Mach-O Dump", explicitContent: dumpText)) {
+                Section(header: Text("原始转储")) {
+                    NavigationLink(destination: ResourceTextViewer(title: "Mach-O 转储", explicitContent: dumpText)) {
                         HStack {
                             Image(systemName: "doc.plaintext.fill")
                                 .foregroundColor(.blue)
-                            Text("View Full Mach-O Dump")
+                            Text("查看完整 Mach-O 转储")
                                 .font(.subheadline)
                         }
                     }
@@ -150,9 +150,9 @@ struct MachOResourceViewer: View {
                     Image(systemName: "exclamationmark.triangle")
                         .font(.system(size: 44))
                         .foregroundColor(.orange)
-                    Text("Invalid Mach-O Binary")
+                    Text("无效的 Mach-O 二进制文件")
                         .font(.headline)
-                    Text("Could not parse \(url.lastPathComponent) as a valid Mach-O binary.")
+                    Text("无法将 \(url.lastPathComponent) 解析为有效的 Mach-O 二进制文件。")
                         .font(.subheadline)
                         .foregroundColor(.secondary)
                         .multilineTextAlignment(.center)
@@ -160,7 +160,7 @@ struct MachOResourceViewer: View {
                 }
                 .frame(maxWidth: .infinity, maxHeight: .infinity)
             } else {
-                ProgressView("Parsing Mach-O...")
+                ProgressView("正在解析 Mach-O...")
                     .frame(maxWidth: .infinity, maxHeight: .infinity)
             }
         }

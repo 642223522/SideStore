@@ -25,9 +25,9 @@ public final class StorageExplorerClipboard: ObservableObject {
     
     public var pasteLabelText: String {
         if copiedURLs.count == 1, let first = copiedURLs.first {
-            return "Paste “\(first.lastPathComponent)”"
+            return "粘贴“\(first.lastPathComponent)”"
         } else if copiedURLs.count > 1 {
-            return "Paste \(copiedURLs.count) Items"
+            return "粘贴 \(copiedURLs.count) 个项目"
         }
         return "Paste"
     }
@@ -313,7 +313,7 @@ public final class StorageExplorerViewModel: ObservableObject {
                 }
             } catch {
                 Task { @MainActor in
-                    self.activeAlert = .error("Failed to delete \(item.name): \(error.localizedDescription)")
+                    self.activeAlert = .error("删除 \(item.name) 失败：\(error.localizedDescription)")
                 }
             }
         }
@@ -335,7 +335,7 @@ public final class StorageExplorerViewModel: ObservableObject {
                 self.isSelectionMode = false
                 self.loadContents()
                 if !errors.isEmpty {
-                    self.activeAlert = .error("Errors deleting items:\n" + errors.joined(separator: "\n"))
+                    self.activeAlert = .error("删除项目时出错：\n" + errors.joined(separator: "\n"))
                 }
             }
         }
@@ -353,7 +353,7 @@ public final class StorageExplorerViewModel: ObservableObject {
                 }
             } catch {
                 Task { @MainActor in
-                    self.activeAlert = .error("Failed to rename \(item.name): \(error.localizedDescription)")
+                    self.activeAlert = .error("重命名 \(item.name) 失败：\(error.localizedDescription)")
                 }
             }
         }
@@ -395,7 +395,7 @@ public final class StorageExplorerViewModel: ObservableObject {
                 self.isSelectionMode = false
                 self.loadContents()
                 if !errors.isEmpty {
-                    self.activeAlert = .error("Errors renaming items:\n" + errors.joined(separator: "\n"))
+                    self.activeAlert = .error("重命名项目时出错：\n" + errors.joined(separator: "\n"))
                 }
             }
         }
@@ -445,7 +445,7 @@ public final class StorageExplorerViewModel: ObservableObject {
                     self.pendingConflicts = conflicts
                     self.presentNextConflict()
                 } else if !copyErrors.isEmpty {
-                    self.activeAlert = .error("Errors copying items:\n" + copyErrors.joined(separator: "\n"))
+                    self.activeAlert = .error("复制项目时出错：\n" + copyErrors.joined(separator: "\n"))
                 }
             }
         }
@@ -471,7 +471,7 @@ public final class StorageExplorerViewModel: ObservableObject {
         let destURL = conflict.destinationDirectory.appendingPathComponent(trimmed)
         if FileManager.default.fileExists(atPath: destURL.path) {
             // Name still conflicts!
-            self.activeAlert = .error("A file named “\(trimmed)” already exists in this folder. Please choose a different name.")
+            self.activeAlert = .error("此文件夹中已存在名为“\(trimmed)”的文件。请选择其他名称。")
             return
         }
         

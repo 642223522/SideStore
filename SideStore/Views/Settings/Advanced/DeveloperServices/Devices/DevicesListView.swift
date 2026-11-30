@@ -52,7 +52,7 @@ struct DevicesListView: View {
 
     var body: some View {
         List {
-            Section(header: Text("Registered Devices (\(viewModel.devices.count))"), footer: Text("Devices registered on your developer team can run development-signed apps. Tap any device to edit its name, disable, or delete it.")) {
+            Section(header: Text("已注册设备（\(viewModel.devices.count)）"), footer: Text("注册在你的开发者团队上的设备可运行开发签名的应用。点按任意设备可编辑其名称、停用或删除它。")) {
                 if filteredDevices.isEmpty {
                     if viewModel.isLoading {
                         HStack {
@@ -62,7 +62,7 @@ struct DevicesListView: View {
                         }
                         .padding(.vertical, 8)
                     } else {
-                        Text(searchText.isEmpty ? "No devices registered on Developer Portal." : "No matching devices found.")
+                        Text(searchText.isEmpty ? "开发者门户上未注册设备。" : "未找到匹配的设备。")
                             .foregroundColor(.secondary)
                             .font(.subheadline)
                     }
@@ -109,7 +109,7 @@ struct DevicesListView: View {
                             SwiftUI.Button(role: .destructive) {
                                 activeAlert = .delete(device)
                             } label: {
-                                Label("Delete", systemImage: "trash")
+                                Label("删除", systemImage: "trash")
                             }
 
                             if device.status != "d" {
@@ -125,7 +125,7 @@ struct DevicesListView: View {
                                 editDeviceName = device.name
                                 deviceToEdit = device
                             } label: {
-                                Label("Edit", systemImage: "pencil")
+                                Label("编辑", systemImage: "pencil")
                             }
                             .tint(.blue)
                         }
@@ -135,26 +135,26 @@ struct DevicesListView: View {
                                 editDeviceName = device.name
                                 deviceToEdit = device
                             } label: {
-                                Label("Edit Name", systemImage: "pencil")
+                                Label("编辑名称", systemImage: "pencil")
                             }
                             #if !os(tvOS)
                             SwiftUI.Button {
                                 UIPasteboard.general.string = device.identifier
                             } label: {
-                                Label("Copy UDID", systemImage: "doc.on.doc")
+                                Label("复制 UDID", systemImage: "doc.on.doc")
                             }
                             #endif
                             if device.status != "d" {
                                 SwiftUI.Button {
                                     activeAlert = .disable(device)
                                 } label: {
-                                    Label("Disable Device", systemImage: "slash.circle")
+                                    Label("停用设备", systemImage: "slash.circle")
                                 }
                             }
                             SwiftUI.Button(role: .destructive) {
                                 activeAlert = .delete(device)
                             } label: {
-                                Label("Delete Device", systemImage: "trash")
+                                Label("删除设备", systemImage: "trash")
                             }
                         }
                     }
@@ -163,7 +163,7 @@ struct DevicesListView: View {
         }
         #if !os(tvOS)
         .listStyle(InsetGroupedListStyle())
-        .searchable(text: $searchText, placement: .navigationBarDrawer(displayMode: .automatic), prompt: "Search Devices")
+        .searchable(text: $searchText, placement: .navigationBarDrawer(displayMode: .automatic), prompt: "搜索设备")
         #else
         .listStyle(GroupedListStyle())
         #endif
@@ -186,13 +186,13 @@ struct DevicesListView: View {
         .sheet(isPresented: $showRegisterSheet) {
             NavigationView {
                 Form {
-                    Section(header: Text("Device Information"), footer: Text("UDID is a 25-character or 40-character unique device identifier.")) {
-                        TextField("Device Name", text: $newDeviceName)
-                        TextField("Device UDID", text: $newDeviceUDID)
+                    Section(header: Text("设备信息"), footer: Text("UDID 是 25 或 40 个字符的唯一设备标识符。")) {
+                        TextField("设备名称", text: $newDeviceName)
+                        TextField("设备 UDID", text: $newDeviceUDID)
                             .autocapitalization(.none)
                             .disableAutocorrection(true)
 
-                        Picker("Device Type", selection: $selectedDeviceType) {
+                        Picker("设备类型", selection: $selectedDeviceType) {
                             Text("iPhone").tag(ALTDeviceType.iphone)
                             Text("iPad").tag(ALTDeviceType.ipad)
                             Text("Apple TV").tag(ALTDeviceType.appleTV)
@@ -218,7 +218,7 @@ struct DevicesListView: View {
                         } label: {
                             HStack {
                                 Image(systemName: "pencil")
-                                Text("Fill Current Device Name")
+                                Text("填入当前设备名称")
                             }
                         }
 
@@ -242,9 +242,9 @@ struct DevicesListView: View {
                                         selectedDeviceType = .iphone
                                     }
                                     #endif
-                                    viewModel.showToastMessage("Fetched Device UDID: \(foundUDID.prefix(8))...")
+                                    viewModel.showToastMessage("已获取设备 UDID：\(foundUDID.prefix(8))...")
                                 } else {
-                                    viewModel.showToastMessage("Current Device UDID not available")
+                                    viewModel.showToastMessage("当前设备 UDID 不可用")
                                 }
                             }
                         } label: {
@@ -255,15 +255,15 @@ struct DevicesListView: View {
                                 } else {
                                     Image(systemName: "iphone.and.arrow.forward")
                                 }
-                                Text("Fetch Current Device UDID")
+                                Text("获取当前设备 UDID")
                             }
                         }
                         .disabled(isFetchingUDID)
                     }
                 }
-                .navigationTitle("Register Device")
+                .navigationTitle("注册设备")
                 .navigationBarItems(
-                    leading: SwiftUI.Button("Cancel") {
+                    leading: SwiftUI.Button("取消") {
                         showRegisterSheet = false
                     },
                     trailing: SwiftUI.Button("Register") {
@@ -287,21 +287,21 @@ struct DevicesListView: View {
         .sheet(item: $deviceToEdit) { device in
             NavigationView {
                 Form {
-                    Section(header: Text("Device Name")) {
-                        TextField("Device Name", text: $editDeviceName)
+                    Section(header: Text("设备名称")) {
+                        TextField("设备名称", text: $editDeviceName)
                     }
 
-                    Section(header: Text("Device Identifier (UDID)")) {
-                        Text(device.identifier.isEmpty ? "Not Available" : device.identifier)
+                    Section(header: Text("设备标识符 (UDID)")) {
+                        Text(device.identifier.isEmpty ? "不可用" : device.identifier)
                             .font(.system(.subheadline, design: .monospaced))
                             .foregroundColor(.secondary)
                     }
 
-                    Section(header: Text("Device Details")) {
+                    Section(header: Text("设备详情")) {
                         InfoRow(label: "Type", value: device.type.displayName)
                         InfoRow(label: "Status", value: device.status == "d" ? "Disabled" : "Active", valueColor: device.status == "d" ? .red : .green)
                         if let devID = device.deviceID, !devID.isEmpty {
-                            InfoRow(label: "Portal ID", value: devID)
+                            InfoRow(label: "门户 ID", value: devID)
                         }
                     }
 
@@ -313,7 +313,7 @@ struct DevicesListView: View {
                                 HStack {
                                     Spacer()
                                     Image(systemName: "slash.circle")
-                                    Text("Disable Device")
+                                    Text("停用设备")
                                         .fontWeight(.semibold)
                                     Spacer()
                                 }
@@ -327,16 +327,16 @@ struct DevicesListView: View {
                             HStack {
                                 Spacer()
                                 Image(systemName: "trash")
-                                Text("Delete Device")
+                                Text("删除设备")
                                     .fontWeight(.semibold)
                                 Spacer()
                             }
                         }
                     }
                 }
-                .navigationTitle("Edit Device")
+                .navigationTitle("编辑设备")
                 .navigationBarItems(
-                    leading: SwiftUI.Button("Cancel") {
+                    leading: SwiftUI.Button("取消") {
                         deviceToEdit = nil
                     },
                     trailing: SwiftUI.Button("Save") {
@@ -355,8 +355,8 @@ struct DevicesListView: View {
                 )
                 .alert(isPresented: $showSheetDisableAlert) {
                     Alert(
-                        title: Text("Disable Device?"),
-                        message: Text("Are you sure you want to disable '\(device.name)' on the Apple Developer Portal? Disabled devices will not be included in newly generated provisioning profiles."),
+                        title: Text("停用设备？"),
+                        message: Text("确定要在 Apple 开发者门户上停用“\(device.name)”吗？已停用的设备不会包含在新生成的描述文件中。"),
                         primaryButton: .default(Text("Disable")) {
                             Task {
                                 let success = await viewModel.disableDevice(device, presentingViewController: presentingViewController)
@@ -370,9 +370,9 @@ struct DevicesListView: View {
                 }
                 .alert(isPresented: $showSheetDeleteAlert) {
                     Alert(
-                        title: Text("Delete Device?"),
-                        message: Text("Are you sure you want to delete '\(device.name)' (\(device.identifier)) from the Apple Developer Portal?"),
-                        primaryButton: .destructive(Text("Delete")) {
+                        title: Text("删除设备？"),
+                        message: Text("确定要将“\(device.name)”（\(device.identifier)）从 Apple 开发者门户删除吗？"),
+                        primaryButton: .destructive(Text("删除")) {
                             Task {
                                 let success = await viewModel.deleteDevice(device, presentingViewController: presentingViewController)
                                 if success {
@@ -389,8 +389,8 @@ struct DevicesListView: View {
             switch alert {
             case .disable(let device):
                 return Alert(
-                    title: Text("Disable Device?"),
-                    message: Text("Are you sure you want to disable '\(device.name)' on the Apple Developer Portal? Disabled devices will not be included in newly generated provisioning profiles."),
+                    title: Text("停用设备？"),
+                    message: Text("确定要在 Apple 开发者门户上停用“\(device.name)”吗？已停用的设备不会包含在新生成的描述文件中。"),
                     primaryButton: .default(Text("Disable")) {
                         Task {
                             _ = await viewModel.disableDevice(device, presentingViewController: presentingViewController)
@@ -400,9 +400,9 @@ struct DevicesListView: View {
                 )
             case .delete(let device):
                 return Alert(
-                    title: Text("Delete Device?"),
-                    message: Text("Are you sure you want to delete '\(device.name)' (\(device.identifier)) from the Apple Developer Portal?"),
-                    primaryButton: .destructive(Text("Delete")) {
+                    title: Text("删除设备？"),
+                    message: Text("确定要将“\(device.name)”（\(device.identifier)）从 Apple 开发者门户删除吗？"),
+                    primaryButton: .destructive(Text("删除")) {
                         Task {
                             _ = await viewModel.deleteDevice(device, presentingViewController: presentingViewController)
                         }

@@ -85,7 +85,7 @@ class RevokeCertificatesAlertViewController: UIViewController {
             titleLabel.numberOfLines = 1
 
             let serialLabel = UILabel()
-            serialLabel.text = "Serial: \(cert.serialNumber)"
+            serialLabel.text = "序列号：\(cert.serialNumber)"
             serialLabel.font = .systemFont(ofSize: 11, weight: .regular)
             serialLabel.textColor = .secondaryLabel
             serialLabel.numberOfLines = 1

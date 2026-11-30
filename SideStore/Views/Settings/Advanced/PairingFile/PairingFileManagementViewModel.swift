@@ -84,7 +84,7 @@ public final class PairingFileManagementViewModel: ObservableObject {
                     targetImportMode = nil
                     refresh()
                 } catch {
-                    activeAlert = .importError("Failed to import pairing file: \(error.localizedDescription)")
+                    activeAlert = .importError("导入配对文件失败：\(error.localizedDescription)")
                 }
                 return
             }
@@ -100,7 +100,7 @@ public final class PairingFileManagementViewModel: ObservableObject {
                 targetImportMode = nil
                 refresh()
             } catch {
-                activeAlert = .importError("Failed to import pairing file: \(error.localizedDescription)")
+                activeAlert = .importError("导入配对文件失败：\(error.localizedDescription)")
             }
         case .failure(let error):
             activeAlert = .importError(error.localizedDescription)
@@ -114,7 +114,7 @@ public final class PairingFileManagementViewModel: ObservableObject {
             targetImportMode = nil
             refresh()
         } catch {
-            activeAlert = .importError("Failed to import pairing file: \(error.localizedDescription)")
+            activeAlert = .importError("导入配对文件失败：\(error.localizedDescription)")
         }
     }
 
@@ -124,7 +124,7 @@ public final class PairingFileManagementViewModel: ObservableObject {
             targetImportMode = nil
             refresh()
         } catch {
-            activeAlert = .importError("Failed to import pairing file: \(error.localizedDescription)")
+            activeAlert = .importError("导入配对文件失败：\(error.localizedDescription)")
         }
     }
 
@@ -139,7 +139,7 @@ public final class PairingFileManagementViewModel: ObservableObject {
         let title = NSLocalizedString("Protocol Mismatch", comment: "")
         let message = String(
             format: NSLocalizedString(
-                "Your saved preference is **%@**, but the provided pairing file is **%@**.\n\nDo you want to switch and accept **%@** as your preferred protocol, or load it without changing your preference?",
+                "你保存的首选项是 **%@**，但提供的配对文件是 **%@**。\n\n要切换并接受 **%@** 作为首选协议，还是不改变首选项直接加载？",
                 comment: ""
             ),
             saved.rawValue,
@@ -182,7 +182,7 @@ public final class PairingFileManagementViewModel: ObservableObject {
             refresh()
         } catch {
             debugLog("[PairingFileManagementViewModel] Failed to activate \(proto.rawValue): \(error)")
-            activeAlert = .importError("Failed to activate \(proto.rawValue): \(error.localizedDescription)")
+            activeAlert = .importError("启用 \(proto.rawValue) 失败：\(error.localizedDescription)")
             refresh()
         }
     }

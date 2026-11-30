@@ -56,8 +56,8 @@ struct CreateManualProfileView: View {
         NavigationView {
             Form {
                 Section(footer: Text(isManualConfiguration
-                    ? "Manually select which signing certificates and test devices are authorized."
-                    : "Apple automatically provisions active certificates and devices for this App ID and platform.")) {
+                    ? "手动选择授权的签名证书和测试设备。"
+                    : "Apple 会自动为此 App ID 和平台配置有效的证书和设备。")) {
 
                     if viewModel.appIDs.isEmpty {
                         if viewModel.isLoading {
@@ -67,7 +67,7 @@ struct CreateManualProfileView: View {
                                 ProgressView()
                             }
                         } else {
-                            Text("No App IDs found. Create an App ID first.")
+                            Text("未找到 App ID。请先创建 App ID。")
                                 .foregroundColor(.secondary)
                         }
                     } else {
@@ -82,7 +82,7 @@ struct CreateManualProfileView: View {
                         }
                     }
 
-                    Picker("Profile Type", selection: $selectedProfileType) {
+                    Picker("描述文件类型", selection: $selectedProfileType) {
                         ForEach(availableProfileTypes, id: \.rawValue) { type in
                             Text(type.displayName).tag(type)
                         }
@@ -100,17 +100,17 @@ struct CreateManualProfileView: View {
                         }
                     }
 
-                    TextField("Profile Name", text: $profileName)
+                    TextField("描述文件名称", text: $profileName)
 
-                    Toggle("Manual Configuration", isOn: $isManualConfiguration.animation())
+                    Toggle("手动配置", isOn: $isManualConfiguration.animation())
                 }
 
                 if isManualConfiguration {
                     Section(header: HStack {
-                        Text("Certificates (\(selectedCertificateIDs.count)/\(viewModel.certificates.count))")
+                        Text("证书（\(selectedCertificateIDs.count)/\(viewModel.certificates.count)）")
                         Spacer()
                         if !viewModel.certificates.isEmpty {
-                            SwiftUI.Button(selectedCertificateIDs.count == viewModel.certificates.count ? "Deselect All" : "Select All") {
+                            SwiftUI.Button(selectedCertificateIDs.count == viewModel.certificates.count ? "取消全选" : "全选") {
                                 if selectedCertificateIDs.count == viewModel.certificates.count {
                                     selectedCertificateIDs.removeAll()
                                 } else {
@@ -119,7 +119,7 @@ struct CreateManualProfileView: View {
                             }
                             .font(.caption)
                         }
-                    }, footer: Text("Select which certificates are permitted to sign applications with this profile.")) {
+                    }, footer: Text("选择允许用此描述文件签名应用的证书。")) {
                         if viewModel.certificates.isEmpty {
                             if viewModel.isLoading {
                                 HStack {
@@ -128,7 +128,7 @@ struct CreateManualProfileView: View {
                                     Spacer()
                                 }
                             } else {
-                                Text("No certificates found on this team.")
+                                Text("此团队上未找到证书。")
                                     .foregroundColor(.secondary)
                                     .font(.subheadline)
                             }
@@ -147,7 +147,7 @@ struct CreateManualProfileView: View {
                                             Text(cert.commonName ?? cert.name)
                                                 .font(.subheadline)
                                                 .foregroundColor(.primary)
-                                            Text("Serial: \(cert.serialNumber)")
+                                            Text("序列号：\(cert.serialNumber)")
                                                 .font(.caption2)
                                                 .foregroundColor(.secondary)
                                             let hasKey = ProfileManager.shared.hasPrivateKey(for: cert)
@@ -176,10 +176,10 @@ struct CreateManualProfileView: View {
 
                     if selectedProfileType.acceptedDeviceTypes != .none {
                         Section(header: HStack {
-                            Text("Devices (\(selectedDeviceIDs.count)/\(filteredDevices.count))")
+                            Text("设备（\(selectedDeviceIDs.count)/\(filteredDevices.count)）")
                             Spacer()
                             if !filteredDevices.isEmpty {
-                                SwiftUI.Button(selectedDeviceIDs.count == filteredDevices.count ? "Deselect All" : "Select All") {
+                                SwiftUI.Button(selectedDeviceIDs.count == filteredDevices.count ? "取消全选" : "全选") {
                                     if selectedDeviceIDs.count == filteredDevices.count {
                                         selectedDeviceIDs.removeAll()
                                     } else {
@@ -188,7 +188,7 @@ struct CreateManualProfileView: View {
                                 }
                                 .font(.caption)
                             }
-                        }, footer: Text("Select registered test devices that can install apps signed with this profile.")) {
+                        }, footer: Text("选择可安装用此描述文件签名的应用的已注册测试设备。")) {
                             if filteredDevices.isEmpty {
                                 if viewModel.isLoading {
                                     HStack {
@@ -197,7 +197,7 @@ struct CreateManualProfileView: View {
                                         Spacer()
                                     }
                                 } else {
-                                    Text("No registered \(selectedProfileType.displayName) devices found on this team.")
+                                    Text("此团队上未找到已注册的 \(selectedProfileType.displayName) 设备。")
                                         .foregroundColor(.secondary)
                                         .font(.subheadline)
                                 }
@@ -233,9 +233,9 @@ struct CreateManualProfileView: View {
                     }
                 }
             }
-            .navigationTitle("New Profile")
+            .navigationTitle("新建描述文件")
             .navigationBarItems(
-                leading: SwiftUI.Button("Cancel") {
+                leading: SwiftUI.Button("取消") {
                     presentationMode.wrappedValue.dismiss()
                 },
                 trailing: SwiftUI.Button {
