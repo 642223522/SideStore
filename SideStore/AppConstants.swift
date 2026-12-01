@@ -16,6 +16,18 @@ public enum AppConstants {
         .appGroups
     ]
 
+    // zh-hans mod: kernel memory features that must always be requested from
+    // the developer portal. Entitlement.freeEntitlements already lists all
+    // three as allowed for free teams, but Feature.freeFeatures does not, so
+    // stock updateFeatures() drops them for free provisioning teams and the
+    // generated profiles never carry the memory entitlements — apps then fall
+    // back to the default ~3 GB memory limit after a refresh.
+    public static let memoryFeatures: Set<ALTFeature> = [
+        .increasedMemoryLimit,
+        .extendedVirtualAddressing,
+        .increasedDebuggingMemoryLimit
+    ]
+
     public enum Database {
         public static let name           = "SideStore"
         public static let legacyName     = "AltStore"

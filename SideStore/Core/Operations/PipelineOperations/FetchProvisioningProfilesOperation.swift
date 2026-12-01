@@ -267,6 +267,20 @@ private extension FetchProvisioningProfilesOperation{
                 droppedFeatures.insert(feature)
             }
         }
+
+        // zh-hans mod: always request the kernel memory features, even when the
+        // team type's allowedFeatures would drop them (free provisioning teams).
+        // The matching entitlements are already in Entitlement.freeEntitlements,
+        // and OperationEntitlements.defaultAdditionalEntitlements already merges
+        // them into every app's entitlement set above — they were only lost at
+        // this feature filter. Requesting them here is what makes the portal
+        // generate provisioning profiles that carry the increased-memory-limit
+        // entitlement, so it survives refreshes (which only swap profiles) and
+        // re-signs instead of falling back to the default memory limit.
+        for feature in AppConstants.memoryFeatures {
+            targetFeatures[feature] = "true"
+            droppedFeatures.remove(feature)
+        }
         
         if !droppedFeatures.isEmpty {
             let bulleted = droppedFeatures.map { "  • \($0.rawValue)" }.joined(separator: "\n")
@@ -294,6 +308,28 @@ private extension FetchProvisioningProfilesOperation{
             self.verboseLog("[FetchProvisioningProfiles] Updated features for App ID \(updated.bundleIdentifier).")
             return updated
         } catch {
+            // zh-hans mod: if the portal rejects the update while the memory
+            // features are included, retry once without them so installing and
+            // refreshing keep working exactly like stock instead of failing.
+            // needs proper testing on a free provisioning team
+            let requestedMemoryFeatures = AppConstants.memoryFeatures.filter { targetFeatures[$0] != nil }
+            if !requestedMemoryFeatures.isEmpty {
+                self.debugLog("[FetchProvisioningProfiles] Update with memory features failed for App ID \(appID.bundleIdentifier): \(error.localizedDescription). Retrying without memory features.")
+                var fallbackAppID = appID
+                var fallbackFeatures = targetFeatures
+                for feature in requestedMemoryFeatures {
+                    fallbackFeatures.removeValue(forKey: feature)
+                }
+                fallbackAppID.features = fallbackFeatures
+                do {
+                    let updated = try await DeveloperPortalProxy.shared.updateAppID(fallbackAppID, team: team)
+                    self.verboseLog("[FetchProvisioningProfiles] Updated features (without memory features) for App ID \(updated.bundleIdentifier).")
+                    return updated
+                } catch {
+                    self.debugLog("[FetchProvisioningProfiles] Failed to update features for App ID \(appID.bundleIdentifier). \(error.localizedDescription)")
+                    throw error
+                }
+            }
             self.debugLog("[FetchProvisioningProfiles] Failed to update features for App ID \(appID.bundleIdentifier). \(error.localizedDescription)")
             throw error
         }
