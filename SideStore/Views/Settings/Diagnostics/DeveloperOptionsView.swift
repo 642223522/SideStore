@@ -414,7 +414,7 @@ struct DeveloperOptionsView: View {
                             
                             Spacer()
                             
-                            TextField("ms", text: $tcpProbeTimeoutText)
+                            TextField("毫秒", text: $tcpProbeTimeoutText)
                                 .keyboardType(.numberPad)
                                 .multilineTextAlignment(.trailing)
                                 .foregroundColor(.white)
@@ -517,7 +517,7 @@ struct DeveloperOptionsView: View {
                                AuthManager.shared.password == nil ||
                                CertificateManager.shared.activeCertificate == nil {
                                 if let top = UIApplication.shared.topViewController() {
-                                    let toastView = ToastView(text: NSLocalizedString("Failed to export account!", comment: ""), detailText: "未找到账户或缺少凭据。")
+                                    let toastView = ToastView(text: NSLocalizedString("Failed to export account!", value: "导出账户失败！", comment: ""), detailText: "未找到账户或缺少凭据。")
                                     toastView.show(in: top)
                                 }
                             } else {
@@ -578,7 +578,7 @@ struct DeveloperOptionsView: View {
                 }
 
                 VStack(alignment: .leading, spacing: 8) {
-                    Text("ONBOARDING")
+                    Text("引导")
                         .font(.system(size: 13, weight: .semibold))
                         .foregroundColor(Color.white.opacity(0.6))
                         .padding(.horizontal, 16)
@@ -612,7 +612,7 @@ struct DeveloperOptionsView: View {
                             UserDefaults.standard.hasCompletedOnboarding = false
                             UserDefaults.standard.synchronize()
                             if let top = UIApplication.shared.topViewController() {
-                                let toastView = ToastView(text: NSLocalizedString("Onboarding reset for next launch", comment: ""), detailText: nil)
+                                let toastView = ToastView(text: NSLocalizedString("Onboarding reset for next launch", value: "新手引导已重置，将在下次启动时显示", comment: ""), detailText: nil)
                                 toastView.show(in: top)
                             }
                         }) {
@@ -652,7 +652,7 @@ struct DeveloperOptionsView: View {
             Text("删除数据库会移除 SideStore 中的所有应用条目和源。")
         }
         .alert("清除刷新记录", isPresented: $showClearRefreshAttemptsConfirmation) {
-            SwiftUI.Button("Clear", role: .destructive) {
+            SwiftUI.Button("清除", role: .destructive) {
                 clearRefreshAttempts()
             }
             SwiftUI.Button("取消", role: .cancel) {}
@@ -662,7 +662,7 @@ struct DeveloperOptionsView: View {
         #if DEBUG
         .alert("导出账户", isPresented: $showExportPasswordPrompt) {
             SecureField("证书密码", text: $exportCertPassword)
-            SwiftUI.Button("Export") {
+            SwiftUI.Button("导出") {
                 exportAccountJSON(password: exportCertPassword)
             }
             SwiftUI.Button("取消", role: .cancel) {}
@@ -679,7 +679,7 @@ struct DeveloperOptionsView: View {
             Text("要清除与此 SideStore 实例相关的所有钥匙串项目吗？")
         }
         .alert("导出描述文件", isPresented: $showDumpProfilesAlert) {
-            SwiftUI.Button("OK", role: .cancel) {}
+            SwiftUI.Button("好", role: .cancel) {}
         } message: {
             Text(dumpProfilesAlertMessage)
         }
@@ -717,7 +717,7 @@ struct DeveloperOptionsView: View {
                     let toastView = ToastView(text: NSLocalizedString("Successfully imported '\(email)'!", comment: ""), detailText: "SideStore 应该已完全可用！")
                     toastView.show(in: top)
                 } catch {
-                    let toastView = ToastView(text: NSLocalizedString("Failed to import account JSON!", comment: ""), detailText: error.localizedDescription)
+                    let toastView = ToastView(text: NSLocalizedString("Failed to import account JSON!", value: "导入账户 JSON 失败！", comment: ""), detailText: error.localizedDescription)
                     toastView.show(in: top)
                 }
             }
@@ -738,7 +738,7 @@ struct DeveloperOptionsView: View {
                     let toastView = ToastView(text: NSLocalizedString("Successfully imported '\(email)'!", comment: ""), detailText: "SideStore 应该已完全可用！")
                     toastView.show(in: top)
                 } catch {
-                    let toastView = ToastView(text: NSLocalizedString("Failed to import account JSON!", comment: ""), detailText: error.localizedDescription)
+                    let toastView = ToastView(text: NSLocalizedString("Failed to import account JSON!", value: "导入账户 JSON 失败！", comment: ""), detailText: error.localizedDescription)
                     toastView.show(in: top)
                 }
             }
@@ -749,13 +749,13 @@ struct DeveloperOptionsView: View {
     private func exportAccountJSON(password: String) {
         guard let top = UIApplication.shared.topViewController() else { return }
         guard let account = ImportExport.exportAccountJSON(password: password) else {
-            let toastView = ToastView(text: NSLocalizedString("Failed to export account!", comment: ""), detailText: "未找到账户或缺少凭据。")
+            let toastView = ToastView(text: NSLocalizedString("Failed to export account!", value: "导出账户失败！", comment: ""), detailText: "未找到账户或缺少凭据。")
             toastView.show(in: top)
             return
         }
         
         guard let accountData = try? Foundation.JSONEncoder().encode(account) else {
-            let toastView = ToastView(text: NSLocalizedString("Failed to export account data!", comment: ""), detailText: "账户格式错误。")
+            let toastView = ToastView(text: NSLocalizedString("Failed to export account data!", value: "导出账户数据失败！", comment: ""), detailText: "账户格式错误。")
             toastView.show(in: top)
             return
         }
@@ -770,7 +770,7 @@ struct DeveloperOptionsView: View {
             TVWebFileTransferManager.shared.startExport(fileURL: tmpPath, title: "导出账户", presentingVC: top)
             #endif
         } catch {
-            let toastView = ToastView(text: NSLocalizedString("Failed to export account!", comment: ""), detailText: error.localizedDescription)
+            let toastView = ToastView(text: NSLocalizedString("Failed to export account!", value: "导出账户失败！", comment: ""), detailText: error.localizedDescription)
             toastView.show(in: top)
         }
     }
@@ -836,12 +836,12 @@ struct DeveloperOptionsView: View {
             do {
                 try await startEMProxy()
                 await MainActor.run {
-                    let toastView = ToastView(text: NSLocalizedString("Started EMProxy", comment: ""), detailText: "EMProxy 回环服务器正在运行。")
+                    let toastView = ToastView(text: NSLocalizedString("Started EMProxy", value: "已启动 EMProxy", comment: ""), detailText: "EMProxy 回环服务器正在运行。")
                     toastView.show(in: top)
                 }
             } catch {
                 await MainActor.run {
-                    let toastView = ToastView(text: NSLocalizedString("Failed to start EMProxy!", comment: ""), detailText: error.localizedDescription)
+                    let toastView = ToastView(text: NSLocalizedString("Failed to start EMProxy!", value: "启动 EMProxy 失败！", comment: ""), detailText: error.localizedDescription)
                     toastView.show(in: top)
                 }
             }
@@ -854,12 +854,12 @@ struct DeveloperOptionsView: View {
             do {
                 try await stopEMProxy()
                 await MainActor.run {
-                    let toastView = ToastView(text: NSLocalizedString("Stopped EMProxy", comment: ""), detailText: "EMProxy 回环服务器已停止。")
+                    let toastView = ToastView(text: NSLocalizedString("Stopped EMProxy", value: "已停止 EMProxy", comment: ""), detailText: "EMProxy 回环服务器已停止。")
                     toastView.show(in: top)
                 }
             } catch {
                 await MainActor.run {
-                    let toastView = ToastView(text: NSLocalizedString("Failed to stop EMProxy!", comment: ""), detailText: error.localizedDescription)
+                    let toastView = ToastView(text: NSLocalizedString("Failed to stop EMProxy!", value: "停止 EMProxy 失败！", comment: ""), detailText: error.localizedDescription)
                     toastView.show(in: top)
                 }
             }
@@ -871,10 +871,10 @@ struct DeveloperOptionsView: View {
         let started = BackgroundServiceManager.ensureBackgroundServicesStarted()
         let modeName = UserDefaults.standard.backgroundServiceMode.displayName
         if started {
-            let toastView = ToastView(text: NSLocalizedString("Started Background Service", comment: ""), detailText: "\(modeName) 保活正在运行。")
+            let toastView = ToastView(text: NSLocalizedString("Started Background Service", value: "后台服务已启动", comment: ""), detailText: "\(modeName) 保活正在运行。")
             toastView.show(in: top)
         } else {
-            let toastView = ToastView(text: NSLocalizedString("Background Service Disabled", comment: ""), detailText: "Enable background service in User Customizations.")
+            let toastView = ToastView(text: NSLocalizedString("Background Service Disabled", value: "后台服务已禁用", comment: ""), detailText: "Enable background service in User Customizations.")
             toastView.show(in: top)
         }
     }
@@ -882,18 +882,18 @@ struct DeveloperOptionsView: View {
     private func triggerStopBackgroundService() {
         guard let top = UIApplication.shared.topViewController() else { return }
         BackgroundServiceManager.stop()
-        let toastView = ToastView(text: NSLocalizedString("Stopped Background Service", comment: ""), detailText: "后台保活服务已停止。")
+        let toastView = ToastView(text: NSLocalizedString("Stopped Background Service", value: "后台服务已停止", comment: ""), detailText: "后台保活服务已停止。")
         toastView.show(in: top)
     }
     
     private func triggerReloadAllWidgets() {
         #if !os(tvOS)
         WidgetCenter.shared.reloadAllTimelines()
-        let title = NSLocalizedString("Reloaded All Widgets", comment: "")
+        let title = NSLocalizedString("Reloaded All Widgets", value: "已重载全部小组件", comment: "")
         let detail = "已触发全部小组件的时间线刷新。"
         #else
         NotificationCenter.default.post(name: .TVTopShelfItemsDidChange, object: nil)
-        let title = NSLocalizedString("Reloaded Top Shelf", comment: "")
+        let title = NSLocalizedString("Reloaded Top Shelf", value: "已重新加载 Top Shelf", comment: "")
         let detail = "已触发 Top Shelf 刷新。"
         #endif
         if let top = UIApplication.shared.topViewController() {
@@ -918,7 +918,7 @@ struct DeveloperOptionsView: View {
                 toastView.show(in: top)
             }
         } catch {
-            let toastView = ToastView(text: NSLocalizedString("Failed to Rotate Log", comment: ""), detailText: error.localizedDescription)
+            let toastView = ToastView(text: NSLocalizedString("Failed to Rotate Log", value: "日志轮转失败", comment: ""), detailText: error.localizedDescription)
             toastView.show(in: top)
         }
     }

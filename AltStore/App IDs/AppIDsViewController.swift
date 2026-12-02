@@ -100,7 +100,7 @@ private extension AppIDsViewController
             cell.bannerView.iconImageView.isHidden = true
             cell.bannerView.button.isIndicatingActivity = false
             
-            cell.bannerView.buttonLabel.text = NSLocalizedString("Expires in", value: "到期剩余", comment: "")
+            cell.bannerView.buttonLabel.text = NSLocalizedString("Expires in", value: "到期时间", comment: "")
             
             let attributedAccessibilityLabel = NSMutableAttributedString(string: appID.name + ". ")
             

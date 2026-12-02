@@ -112,7 +112,7 @@ struct ConnectionConfigView: View {
                         }
                         if !config.overrideTunnelPeerIp.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
                             networkConfigRow(
-                                label: "Active",
+                                label: "已激活",
                                 text: Binding<String?>(get: { config.overrideTunnelPeerActive.rawValue }, set: { _ in }),
                                 editable: false,
                                 textColor: config.overrideTunnelPeerActive == .yes ? .green : .red
@@ -180,7 +180,7 @@ struct ConnectionConfigView: View {
             .navigationTitle("连接配置")
             .toolbar {
                 ToolbarItem(placement: .topBarTrailing) {
-                    SButton("Confirm") {
+                    SButton("确认") {
                         Task { await commitChanges() }
                     }
                 }
@@ -198,7 +198,7 @@ struct ConnectionConfigView: View {
                 acceptIPv6ConnectionConfig = UserDefaults.standard.acceptIPv6ConnectionConfig
             }
             .alert("配置无效", isPresented: $showValidationErrorAlert) {
-                SwiftUI.Button("OK", role: .cancel) {}
+                SwiftUI.Button("好", role: .cancel) {}
             } message: {
                 Text(validationError ?? "请检查你的配置设置。")
             }
@@ -223,7 +223,7 @@ struct ConnectionConfigView: View {
                     SwiftUI.Button(action: {
                         showConfirmDialog = false
                     }) {
-                        Text("OK")
+                        Text("好")
                             .font(.system(size: 17, weight: .semibold))
                             .foregroundColor(.white)
                             .frame(maxWidth: .infinity)

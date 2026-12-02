@@ -40,7 +40,7 @@ struct BonjourDiscoveryView: View {
                 domainsList
             }
         }
-        .navigationTitle("Discovery")
+        .navigationTitle("发现")
         #if !os(tvOS)
         .navigationBarTitleDisplayMode(.inline)
         #endif
@@ -65,12 +65,12 @@ struct BonjourDiscoveryView: View {
                         SwiftUI.Button {
                             viewModel.domainGroupByFirstLetter = false
                         } label: {
-                            Label("None", systemImage: !viewModel.domainGroupByFirstLetter ? "checkmark" : "")
+                            Label("无", systemImage: !viewModel.domainGroupByFirstLetter ? "checkmark" : "")
                         }
                         SwiftUI.Button {
                             viewModel.domainGroupByFirstLetter = true
                         } label: {
-                            Label("First Letter", systemImage: viewModel.domainGroupByFirstLetter ? "checkmark" : "")
+                            Label("首字母", systemImage: viewModel.domainGroupByFirstLetter ? "checkmark" : "")
                         }
                     } label: {
                         Label("分组方式", systemImage: "rectangle.3.group")
@@ -80,12 +80,12 @@ struct BonjourDiscoveryView: View {
                         SwiftUI.Button {
                             viewModel.domainSortAscending = true
                         } label: {
-                            Label("Name (A to Z)", systemImage: viewModel.domainSortAscending ? "checkmark" : "")
+                            Label("名称（A 到 Z）", systemImage: viewModel.domainSortAscending ? "checkmark" : "")
                         }
                         SwiftUI.Button {
                             viewModel.domainSortAscending = false
                         } label: {
-                            Label("Name (Z to A)", systemImage: !viewModel.domainSortAscending ? "checkmark" : "")
+                            Label("名称（Z 到 A）", systemImage: !viewModel.domainSortAscending ? "checkmark" : "")
                         }
                     } label: {
                         Label("排序方式", systemImage: "arrow.up.arrow.down")
@@ -155,7 +155,7 @@ struct BonjourDiscoveryView: View {
             SwiftUI.Button {
                 startAutoRefresh()
             } label: {
-                Label("Retry", systemImage: "arrow.clockwise")
+                Label("重试", systemImage: "arrow.clockwise")
                     .font(.subheadline.weight(.medium))
             }
             .padding(.top, 4)
@@ -166,7 +166,7 @@ struct BonjourDiscoveryView: View {
                     .foregroundColor(.secondary)
                     .multilineTextAlignment(.center)
                 
-                Text("**Settings -> apps -> SideStore -> LocalNetworkAccess = toggle on**")
+                Text("**设置 -> 应用 -> SideStore -> 本地网络访问 = 开启**")
                     .font(.caption.bold())
                     .foregroundColor(.secondary)
                     .multilineTextAlignment(.center)
@@ -363,7 +363,7 @@ struct ServiceTypesView: View {
             SwiftUI.Button {
                 startAutoRefresh()
             } label: {
-                Label("Retry", systemImage: "arrow.clockwise")
+                Label("重试", systemImage: "arrow.clockwise")
                     .font(.subheadline.weight(.medium))
             }
             .padding(.top, 4)
@@ -374,7 +374,7 @@ struct ServiceTypesView: View {
                     .foregroundColor(.secondary)
                     .multilineTextAlignment(.center)
                 
-                Text("**Settings -> apps -> SideStore -> LocalNetworkAccess = toggle on**")
+                Text("**设置 -> 应用 -> SideStore -> 本地网络访问 = 开启**")
                     .font(.caption.bold())
                     .foregroundColor(.secondary)
                     .multilineTextAlignment(.center)
@@ -609,7 +609,7 @@ struct ServiceInstancesView: View {
             SwiftUI.Button {
                 startAutoRefresh()
             } label: {
-                Label("Retry", systemImage: "arrow.clockwise")
+                Label("重试", systemImage: "arrow.clockwise")
                     .font(.subheadline.weight(.medium))
             }
             .padding(.top, 4)
@@ -620,7 +620,7 @@ struct ServiceInstancesView: View {
                     .foregroundColor(.secondary)
                     .multilineTextAlignment(.center)
                 
-                Text("**Settings -> apps -> SideStore -> LocalNetworkAccess = toggle on**")
+                Text("**设置 -> 应用 -> SideStore -> 本地网络访问 = 开启**")
                     .font(.caption.bold())
                     .foregroundColor(.secondary)
                     .multilineTextAlignment(.center)
@@ -832,7 +832,7 @@ struct ServiceDetailView: View {
             SwiftUI.Button {
                 viewModel.resolveService(service)
             } label: {
-                Label("Retry", systemImage: "arrow.clockwise")
+                Label("重试", systemImage: "arrow.clockwise")
                     .font(.subheadline.weight(.medium))
             }
             .padding(.top, 4)
@@ -900,7 +900,7 @@ struct ServiceDetailView: View {
             }
             
             // Connection Info (Hostname, Addresses, Port, Type, Domain)
-            Section(header: Text("Connection")) {
+            Section(header: Text("连接")) {
                 DetailRow(label: "Hostname", value: resolved.hostname, onCopy: copyWithFeedback)
                 
                 if !viewModel.resolvedAddressItems.isEmpty {
@@ -987,7 +987,7 @@ struct ServiceDetailView: View {
                             SwiftUI.Button {
                                 copyWithFeedback("\(record.key) = \(record.value)")
                             } label: {
-                                Label("Copy", systemImage: "doc.on.doc")
+                                Label("复制", systemImage: "doc.on.doc")
                             }
                         }
                     }

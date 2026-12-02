@@ -56,7 +56,7 @@ struct CertificatesPortalListView: View {
                                 certificateToRevoke = cert
                                 showRevokeConfirmation = true
                             } label: {
-                                Label("Revoke", systemImage: "trash")
+                                Label("撤销", systemImage: "trash")
                             }
                         }
                         #endif
@@ -65,7 +65,7 @@ struct CertificatesPortalListView: View {
                                 certificateToRevoke = cert
                                 showRevokeConfirmation = true
                             } label: {
-                                Label("Revoke", systemImage: "trash")
+                                Label("撤销", systemImage: "trash")
                             }
                         }
                     }
@@ -78,7 +78,7 @@ struct CertificatesPortalListView: View {
         #else
         .listStyle(GroupedListStyle())
         #endif
-        .navigationTitle("Certificates")
+        .navigationTitle("证书")
         .refreshable {
             await viewModel.fetchCertificates(presentingViewController: presentingViewController, isPullToRefresh: true)
         }
@@ -86,7 +86,7 @@ struct CertificatesPortalListView: View {
             Alert(
                 title: Text("吊销证书？"),
                 message: Text("Are you sure you want to revoke '\(certificateToRevoke?.name ?? "this certificate")' on the Apple Developer Portal? This action cannot be undone."),
-                primaryButton: .destructive(Text("Revoke")) {
+                primaryButton: .destructive(Text("撤销")) {
                     if let cert = certificateToRevoke {
                         Task {
                             _ = await viewModel.revokeCertificate(cert, presentingViewController: presentingViewController)
@@ -130,7 +130,7 @@ private struct CertificatePortalRow: View {
                         .foregroundColor(.red)
                         .cornerRadius(6)
                 } else {
-                    Text("Active")
+                    Text("已激活")
                         .font(.caption2)
                         .fontWeight(.medium)
                         .padding(.horizontal, 6)

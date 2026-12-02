@@ -55,7 +55,7 @@ extension AltAppIconsViewController
             case .classic: return NSLocalizedString("Classic", value: "经典", comment: "")
             case .modern: return NSLocalizedString("Modern", value: "现代", comment: "")
 //            case .gradient: return NSLocalizedString("Gradient", value: "渐变", comment: "")
-//            case .recessed: return NSLocalizedString("Recessed", value: "内嵌", comment: "")
+//            case .recessed: return NSLocalizedString("Recessed", value: "内嵌式", comment: "")
             }
         }
     }
@@ -75,7 +75,7 @@ class AltAppIconsViewController: UICollectionViewController
     {
         super.viewDidLoad()
         
-        self.title = NSLocalizedString("Change App Icon", value: "更换应用图标", comment: "")
+        self.title = NSLocalizedString("Change App Icon", value: "更改应用图标", comment: "")
         
         let collectionViewLayout = self.makeLayout()
         self.collectionView.collectionViewLayout = collectionViewLayout
@@ -223,7 +223,7 @@ extension AltAppIconsViewController
                     self.currentAlternateIconName = UIApplication.shared.alternateIconName
                     self.collectionView.reloadData()
                     
-                    let alertController = UIAlertController(title: NSLocalizedString("Unable to Change App Icon", value: "无法更换应用图标", comment: ""),
+                    let alertController = UIAlertController(title: NSLocalizedString("Unable to Change App Icon", value: "无法更改应用图标", comment: ""),
                                                             message: error.localizedDescription,
                                                             preferredStyle: .alert)
                     alertController.addAction(.ok)

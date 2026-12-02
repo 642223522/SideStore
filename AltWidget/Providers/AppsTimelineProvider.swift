@@ -128,7 +128,7 @@ extension AppsTimelineProviderBase
             // To reduce memory consumption, we only generate entries for the next week. This includes:
             // * 1 for each day the "least expired" app is valid (up to 7)
             // * 1 "0 days remaining"
-            // * 1 "Expired"
+            // * 1 "已过期"
             
             let numberOfEntries = min(numberOfDays, 7) + 2
             

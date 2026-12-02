@@ -88,7 +88,7 @@ private struct AppDetailWidgetView: View
                                 let expirationText: Text = {
                                     switch daysRemaining
                                     {
-                                    case ..<0: return Text("Expired")
+                                    case ..<0: return Text("已过期")
                                     case 1: return Text("1 day")
                                     default: return Text("\(daysRemaining) days")
                                     }
@@ -133,7 +133,7 @@ private struct AppDetailWidgetView: View
             else
             {
                 VStack(spacing: 4) {
-                    Text("Open SideStore")
+                    Text("打开 SideStore")
                         .font(.system(.subheadline, design: .rounded))
                         .fontWeight(.semibold)
                         .foregroundColor(Color.white.opacity(0.8))

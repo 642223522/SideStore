@@ -501,7 +501,7 @@ class CertificatesViewModel: ObservableObject {
         let sorted = sortCertificates(certificates)
         switch currentGroup {
         case .none:
-            return [GroupedCertificates(name: "Certificates", certificates: sorted)]
+            return [GroupedCertificates(name: "证书", certificates: sorted)]
         case .keys:
             let withKeys    = sorted.filter { self.hasPrivateKey(for: $0) }
             let withoutKeys = sorted.filter { !self.hasPrivateKey(for: $0) }
@@ -518,7 +518,7 @@ class CertificatesViewModel: ObservableObject {
             return grouped.keys.sorted().map { GroupedCertificates(name: $0, certificates: grouped[$0] ?? []) }
         case .type:
             let grouped = Dictionary(grouping: sorted) { cert -> String in
-                cert.certificateType ?? getBriefInfo(for: cert.data)?.type ?? "Other"
+                cert.certificateType ?? getBriefInfo(for: cert.data)?.type ?? "其他"
             }
             return grouped.keys.sorted().map { GroupedCertificates(name: $0, certificates: grouped[$0] ?? []) }
         case .creationDate:

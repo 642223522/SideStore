@@ -163,7 +163,7 @@ public struct DirectoryExplorerView: View {
             return Alert(
                 title: Text("重命名“\(item.name)”"),
                 message: Text("输入此项目的新名称："),
-                primaryButton: .default(Text("Rename")) {
+                primaryButton: .default(Text("重命名")) {
                     vm.rename(item: item, to: vm.renameInput)
                 },
                 secondaryButton: .cancel()
@@ -174,7 +174,7 @@ public struct DirectoryExplorerView: View {
             return Alert(
                 title: Text(count == 1 ? "重命名项目" : "批量重命名 \(count) 个项目"),
                 message: Text(count == 1 ? "输入新名称：" : "输入基础名称（项目将被重命名为 Name_1、Name_2...）："),
-                primaryButton: .default(Text("Rename")) {
+                primaryButton: .default(Text("重命名")) {
                     vm.bulkRenameSelected(to: input)
                 },
                 secondaryButton: .cancel()
@@ -194,7 +194,7 @@ public struct DirectoryExplorerView: View {
             return Alert(
                 title: Text("存储浏览器错误"),
                 message: Text(message),
-                dismissButton: .default(Text("OK"))
+                dismissButton: .default(Text("好"))
             )
         }
     }
@@ -319,8 +319,8 @@ private struct SelectionActionBarView: View {
     
     var body: some View {
         let count = selectedURLs.count
-        let copyTitle = count > 0 ? "复制 (\(count))" : "Copy"
-        let renameTitle = count > 0 ? "重命名 (\(count))" : "Rename"
+        let copyTitle = count > 0 ? "复制 (\(count))" : "复制"
+        let renameTitle = count > 0 ? "重命名 (\(count))" : "重命名"
         let deleteTitle = count > 0 ? "删除 (\(count))" : "删除"
         let isAllSelected = count > 0 && count == filteredCount
         let selectTitle = isAllSelected ? "取消全选" : "全选"
@@ -535,7 +535,7 @@ private struct TrailingToolbarMenuView: View {
         } label: {
             Image(systemName: "ellipsis.circle")
         }
-        .confirmationDialog("Options", isPresented: $showTvMenu) {
+        .confirmationDialog("选项", isPresented: $showTvMenu) {
             SwiftUI.Button(isSelectionMode ? "完成选择" : "选择") {
                 viewModel.isSelectionMode.toggle()
                 if !viewModel.isSelectionMode { viewModel.selectedURLs.removeAll() }
@@ -586,7 +586,7 @@ private struct ItemContextMenuView: View {
             SwiftUI.Button {
                 viewModel.copyToClipboard(item: item)
             } label: {
-                Label("Copy", systemImage: "doc.on.doc")
+                Label("复制", systemImage: "doc.on.doc")
             }
             
             SwiftUI.Button {
@@ -594,7 +594,7 @@ private struct ItemContextMenuView: View {
                 viewModel.itemToRename = item
                 viewModel.activeAlert = .rename(item)
             } label: {
-                Label("Rename", systemImage: "pencil")
+                Label("重命名", systemImage: "pencil")
             }
             
             if !item.isDirectory {

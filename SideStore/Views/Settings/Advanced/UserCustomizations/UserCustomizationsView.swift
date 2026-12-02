@@ -111,7 +111,7 @@ struct UserCustomizationsView: View {
 
                 // Section 1: ANISETTE
                 VStack(alignment: .leading, spacing: 8) {
-                    Text("ANISETTE")
+                    Text("Anisette")
                         .font(.system(size: 13, weight: .semibold))
                         .foregroundColor(Color.white.opacity(0.6))
                         .padding(.horizontal, 16)
@@ -175,7 +175,7 @@ struct UserCustomizationsView: View {
 
                 // Section: SIDESIGN
                 VStack(alignment: .leading, spacing: 8) {
-                    Text("SIDESIGN")
+                    Text("SideSign")
                         .font(.system(size: 13, weight: .semibold))
                         .foregroundColor(Color.white.opacity(0.6))
                         .padding(.horizontal, 16)
@@ -514,7 +514,7 @@ struct UserCustomizationsView: View {
                 #if !os(tvOS)
                 .keyboardType(editDialog?.keyboardType ?? .default)
                 #endif
-            SwiftUI.Button("OK") {
+            SwiftUI.Button("好") {
                 if let dialog = editDialog {
                     dialog.onSave(editingValueText)
                 }
@@ -1023,7 +1023,7 @@ struct UserCustomizationsView: View {
     private func exportWireGuardConfig() {
         guard let url = Bundle.main.url(forResource: "SideStore", withExtension: "conf") else {
             if let top = UIApplication.shared.topViewController() {
-                let toastView = ToastView(text: NSLocalizedString("SideStore.conf missing!", comment: ""), detailText: "无法在包资源中找到 SideStore.conf。")
+                let toastView = ToastView(text: NSLocalizedString("SideStore.conf missing!", value: "缺少 SideStore.conf！", comment: ""), detailText: "无法在包资源中找到 SideStore.conf。")
                 toastView.show(in: top)
             }
             return
@@ -1034,25 +1034,25 @@ struct UserCustomizationsView: View {
     private func presentResetAdiDialog() {
         guard let top = UIApplication.shared.topViewController() else { return }
         let alertController = UIAlertController(
-            title: NSLocalizedString("Reset adi.pb", comment: ""),
-            message: NSLocalizedString("This will sign you out of Apple ID in SideStore and clear the provisioned adi.pb data from your Keychain. Your active signing certificate will be preserved.", comment: ""),
+            title: NSLocalizedString("Reset adi.pb", value: "重置 adi.pb", comment: ""),
+            message: NSLocalizedString("This will sign you out of Apple ID in SideStore and clear the provisioned adi.pb data from your Keychain. Your active signing certificate will be preserved.", value: "这将退出 SideStore 中的 Apple ID，并清除钥匙串中已配置的 adi.pb 数据。你当前有效的签名证书将会保留。", comment: ""),
             preferredStyle: .alert
         )
         let contentVC = ResetAdiAlertViewController()
         alertController.setValue(contentVC, forKey: "contentViewController")
         
-        let cancelAction = UIAlertAction(title: NSLocalizedString("Cancel", comment: ""), style: .cancel, handler: nil)
-        let resetAction = UIAlertAction(title: NSLocalizedString("Reset & Sign Out", comment: ""), style: .destructive) { _ in
+        let cancelAction = UIAlertAction(title: NSLocalizedString("Cancel", value: "取消", comment: ""), style: .cancel, handler: nil)
+        let resetAction = UIAlertAction(title: NSLocalizedString("Reset & Sign Out", value: "重置并退出登录", comment: ""), style: .destructive) { _ in
             let keepHeaders = contentVC.isKeepHeadersChecked
             Task {
                 await AuthManager.shared.signOut(keepCertificate: true, keepAnisetteData: false, keepAnisetteHeaders: keepHeaders)
                 debugLog("Reset adi.pb (keepAnisetteHeaders: \(keepHeaders)) and signed out")
                 if let topVC = UIApplication.shared.topViewController() {
                     let detail = keepHeaders
-                        ? NSLocalizedString("Signed out of Apple ID. You can now sign back in with fresh provisioning.", comment: "")
-                        : NSLocalizedString("Signed out of Apple ID. Reset adi.pb and header configs to defaults.", comment: "")
+                        ? NSLocalizedString("Signed out of Apple ID. You can now sign back in with fresh provisioning.", value: "已退出 Apple ID。现在你可以重新登录并进行全新配置。", comment: "")
+                        : NSLocalizedString("Signed out of Apple ID. Reset adi.pb and header configs to defaults.", value: "已退出 Apple ID。adi.pb 和请求头配置已重置为默认值。", comment: "")
                     ToastView(
-                        text: NSLocalizedString("Cleared adi.pb!", comment: ""),
+                        text: NSLocalizedString("Cleared adi.pb!", value: "已清除 adi.pb！", comment: ""),
                         detailText: detail
                     ).show(in: topVC)
                 }

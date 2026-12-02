@@ -80,13 +80,13 @@ struct PairingFileManagementView: View {
                 return Alert(
                     title: Text("配对文件已重置"),
                     message: Text("所有配对文件已重置。请重启 SideStore。"),
-                    dismissButton: .default(Text("OK"))
+                    dismissButton: .default(Text("好"))
                 )
             case .importError(let msg):
                 return Alert(
                     title: Text("导入错误"),
                     message: Text(LocalizedStringKey(msg)),
-                    dismissButton: .default(Text("OK"))
+                    dismissButton: .default(Text("好"))
                 )
             }
         }
@@ -141,7 +141,7 @@ struct PairingFileManagementView: View {
                             .frame(width: 7, height: 7)
                             .shadow(color: (viewModel.preferredProtocol != nil ? ledColor(for: viewModel.preferredProtocol!) : Color.gray).opacity(0.8), radius: 3)
 
-                        Text(viewModel.preferredProtocol != nil ? activeProtocolTagText(for: viewModel.preferredProtocol!) : "None")
+                        Text(viewModel.preferredProtocol != nil ? activeProtocolTagText(for: viewModel.preferredProtocol!) : "无")
                             .font(.system(size: 13, weight: .semibold, design: .monospaced))
                             .foregroundColor(.white)
                     }
@@ -209,7 +209,7 @@ struct PairingFileManagementView: View {
                                     await viewModel.activate(proto: proto)
                                 }
                             } label: {
-                                Label("Activate", systemImage: "bolt.fill")
+                                Label("激活", systemImage: "bolt.fill")
                             }
                         }
 
@@ -259,7 +259,7 @@ struct PairingFileManagementView: View {
                     }
                     if proto == .rppairing {
                         if let id = remoteRP?.identifier, !id.isEmpty {
-                            identifierRow(label: "Identifier", value: id, fieldKey: "rp_identifier")
+                            identifierRow(label: "标识符", value: id, fieldKey: "rp_identifier")
                             divider
                         }
                         infoRow(label: "密钥材料", value: (remoteRP?.publicKey != nil && remoteRP?.privateKey != nil) ? "公钥与私钥正常" : "密钥不完整")
@@ -330,7 +330,7 @@ struct PairingFileManagementView: View {
             Spacer()
 
             if isValid {
-                Text("Configured")
+                Text("已配置")
                     .font(.system(size: 12, weight: .semibold))
                     .foregroundColor(.green)
                     .padding(.horizontal, 8)
@@ -338,7 +338,7 @@ struct PairingFileManagementView: View {
                     .background(Color.green.opacity(0.15))
                     .cornerRadius(6)
             } else {
-                Text("Invalid")
+                Text("无效")
                     .font(.system(size: 12, weight: .semibold))
                     .foregroundColor(.orange)
                     .padding(.horizontal, 8)
@@ -367,7 +367,7 @@ struct PairingFileManagementView: View {
 
             Spacer()
 
-            Text("Missing")
+            Text("缺失")
                 .font(.system(size: 12, weight: .semibold))
                 .foregroundColor(.red)
                 .padding(.horizontal, 8)
@@ -424,7 +424,7 @@ struct PairingFileManagementView: View {
     @ViewBuilder
     private func protocolStatusRow(for proto: PairingProtocol) -> some View {
         HStack {
-            Text("Status")
+            Text("状态")
                 .font(.system(size: 14))
                 .foregroundColor(Color.white.opacity(0.6))
 
@@ -438,7 +438,7 @@ struct PairingFileManagementView: View {
                             .frame(width: 7, height: 7)
                             .shadow(color: ledColor(for: proto).opacity(0.8), radius: 3)
 
-                        Text("Active")
+                        Text("已激活")
                             .font(.system(size: 13, weight: .semibold, design: .monospaced))
                             .foregroundColor(.white)
                     }
@@ -454,7 +454,7 @@ struct PairingFileManagementView: View {
                             .frame(width: 7, height: 7)
                             .shadow(color: Color.yellow.opacity(0.8), radius: 3)
 
-                        Text("Preferred")
+                        Text("首选")
                             .font(.system(size: 13, weight: .semibold, design: .monospaced))
                             .foregroundColor(.white)
                     }
@@ -500,7 +500,7 @@ struct PairingFileManagementView: View {
 
     private var managementSection: some View {
         VStack(alignment: .leading, spacing: 8) {
-            Text("MANAGEMENT")
+            Text("管理")
                 .font(.system(size: 13, weight: .semibold))
                 .foregroundColor(Color.white.opacity(0.6))
                 .padding(.horizontal, 4)

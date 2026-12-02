@@ -91,7 +91,7 @@ class RevokeCertificatesAlertViewController: UIViewController {
             serialLabel.numberOfLines = 1
 
             let expLabel = UILabel()
-            let expDate = cert.expiryDate != Date.distantPast ? ISO8601DateFormatter().string(from: cert.expiryDate) : "Unknown"
+            let expDate = cert.expiryDate != Date.distantPast ? ISO8601DateFormatter().string(from: cert.expiryDate) : "未知"
             expLabel.text = "Expires: \(expDate.prefix(10))"
             expLabel.font = .systemFont(ofSize: 11, weight: .regular)
             expLabel.textColor = .secondaryLabel

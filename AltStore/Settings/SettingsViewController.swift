@@ -507,7 +507,7 @@ private extension SettingsViewController
             }
             else
             {
-                settingsHeaderFooterView.secondaryLabel.text = NSLocalizedString("Sign in with your Apple ID to download apps from SideStore.", value: "使用你的 Apple ID 登录，以从 SideStore 下载应用。", comment: "")
+                settingsHeaderFooterView.secondaryLabel.text = NSLocalizedString("Sign in with your Apple ID to download apps from SideStore.", value: "使用 Apple ID 登录，即可从 SideStore 下载应用。", comment: "")
             }
             
         case .patreon:
@@ -530,11 +530,11 @@ private extension SettingsViewController
         case .appRefresh:
             if isHeader
             {
-                settingsHeaderFooterView.primaryLabel.text = NSLocalizedString("REFRESHING APPS", value: "刷新应用", comment: "")
+                settingsHeaderFooterView.primaryLabel.text = NSLocalizedString("REFRESHING APPS", value: "正在刷新应用", comment: "")
             }
             else
             {
-                settingsHeaderFooterView.secondaryLabel.text = NSLocalizedString("Enable Background Refresh to automatically refresh apps in the background when connected to Wi-Fi. \n\nEnable Disable Idle Timeout to allow SideStore to keep your device awake during a refresh or install of any apps.", value: "开启「后台刷新」后，连接 Wi-Fi 时会自动在后台刷新应用。\\n\\n开启「禁用闲置超时」后，SideStore 在刷新或安装应用期间可保持设备唤醒。", comment: "")
+                settingsHeaderFooterView.secondaryLabel.text = NSLocalizedString("Enable Background Refresh to automatically refresh apps in the background when connected to Wi-Fi. \n\nEnable Disable Idle Timeout to allow SideStore to keep your device awake during a refresh or install of any apps.", value: "开启后台刷新后，连接 Wi-Fi 时会自动在后台刷新应用。 \n\n开启“禁用闲置超时”后，SideStore 在刷新或安装任何应用期间可保持你的设备唤醒。", comment: "")
             }
             
         case .display:
@@ -544,7 +544,7 @@ private extension SettingsViewController
             }
             else
             {
-                settingsHeaderFooterView.secondaryLabel.text = NSLocalizedString("Personalize your SideStore experience by choosing an alternate app icon.", value: "选择一个备用图标，个性化你的 SideStore。", comment: "")
+                settingsHeaderFooterView.secondaryLabel.text = NSLocalizedString("Personalize your SideStore experience by choosing an alternate app icon.", value: "选择一个备用应用图标，个性化你的 SideStore 体验。", comment: "")
             }
             
             
@@ -558,7 +558,7 @@ private extension SettingsViewController
             }
             else
             {
-                settingsHeaderFooterView.secondaryLabel.text = NSLocalizedString("Free up disk space by removing non-essential data, such as temporary files and backups for uninstalled apps.", value: "删除非必要数据以释放磁盘空间，例如临时文件和已卸载应用的备份。", comment: "")
+                settingsHeaderFooterView.secondaryLabel.text = NSLocalizedString("Free up disk space by removing non-essential data, such as temporary files and backups for uninstalled apps.", value: "删除非必要数据（如临时文件和已卸载应用的备份）来释放磁盘空间。", comment: "")
             }
             
         case .credits:
@@ -595,7 +595,7 @@ private extension SettingsViewController
         //     }
         //     else
         //     {
-        //         settingsHeaderFooterView.secondaryLabel.text = NSLocalizedString("If you've removed the 3-sideloaded app limit via the MacDirtyCow exploit, disable this setting to sideload more than 3 apps at a time.", value: "如果你已通过 MacDirtyCow 漏洞移除了 3 个侧载应用的限制，请关闭此设置，即可一次侧载超过 3 个应用。", comment: "")
+        //         settingsHeaderFooterView.secondaryLabel.text = NSLocalizedString("If you've removed the 3-sideloaded app limit via the MacDirtyCow exploit, disable this setting to sideload more than 3 apps at a time.", value: "如果你已通过 MacDirtyCow 漏洞移除了 3 个侧载应用的上限，请关闭此设置，即可一次侧载超过 3 个应用。", comment: "")
         //     }
             
         }
@@ -656,7 +656,7 @@ private extension SettingsViewController
         
         let alertController = UIAlertController(
             title: NSLocalizedString("Sign Out", value: "退出登录", comment: ""),
-            message: NSLocalizedString("Are you sure you want to sign out? You will no longer be able to install or refresh apps once you sign out.", value: "确定要退出登录吗？退出后你将无法安装或刷新应用。", comment: ""),
+            message: NSLocalizedString("Are you sure you want to sign out? You will no longer be able to install or refresh apps once you sign out.", value: "确定要退出登录吗？退出后将无法再安装或刷新应用。", comment: ""),
             preferredStyle: .alert
         )
         
@@ -793,10 +793,10 @@ private extension SettingsViewController
     func clearCache()
     {
         let makeCacheTitle: (String) -> String = { sizeString in
-            String(format: NSLocalizedString("Are you sure you want to clear SideStore's cache?\n\nCache Size: %@", value: "确定要清除 SideStore 的缓存吗？\\n\\n缓存大小：%@", comment: ""), sizeString)
+            String(format: NSLocalizedString("Are you sure you want to clear SideStore's cache?\n\nCache Size: %@", value: "确定要清除 SideStore 的缓存吗？\n\n缓存大小：%@", comment: ""), sizeString)
         }
         let alertController = UIAlertController(title: makeCacheTitle(NSLocalizedString("Calculating…", value: "正在计算…", comment: "")),
-                                                message: NSLocalizedString("This will remove all temporary files as well as backups for uninstalled apps.", value: "这会删除全部临时文件以及已卸载应用的备份。", comment: ""),
+                                                message: NSLocalizedString("This will remove all temporary files as well as backups for uninstalled apps.", value: "这将删除所有临时文件以及已卸载应用的备份。", comment: ""),
                                                 preferredStyle: .actionSheet)
         alertController.addAction(UIAlertAction(title: UIAlertAction.cancel.title, style: UIAlertAction.cancel.style) { [weak self] _ in
             self?.tableView.indexPathForSelectedRow.map { self?.tableView.deselectRow(at: $0, animated: true) }
@@ -1257,7 +1257,7 @@ extension SettingsViewController
                 #endif
                 
                 // Cancel action
-                alertController.addAction(UIAlertAction(title: "Cancel", style: .cancel, handler: nil))
+                alertController.addAction(UIAlertAction(title: "取消", style: .cancel, handler: nil))
                 
                 // For iPad: Set the source view if presenting on iPad to avoid crashes
                 if let popoverController = alertController.popoverPresentationController {
@@ -1297,7 +1297,7 @@ extension SettingsViewController
                     selected: UserDefaults.standard.menuAnisetteURL,
                     onResetAdiPb: { [weak self] in
                         guard let self = self else { return }
-                        ToastView(text: "Cleared adi.pb!", detailText: "You will need to log back into Apple ID in SideStore.")
+                        ToastView(text: "已清除 adi.pb！", detailText: "You will need to log back into Apple ID in SideStore.")
                             .show(in: self)
                     }
                 )

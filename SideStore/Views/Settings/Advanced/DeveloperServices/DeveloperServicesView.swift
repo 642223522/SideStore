@@ -94,7 +94,7 @@ struct DeveloperServicesView: View {
                                 .frame(width: 28)
 
                             VStack(alignment: .leading, spacing: 2) {
-                                Text("Certificates")
+                                Text("证书")
                                     .font(.body)
                                 Text("门户上已注册 \(viewModel.certificates.count) 个")
                                     .font(.caption)
@@ -112,7 +112,7 @@ struct DeveloperServicesView: View {
                                 .frame(width: 28)
 
                             VStack(alignment: .leading, spacing: 2) {
-                                Text("App Groups")
+                                Text("App 群组")
                                     .font(.body)
                                 Text("已配置 \(viewModel.appGroups.count) 个")
                                     .font(.caption)
@@ -176,7 +176,7 @@ struct DeveloperServicesView: View {
             Alert(
                 title: Text("开发者门户错误"),
                 message: Text(viewModel.errorMessage ?? "发生未知错误。"),
-                dismissButton: .default(Text("OK"))
+                dismissButton: .default(Text("好"))
             )
         }
         .developerServicesToast(viewModel: viewModel)

@@ -188,8 +188,8 @@ public struct StorageExplorerView: View {
                 return
             }
             
-            var hwTotalStr = "Unknown"
-            var hwFreeStr = "Unknown"
+            var hwTotalStr = "未知"
+            var hwFreeStr = "未知"
             #if !os(tvOS)
             do {
                 let values = try fileManager.temporaryDirectory.resourceValues(forKeys: [.volumeTotalCapacityKey, .volumeAvailableCapacityForImportantUsageKey, .volumeAvailableCapacityKey])

@@ -357,7 +357,7 @@ private extension MyAppsViewController
             }
             else
             {
-                cell.textLabel.text = NSLocalizedString("No Updates Available", value: "暂无可用更新", comment: "")
+                cell.textLabel.text = NSLocalizedString("No Updates Available", value: "没有可用更新", comment: "")
                 cell.button.isHidden = true
             }
         }
@@ -421,7 +421,7 @@ private extension MyAppsViewController
             }
             
             let versionDate = Date().relativeDateString(since: latestSupportedVersion.date)
-            cell.bannerView.accessibilityLabel = String(format: NSLocalizedString("%@ %@ update. Released on %@.", value: "%@ %@ 更新。发布于 %@。", comment: ""), appName, latestSupportedVersion.localizedVersion, versionDate)
+            cell.bannerView.accessibilityLabel = String(format: NSLocalizedString("%@ %@ update. Released on %@.", value: "%@ %@ 更新。发布日期：%@。", comment: ""), appName, latestSupportedVersion.localizedVersion, versionDate)
             
             cell.bannerView.button.addTarget(self, action: #selector(MyAppsViewController.updateApp(_:)), for: .primaryActionTriggered)
             cell.bannerView.button.accessibilityLabel = String(format: NSLocalizedString("Update %@", value: "更新 %@", comment: ""), installedApp.name)
@@ -508,7 +508,7 @@ private extension MyAppsViewController
             let currentDate = Date()
             let isExpired = currentDate > installedApp.expirationDate
             cell.bannerView.buttonLabel.isHidden = isExpired || installedApp.certificateStatus == .revoked
-            cell.bannerView.buttonLabel.text = NSLocalizedString("Expires in", value: "到期剩余", comment: "")
+            cell.bannerView.buttonLabel.text = NSLocalizedString("Expires in", value: "到期时间", comment: "")
             
             cell.bannerView.button.removeTarget(self, action: nil, for: .primaryActionTriggered)
             cell.bannerView.button.addTarget(self, action: #selector(MyAppsViewController.refreshApp(_:)), for: .primaryActionTriggered)
@@ -583,12 +583,12 @@ private extension MyAppsViewController
             cell.deactivateBadge?.transform = CGAffineTransform.identity.scaledBy(x: 0.5, y: 0.5)
             
             cell.bannerView.button.isIndicatingActivity = false
-            cell.bannerView.configure(for: installedApp, action: .custom(NSLocalizedString("ACTIVATE", value: "启用", comment: "")))
+            cell.bannerView.configure(for: installedApp, action: .custom(NSLocalizedString("ACTIVATE", value: "激活", comment: "")))
             
             cell.bannerView.button.tintColor = tintColor
             cell.bannerView.button.removeTarget(self, action: nil, for: .primaryActionTriggered)
             cell.bannerView.button.addTarget(self, action: #selector(MyAppsViewController.activateApp(_:)), for: .primaryActionTriggered)
-            cell.bannerView.button.accessibilityLabel = String(format: NSLocalizedString("Activate %@", value: "启用 %@", comment: ""), installedApp.name)
+            cell.bannerView.button.accessibilityLabel = String(format: NSLocalizedString("Activate %@", value: "激活 %@", comment: ""), installedApp.name)
             
             if let storeApp = installedApp.storeApp, storeApp.isPledgeRequired, !storeApp.isPledged
             {
@@ -1044,20 +1044,20 @@ private extension MyAppsViewController
         
         if UserDefaults.standard.activeAppLimitIncludesExtensions
         {
-            message = NSLocalizedString("Non-developer Apple IDs are limited to 3 apps and app extensions. Inactive apps don't count towards your total, but cannot be opened until activated.", value: "非开发者 Apple ID 最多可有 3 个应用和应用扩展。未启用的应用不计入总数，但在启用前无法打开。", comment: "")
+            message = NSLocalizedString("Non-developer Apple IDs are limited to 3 apps and app extensions. Inactive apps don't count towards your total, but cannot be opened until activated.", value: "非开发者 Apple ID 最多可使用 3 个应用及应用扩展。未激活的应用不计入总数，但在激活之前无法打开。", comment: "")
         }
         else
         {
-            message = NSLocalizedString("Non-developer Apple IDs are limited to 3 apps. Inactive apps are backed up and uninstalled so they don't count towards your total, but will be reinstalled with all their data when activated again.", value: "非开发者 Apple ID 最多可有 3 个应用。未启用的应用会被备份并卸载，因此不计入总数；重新启用时会连同全部数据一并装回。", comment: "")
+            message = NSLocalizedString("Non-developer Apple IDs are limited to 3 apps. Inactive apps are backed up and uninstalled so they don't count towards your total, but will be reinstalled with all their data when activated again.", value: "非开发者 Apple ID 最多可安装 3 个应用。未激活的应用会被备份并卸载，因此不计入总数；再次激活时将连同全部数据一并装回。", comment: "")
             
             if UserDefaults.standard.isAppLimitDisabled
             {
                 message += "\n\n"
-                message += NSLocalizedString("If you're using the MacDirtyCow exploit to remove the 3-app limit, you can install up to 10 apps and app extensions instead.", value: "如果你用 MacDirtyCow 漏洞移除了 3 个应用的限制，则最多可安装 10 个应用和应用扩展。", comment: "")
+                message += NSLocalizedString("If you're using the MacDirtyCow exploit to remove the 3-app limit, you can install up to 10 apps and app extensions instead.", value: "如果你正在使用 MacDirtyCow 漏洞来移除 3 个应用的限制，则最多可以安装 10 个应用及应用扩展。", comment: "")
             }
         }
                 
-        let alertController = UIAlertController(title: NSLocalizedString("What are inactive apps?", value: "什么是未启用的应用？", comment: ""), message: message, preferredStyle: .alert)
+        let alertController = UIAlertController(title: NSLocalizedString("What are inactive apps?", value: "什么是未激活的应用？", comment: ""), message: message, preferredStyle: .alert)
         alertController.addAction(.ok)
         self.present(alertController, animated: true, completion: nil)
     }
@@ -1093,7 +1093,7 @@ private extension MyAppsViewController
         
         let sortedHiddenUpdates = self.unsupportedUpdates.sorted(by: { $0.name.localizedStandardCompare($1.name) == .orderedAscending })
         
-        let title = sortedHiddenUpdates.count == 1 ? NSLocalizedString("Unsupported Update Available", value: "有不受支持的更新", comment: "") : String(format: NSLocalizedString("%@ Unsupported Updates Available", value: "有 %@ 个不受支持的更新", comment: ""), sortedHiddenUpdates.count as NSNumber)
+        let title = sortedHiddenUpdates.count == 1 ? NSLocalizedString("Unsupported Update Available", value: "存在不受支持的更新", comment: "") : String(format: NSLocalizedString("%@ Unsupported Updates Available", value: "%@ 个不受支持的更新", comment: ""), sortedHiddenUpdates.count as NSNumber)
         var message = String(format: NSLocalizedString("These updates don't support iOS %@. Please update your device to the latest iOS version to install them.", value: "这些更新不支持 iOS %@。请将设备更新到最新 iOS 版本后再安装。", comment: ""), ProcessInfo.processInfo.operatingSystemVersion.stringValue)
         message += "\n"
         
@@ -1111,7 +1111,7 @@ private extension MyAppsViewController
                 }
                 else if let maxOSVersion = appVersion.maxOSVersion, ProcessInfo.processInfo.operatingSystemVersion > maxOSVersion
                 {
-                    osVersion = String(format: NSLocalizedString("iOS %@ or earlier", value: "iOS %@ 或更低版本", comment: ""), maxOSVersion.stringValue)
+                    osVersion = String(format: NSLocalizedString("iOS %@ or earlier", value: "iOS %@ 或更早版本", comment: ""), maxOSVersion.stringValue)
                 }
                 
                 if let osVersion
@@ -1317,17 +1317,17 @@ private extension MyAppsViewController
 
         if UserDefaults.standard.activeAppLimitIncludesExtensions {
             if installedApp.appExtensions.isEmpty {
-                title = NSLocalizedString("Cannot Activate More than 3 Apps", value: "无法启用超过 3 个应用", comment: "")
-                message = NSLocalizedString("Non-developer Apple IDs are limited to 3 active apps and app extensions. Please choose an app to deactivate.", value: "非开发者 Apple ID 最多可有 3 个已启用的应用和应用扩展。请选择一个要停用的应用。", comment: "")
+                title = NSLocalizedString("Cannot Activate More than 3 Apps", value: "最多只能激活 3 个应用", comment: "")
+                message = NSLocalizedString("Non-developer Apple IDs are limited to 3 active apps and app extensions. Please choose an app to deactivate.", value: "非开发者 Apple ID 最多可同时激活 3 个应用及应用扩展。请选择一个要停用的应用。", comment: "")
             } else {
-                title = NSLocalizedString("Cannot Activate More than 3 Apps and App Extensions", value: "无法启用超过 3 个应用和应用扩展", comment: "")
+                title = NSLocalizedString("Cannot Activate More than 3 Apps and App Extensions", value: "最多只能激活 3 个应用及应用扩展", comment: "")
                 let extCount = installedApp.appExtensions.count
                 let extText = extCount == 1 ? NSLocalizedString("app extension", value: "应用扩展", comment: "") : NSLocalizedString("app extensions", value: "应用扩展", comment: "")
-                message = String(format: NSLocalizedString("Non-developer Apple IDs are limited to 3 active apps and app extensions, and \"%@\" contains %@ %@. Please choose an app to deactivate.", value: "非开发者 Apple ID 最多可有 3 个已启用的应用和应用扩展，而 \\\"%@\\\" 包含 %@ 个 %@。请选择一个要停用的应用。", comment: ""), installedApp.name, NSNumber(value: extCount), extText)
+                message = String(format: NSLocalizedString("Non-developer Apple IDs are limited to 3 active apps and app extensions, and \"%@\" contains %@ %@. Please choose an app to deactivate.", value: "非开发者 Apple ID 最多只能有 3 个活跃的应用和应用扩展，而“%@”包含 %@ 个%@。请选择一个要停用的应用。", comment: ""), installedApp.name, NSNumber(value: extCount), extText)
             }
         } else {
-            title = NSLocalizedString("Cannot Activate More than 3 Apps", value: "无法启用超过 3 个应用", comment: "")
-            message = NSLocalizedString("Non-developer Apple IDs are limited to 3 active apps. Please choose an app to deactivate.", value: "非开发者 Apple ID 最多可有 3 个已启用的应用。请选择一个要停用的应用。", comment: "")
+            title = NSLocalizedString("Cannot Activate More than 3 Apps", value: "最多只能激活 3 个应用", comment: "")
+            message = NSLocalizedString("Non-developer Apple IDs are limited to 3 active apps. Please choose an app to deactivate.", value: "非开发者 Apple ID 最多可同时激活 3 个应用。请选择一个要停用的应用。", comment: "")
         }
 
         let alertController = UIAlertController(title: title, message: message, preferredStyle: .alert)
@@ -1395,7 +1395,7 @@ private extension MyAppsViewController
         let appName = installedApp.name
         let title = String(format: NSLocalizedString("Delete “%@”?", value: "删除“%@”？", comment: ""), appName)
         
-        let message = String(format: NSLocalizedString("This will remove “%@” from SideStore and erase any backup data for this app.", value: "这会将“%@”从 SideStore 中移除，并清除该应用的全部备份数据。", comment: ""), appName)
+        let message = String(format: NSLocalizedString("This will remove “%@” from SideStore and erase any backup data for this app.", value: "这将从 SideStore 中移除“%@”，并抹除此应用的全部备份数据。", comment: ""), appName)
         
         let contentVC = DeleteAppAlertViewController()
         
@@ -1474,16 +1474,16 @@ private extension MyAppsViewController
     
     func remove(_ installedApp: InstalledApp)
     {
-        let title = String(format: NSLocalizedString("Remove “%@” from SideStore?", value: "将“%@”从 SideStore 中移除？", comment: ""), installedApp.name)
+        let title = String(format: NSLocalizedString("Remove “%@” from SideStore?", value: "从 SideStore 中移除“%@”？", comment: ""), installedApp.name)
         let message: String
         
         if UserDefaults.standard.isLegacyDeactivationSupported
         {
-            message = NSLocalizedString("You must also delete it from the home screen to fully uninstall the app.", value: "你还需在主屏幕上删除它，才能彻底卸载该应用。", comment: "")
+            message = NSLocalizedString("You must also delete it from the home screen to fully uninstall the app.", value: "你还须将它从主屏幕删除，才能彻底卸载该应用。", comment: "")
         }
         else
         {
-            message = NSLocalizedString("This will also erase any backup data for this app.", value: "这也会清除该应用的全部备份数据。", comment: "")
+            message = NSLocalizedString("This will also erase any backup data for this app.", value: "这也会清除此应用的所有备份数据。", comment: "")
         }
 
         let alertController = UIAlertController(title: title, message: message, preferredStyle: .alert)
@@ -1509,7 +1509,7 @@ private extension MyAppsViewController
         debugLog("[UI] User clicked 'Back Up' for app: \(installedApp.bundleIdentifier)")
         Task { @MainActor in
             let title = NSLocalizedString("Start Backup?", value: "开始备份？", comment: "")
-            let message = NSLocalizedString("This will replace any previous backups. Please leave SideStore open until the backup is complete.", value: "这会替换之前的备份。备份完成前请保持 SideStore 打开。", comment: "")
+            let message = NSLocalizedString("This will replace any previous backups. Please leave SideStore open until the backup is complete.", value: "这将替换所有先前的备份。在备份完成之前，请保持 SideStore 打开。", comment: "")
 
             let alertController = UIAlertController(title: title, message: message, preferredStyle: .actionSheet)
             alertController.addAction(.cancel)
@@ -1598,7 +1598,7 @@ private extension MyAppsViewController
     func restore(_ installedApp: InstalledApp)
     {
         Task { @MainActor in
-            let message = String(format: NSLocalizedString("This will replace all data you currently have in %@.", value: "这会替换你当前在 %@ 中的全部数据。", comment: ""), installedApp.name)
+            let message = String(format: NSLocalizedString("This will replace all data you currently have in %@.", value: "这将替换你当前在 %@ 中的所有数据。", comment: ""), installedApp.name)
             let alertController = UIAlertController(title: NSLocalizedString("Are you sure you want to restore this backup?", value: "确定要恢复此备份吗？", comment: ""), message: message, preferredStyle: .actionSheet)
             alertController.addAction(.cancel)
             alertController.addAction(UIAlertAction(title: NSLocalizedString("Restore Backup", value: "恢复备份", comment: ""), style: .destructive, handler: { (action) in
@@ -1904,7 +1904,7 @@ extension MyAppsViewController
                 }
                 else
                 {
-                    headerView.textLabel.text = NSLocalizedString("Active", value: "已启用", comment: "")
+                    headerView.textLabel.text = NSLocalizedString("Active", value: "已激活", comment: "")
                 }
                 
                 headerView.button.isIndicatingActivity = false
@@ -1936,7 +1936,7 @@ extension MyAppsViewController
                 headerView.layoutMargins.left = self.view.layoutMargins.left
                 headerView.layoutMargins.right = self.view.layoutMargins.right
                 
-                headerView.textLabel.text = NSLocalizedString("Inactive", value: "未启用", comment: "")
+                headerView.textLabel.text = NSLocalizedString("Inactive", value: "未激活", comment: "")
                 headerView.button.setTitle(nil, for: .normal)
                 headerView.button.setImage(UIImage(systemName: "questionmark.circle"), for: .normal)
                 headerView.button.addTarget(self, action: #selector(MyAppsViewController.presentInactiveAppsAlert), for: .primaryActionTriggered)
@@ -2008,7 +2008,7 @@ extension MyAppsViewController
             self.refresh(installedApp)
         }
         
-        let resignAction = UIAction(title: NSLocalizedString("Resign", value: "重新签名", comment: ""), image: UIImage(systemName: "signature")) { (action) in
+        let resignAction = UIAction(title: NSLocalizedString("Resign", value: "重签", comment: ""), image: UIImage(systemName: "signature")) { (action) in
             self.resign(installedApp)
         }
         
@@ -2026,7 +2026,7 @@ extension MyAppsViewController
         }
         let reinstallMenu = UIMenu(title: NSLocalizedString("Reinstall", value: "重新安装", comment: ""), image: UIImage(systemName: "arrow.triangle.2.circlepath"), children: reinstallSubmenuActions)
         
-        let activateAction = UIAction(title: NSLocalizedString("Activate", value: "启用", comment: ""), image: UIImage(systemName: "checkmark.circle")) { (action) in
+        let activateAction = UIAction(title: NSLocalizedString("Activate", value: "激活", comment: ""), image: UIImage(systemName: "checkmark.circle")) { (action) in
             self.activate(installedApp)
         }
         
@@ -2042,7 +2042,7 @@ extension MyAppsViewController
             self.remove(installedApp)
         }
         
-        let jitAction = UIAction(title: NSLocalizedString("Enable JIT", value: "开启 JIT", comment: ""), image: UIImage(systemName: "bolt")) { (action) in
+        let jitAction = UIAction(title: NSLocalizedString("Enable JIT", value: "启用 JIT", comment: ""), image: UIImage(systemName: "bolt")) { (action) in
             self.enableJIT(for: installedApp)
         }
         
@@ -2050,7 +2050,7 @@ extension MyAppsViewController
             self.backup(installedApp)
         }
         
-        let exportRawBackupAction = UIAction(title: NSLocalizedString("Export (Raw)", value: "导出（原始）", comment: ""), image: UIImage(systemName: "folder")) { (action) in
+        let exportRawBackupAction = UIAction(title: NSLocalizedString("Export (Raw)", value: "导出（原始数据）", comment: ""), image: UIImage(systemName: "folder")) { (action) in
             self.exportBackup(for: installedApp, asZip: false)
         }
         
@@ -2060,7 +2060,7 @@ extension MyAppsViewController
         
         let exportBackupMenu = UIMenu(title: NSLocalizedString("Export Backup", value: "导出备份", comment: ""), image: UIImage(systemName: "arrow.up.doc"), children: [exportRawBackupAction, exportZipBackupAction])
         
-        let importRawBackupAction = UIAction(title: NSLocalizedString("Import (Raw)", value: "导入（原始）", comment: ""), image: UIImage(systemName: "folder")) { (action) in
+        let importRawBackupAction = UIAction(title: NSLocalizedString("Import (Raw)", value: "导入（原始数据）", comment: ""), image: UIImage(systemName: "folder")) { (action) in
             self.importBackup(for: installedApp, isZip: false)
         }
         
@@ -2161,7 +2161,7 @@ extension MyAppsViewController
         
         let backupMenu = UIMenu(title: NSLocalizedString("Backup", value: "备份", comment: ""), image: UIImage(systemName: "archivebox"), children: backupSubmenuActions)
         
-        let setProfileAction = UIAction(title: NSLocalizedString("Change Provisioning Profile", value: "更换描述文件", comment: ""), image: UIImage(systemName: "doc.badge.gearshape")) { [weak self] _ in
+        let setProfileAction = UIAction(title: NSLocalizedString("Change Provisioning Profile", value: "更改描述文件", comment: ""), image: UIImage(systemName: "doc.badge.gearshape")) { [weak self] _ in
             self?.presentSetProfileAlert(for: installedApp)
         }
         
@@ -2704,13 +2704,13 @@ extension MyAppsViewController: NSFetchedResultsControllerDelegate
                 
                 if previousUpdateCount == 0 && updateCount > 0
                 {
-                    // Remove "No Updates Available" cell.
+                    // Remove "没有可用更新" cell.
                     let change = CellContentChange(type: .delete, currentIndexPath: IndexPath(item: 0, section: Section.noUpdates.rawValue), destinationIndexPath: nil)
                     self.collectionView.add(change)
                 }
                 else if previousUpdateCount > 0 && updateCount == 0
                 {
-                    // Insert "No Updates Available" cell.
+                    // Insert "没有可用更新" cell.
                     let change = CellContentChange(type: .insert, currentIndexPath: nil, destinationIndexPath: IndexPath(item: 0, section: Section.noUpdates.rawValue))
                     self.collectionView.add(change)
                     

@@ -144,7 +144,7 @@ struct BackupAndRestoreView: View {
         }
         .alert("解密备份", isPresented: $showingImportPasswordAlert) {
             SecureField("文件密码", text: $importFilePassword)
-            SwiftUI.Button("Decrypt") {
+            SwiftUI.Button("解密") {
                 performImportDecrypt()
             }
             SwiftUI.Button("取消", role: .cancel) {}
@@ -152,7 +152,7 @@ struct BackupAndRestoreView: View {
             Text("输入加密此备份文件时使用的密码。")
         }
         .alert("Apple ID 密码", isPresented: $showingApplePasswordAlert) {
-            SecureField("Password", text: $applePasswordInput)
+            SecureField("密码", text: $applePasswordInput)
             SwiftUI.Button("登录") {
                 performAppleSignIn()
             }
@@ -165,7 +165,7 @@ struct BackupAndRestoreView: View {
             }
         }
         .alert(alertTitle, isPresented: $showingMessageAlert) {
-            SwiftUI.Button("OK", role: .cancel) {}
+            SwiftUI.Button("好", role: .cancel) {}
         } message: {
             Text(alertMessage)
         }
@@ -194,11 +194,11 @@ struct BackupAndRestoreView: View {
             top = presented
         }
         
-        let alert = UIAlertController(title: NSLocalizedString("Export Account", comment: ""), message: nil, preferredStyle: .alert)
+        let alert = UIAlertController(title: NSLocalizedString("Export Account", value: "导出账户", comment: ""), message: nil, preferredStyle: .alert)
         let alertVC = ExportAccountAlertViewController()
         alert.setValue(alertVC, forKey: "contentViewController")
         
-        let exportAction = UIAlertAction(title: NSLocalizedString("Export", comment: ""), style: .default) { _ in
+        let exportAction = UIAlertAction(title: NSLocalizedString("Export", value: "导出", comment: ""), style: .default) { _ in
             let filePassword = alertVC.passwordTextField.text ?? ""
             let includeApplePassword = alertVC.isIncludePasswordChecked
             
@@ -223,7 +223,7 @@ struct BackupAndRestoreView: View {
             }
         }
         
-        let cancelAction = UIAlertAction(title: NSLocalizedString("Cancel", comment: ""), style: .cancel)
+        let cancelAction = UIAlertAction(title: NSLocalizedString("Cancel", value: "取消", comment: ""), style: .cancel)
         
         alert.addAction(exportAction)
         alert.addAction(cancelAction)

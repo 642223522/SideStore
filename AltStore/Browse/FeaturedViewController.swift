@@ -297,7 +297,7 @@ private extension FeaturedViewController
         let unknownDataSource = FetchedResultsCollectionViewDataSource<StoreApp>(fetchedResultsController: unknownController)
         unknownDataSource.liveFetchLimit = 1
         
-        // Use composite data source to ensure "Other" category is always last.
+        // Use composite data source to ensure "其他" category is always last.
         let dataSource = CompositeCollectionViewDataSource<StoreApp>(dataSources: [knownDataSource, unknownDataSource])
         dataSource.shouldFlattenSections = true // Combine into single section, with one StoreApp per category.
         dataSource.cellIdentifierHandler = { _ in ReuseID.category.rawValue }
@@ -598,7 +598,7 @@ extension FeaturedViewController
             
             switch section
             {
-            case .recentlyUpdated: content.text = NSLocalizedString("New & Updated", value: "新上架与已更新", comment: "")
+            case .recentlyUpdated: content.text = NSLocalizedString("New & Updated", value: "新增与更新", comment: "")
             case .categories: content.text = NSLocalizedString("Categories", value: "分类", comment: "")
             case .featuredHeader: content.text = NSLocalizedString("Featured", value: "精选", comment: "")
             default: break

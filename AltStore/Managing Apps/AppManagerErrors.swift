@@ -78,7 +78,7 @@ extension AppManager
             }
             else
             {
-                return NSLocalizedString("Tap to view source errors.", value: "点按查看源的错误。", comment: "")
+                return NSLocalizedString("Tap to view source errors.", value: "点按查看源错误。", comment: "")
             }
         }
         

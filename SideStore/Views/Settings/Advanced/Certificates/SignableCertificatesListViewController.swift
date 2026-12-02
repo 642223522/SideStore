@@ -62,7 +62,7 @@ struct SignableCertificateRowView: View {
                 
                 if let ident = cert.identifier, !ident.isEmpty {
                     (
-                        Text("ID: ").font(.system(size: 10))
+                        Text("ID：").font(.system(size: 10))
                         + Text(ident).font(.system(size: 10, design: .monospaced))
                     )
                     .foregroundColor(Color(uiColor: .lightGray))
@@ -141,7 +141,7 @@ final class SignableCertificatesListViewController: UITableViewController {
     override func viewDidLoad() {
         super.viewDidLoad()
         
-        self.title = NSLocalizedString("Set Certificate", comment: "")
+        self.title = NSLocalizedString("Set Certificate", value: "设置证书", comment: "")
         self.certificates = viewModel.loadAllSignableLocalCertificates()
         
         self.view.backgroundColor = .settingsBackground
@@ -171,11 +171,11 @@ final class SignableCertificatesListViewController: UITableViewController {
         
         guard !signableCerts.isEmpty else {
             let alert = UIAlertController(
-                title: NSLocalizedString("No Signing Certificates", comment: ""),
-                message: NSLocalizedString("No valid signing certificates with private keys were found locally. Please import or create a certificate in Settings -> Certificates first.", comment: ""),
+                title: NSLocalizedString("No Signing Certificates", value: "没有签名证书", comment: ""),
+                message: NSLocalizedString("No valid signing certificates with private keys were found locally. Please import or create a certificate in Settings -> Certificates first.", value: "本地未找到带私钥的有效签名证书。请先在“设置 -> 证书”中导入或创建证书。", comment: ""),
                 preferredStyle: .alert
             )
-            alert.addAction(UIAlertAction(title: NSLocalizedString("OK", comment: ""), style: .default))
+            alert.addAction(UIAlertAction(title: NSLocalizedString("OK", value: "好", comment: ""), style: .default))
             presentingViewController.present(alert, animated: true)
             return
         }
@@ -243,18 +243,18 @@ final class SignableCertificatesListViewController: UITableViewController {
         
         let contentVC = SetCertificateAlertViewController(installedApp: self.installedApp, certificate: cert.x509)
         let confirmAlert = UIAlertController(
-            title: NSLocalizedString("Set Certificate Confirmation", comment: ""),
-            message: NSLocalizedString("Confirm applying this certificate:", comment: ""),
+            title: NSLocalizedString("Set Certificate Confirmation", value: "设置证书确认", comment: ""),
+            message: NSLocalizedString("Confirm applying this certificate:", value: "确认应用此证书：", comment: ""),
             preferredStyle: .alert
         )
         confirmAlert.setValue(contentVC, forKey: "contentViewController")
         
-        let setAction = UIAlertAction(title: NSLocalizedString("Set & Resign", comment: ""), style: .default) { [weak self] _ in
+        let setAction = UIAlertAction(title: NSLocalizedString("Set & Resign", value: "设置并重签", comment: ""), style: .default) { [weak self] _ in
             self?.dismiss(animated: true) {
                 self?.onSelectCertificate?(cert)
             }
         }
-        let cancelAction = UIAlertAction(title: NSLocalizedString("Cancel", comment: ""), style: .cancel)
+        let cancelAction = UIAlertAction(title: NSLocalizedString("Cancel", value: "取消", comment: ""), style: .cancel)
         
         confirmAlert.addAction(cancelAction)
         confirmAlert.addAction(setAction)

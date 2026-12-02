@@ -57,14 +57,14 @@ struct HealthCheckView: View {
             Section(header: Text("核心要求")) {
                 DependencyRow(
                     title: "网络连接",
-                    subtitle: viewModel.networkSatisfied == nil ? "Unknown" : (viewModel.isWifiSatisfied ? "Wi-Fi 已连接" : "无连接"),
+                    subtitle: viewModel.networkSatisfied == nil ? "未知" : (viewModel.isWifiSatisfied ? "Wi-Fi 已连接" : "无连接"),
                     isSatisfied: viewModel.networkSatisfied
                 )
                 
                 if viewModel.connectionMode == .localVPN {
                     DependencyRow(
                         title: "VPN 隧道 (utun)",
-                        subtitle: viewModel.vpnSatisfied == nil ? "Unknown" : (viewModel.isUTunAvailable ? "Connected" : "Disconnected"),
+                        subtitle: viewModel.vpnSatisfied == nil ? "未知" : (viewModel.isUTunAvailable ? "Connected" : "Disconnected"),
                         isSatisfied: viewModel.vpnSatisfied
                     )
                     
@@ -72,7 +72,7 @@ struct HealthCheckView: View {
                         if #available(iOS 26.4, *) {
                             DependencyRow(
                                 title: "IPSec/IKEv2 隧道",
-                                subtitle: viewModel.ipsecSatisfied == nil ? "Unknown" : (viewModel.isIKEv2IPSecAvailable ? "Connected" : "Disconnected"),
+                                subtitle: viewModel.ipsecSatisfied == nil ? "未知" : (viewModel.isIKEv2IPSecAvailable ? "Connected" : "Disconnected"),
                                 isSatisfied: viewModel.ipsecSatisfied
                             )
                         }
@@ -81,7 +81,7 @@ struct HealthCheckView: View {
                 
                 DependencyRow(
                     title: "设备可达性 (Ping)",
-                    subtitle: viewModel.pingSatisfied == nil ? "Unknown" : (viewModel.isPingSuccessful ? "Reachable" : "Unreachable"),
+                    subtitle: viewModel.pingSatisfied == nil ? "未知" : (viewModel.isPingSuccessful ? "Reachable" : "Unreachable"),
                     isSatisfied: viewModel.pingSatisfied
                 )
                 
@@ -118,7 +118,7 @@ struct HealthCheckView: View {
                     HStack {
                         Text("覆盖状态")
                         Spacer()
-                        Text(viewModel.overrideTunnelPeerEffective ? "Active" : "Inactive")
+                        Text(viewModel.overrideTunnelPeerEffective ? "已激活" : "未激活")
                             .foregroundColor(viewModel.overrideTunnelPeerEffective ? .green : .secondary)
                     }
                     HStack {
@@ -253,7 +253,7 @@ struct InterfaceRow: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 6) {
             HStack(spacing: 8) {
-                Text("Iface:")
+                Text("接口：")
                     .font(.caption)
                     .foregroundColor(.secondary)
                     .frame(width: 36, alignment: .leading)
@@ -275,7 +275,7 @@ struct InterfaceRow: View {
             .padding(.bottom, 2)
             
             HStack(alignment: .top, spacing: 8) {
-                Text("IPv4:")
+                Text("IPv4：")
                     .font(.caption)
                     .foregroundColor(.secondary)
                     .frame(width: 36, alignment: .leading)
@@ -292,7 +292,7 @@ struct InterfaceRow: View {
             }
             
             HStack(alignment: .top, spacing: 8) {
-                Text("IPv6:")
+                Text("IPv6：")
                     .font(.caption)
                     .foregroundColor(.secondary)
                     .frame(width: 36, alignment: .leading)

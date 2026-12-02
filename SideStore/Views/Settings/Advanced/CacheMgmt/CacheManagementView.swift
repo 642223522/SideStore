@@ -93,11 +93,11 @@ struct CacheManagementView: View {
             Alert(
                 title: Text("错误"),
                 message: Text(viewModel.errorMessage ?? "发生未知错误。"),
-                dismissButton: .default(Text("OK"))
+                dismissButton: .default(Text("好"))
             )
         }
         .alert(isPresented: $viewModel.showDeleteAlert) {
-            let appName = viewModel.itemToDelete?.name ?? "this app"
+            let appName = viewModel.itemToDelete?.name ?? "此应用"
             return Alert(
                 title: Text("删除缓存的应用？"),
                 message: Text("删除后，SideStore 在重装、备份、重签或刷新时将需要原始 IPA 文件。确定要删除“\(appName)”的缓存应用包吗？"),
@@ -173,7 +173,7 @@ struct CacheItemRow: View {
         .padding(.vertical, 4)
         .contextMenu {
             SwiftUI.Button(action: onExport) {
-                Label("Export/Share", systemImage: "square.and.arrow.up")
+                Label("导出/分享", systemImage: "square.and.arrow.up")
             }
             SwiftUI.Button(role: .destructive, action: onDelete) {
                 Label("删除缓存", systemImage: "trash")

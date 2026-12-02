@@ -73,7 +73,7 @@ struct CertificateDetailView: View {
                         detailRow(title: "Managed", value: managed ? "是 (Xcode Cloud)" : "No")
                     }
                     if let status = portalMetadata?.status ?? certificate.status {
-                        detailRow(title: "Status", value: status)
+                        detailRow(title: "状态", value: status)
                     }
                     if let platform = portalMetadata?.platform ?? certificate.platform {
                         detailRow(title: "Platform", value: platform)
@@ -97,7 +97,7 @@ struct CertificateDetailView: View {
                         detailRow(title: "所有者 ID", value: redactableValue(ownerId))
                     }
                     if let autoRotation = portalMetadata?.autoRotationEnabled ?? certificate.autoRotationEnabled {
-                        detailRow(title: "Auto-Rotation", value: autoRotation ? "Enabled" : "Disabled")
+                        detailRow(title: "Auto-Rotation", value: autoRotation ? "已启用" : "已停用")
                     }
                 } header: {
                     Text("开发者门户信息")
@@ -107,7 +107,7 @@ struct CertificateDetailView: View {
             if let certData = certificate.data {
                 let details = parseCertificate(derData: certData)
                 Section {
-                    detailRow(title: "Version", value: details.version)
+                    detailRow(title: "版本", value: details.version)
                     detailRow(title: "Subject", value: redactableValue(details.subject))
                     detailRow(title: "Issuer", value: details.issuer)
                     detailRow(title: "序列号（十六进制）", value: details.serialHex)

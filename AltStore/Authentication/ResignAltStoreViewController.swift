@@ -38,33 +38,33 @@ final class ResignAltStoreViewController: UIViewController
             case .expired:
                 reasonText = NSLocalizedString("The signing certificate used to install SideStore has expired.", value: "用于安装 SideStore 的签名证书已过期。", comment: "")
             case .revoked:
-                reasonText = NSLocalizedString("The signing certificate used to install SideStore was revoked on the Apple Developer portal.", value: "用于安装 SideStore 的签名证书已在 Apple 开发者门户被吊销。", comment: "")
+                reasonText = NSLocalizedString("The signing certificate used to install SideStore was revoked on the Apple Developer portal.", value: "用于安装 SideStore 的签名证书已在 Apple 开发者门户被撤销。", comment: "")
             case .freeAccountLimitRevoked:
-                reasonText = NSLocalizedString("Free developer accounts are limited to 1 active signing certificate. Since the private key for the active certificate was not found on this device, SideStore will create a new certificate. This will automatically revoke the active certificate, which may disable installations on other devices or made by Xcode.", value: "免费开发者账户最多只能有 1 张有效的签名证书。由于在这台设备上找不到该证书的私钥，SideStore 将创建一张新证书。这会自动吊销现有证书，可能导致其他设备上或通过 Xcode 安装的应用失效。", comment: "")
+                reasonText = NSLocalizedString("Free developer accounts are limited to 1 active signing certificate. Since the private key for the active certificate was not found on this device, SideStore will create a new certificate. This will automatically revoke the active certificate, which may disable installations on other devices or made by Xcode.", value: "免费开发者账户最多只能有 1 个有效签名证书。由于此设备上找不到有效证书的私钥，SideStore 将创建一个新证书。这会自动撤销现有证书，可能会使其他设备上或通过 Xcode 进行的安装失效。", comment: "")
             case .differentAccount:
                 reasonText = NSLocalizedString("The logged-in Apple ID account has changed.", value: "登录的 Apple ID 账户已更改。", comment: "")
             case .differentTeam:
                 reasonText = NSLocalizedString("The active developer team has changed.", value: "当前开发者团队已更改。", comment: "")
             case .privateKeyLost:
-                reasonText = NSLocalizedString("The private key for the active signing certificate is missing from this device's keychain.", value: "这台设备的钥匙串中缺少当前签名证书的私钥。", comment: "")
+                reasonText = NSLocalizedString("The private key for the active signing certificate is missing from this device's keychain.", value: "此设备的钥匙串中缺少有效签名证书的私钥。", comment: "")
             case .externalSigner:
                 reasonText = NSLocalizedString("SideStore was installed by a different signing tool (like Xcode or AltStore).", value: "SideStore 是由其他签名工具（如 Xcode 或 AltStore）安装的。", comment: "")
             case .missingProfile:
                 reasonText = NSLocalizedString("The provisioning profile for SideStore is missing or invalid.", value: "SideStore 的描述文件缺失或无效。", comment: "")
             case .missingCertificate:
-                reasonText = NSLocalizedString("The signing certificate could not be extracted from SideStore's binary.", value: "无法从 SideStore 的程序文件中提取签名证书。", comment: "")
+                reasonText = NSLocalizedString("The signing certificate could not be extracted from SideStore's binary.", value: "无法从 SideStore 的二进制文件中提取签名证书。", comment: "")
         }
         
         let isRevocationExpected = (reason == .privateKeyLost || reason == .freeAccountLimitRevoked)
         let buttonTitle = isRevocationExpected ?
-            NSLocalizedString("Revoke and Resign Now", value: "立即吊销并重新签名", comment: "") :
+            NSLocalizedString("Revoke and Resign Now", value: "撤销并立即重签", comment: "") :
             NSLocalizedString("Resign Now", value: "立即重新签名", comment: "")
         self.reinstallButton.setTitle(buttonTitle, for: .normal)
         self.reinstallButton.fontSize = 15
         
         let header = NSLocalizedString("Signing certificate mismatch detected.", value: "检测到签名证书不匹配。", comment: "")
-        let paragraph1 = NSLocalizedString("To ensure you can continue using SideStore, \nthe app must be reinstalled now using the new certificate. Otherwise, you will be unable to refresh or open SideStore once the old certificate expires.", value: "为确保你能继续使用 SideStore，\\n现在必须使用新证书重新安装本应用。否则，旧证书过期后你将无法刷新或打开 SideStore。", comment: "")
-        let paragraph2 = NSLocalizedString("This reinstallation registers the new signature with the OS and will terminate SideStore. You can reopen SideStore immediately once reinstallation is completed.", value: "此次重新安装会向系统注册新签名，并会退出 SideStore。安装完成后你可以立即重新打开 SideStore。", comment: "")
+        let paragraph1 = NSLocalizedString("To ensure you can continue using SideStore, \nthe app must be reinstalled now using the new certificate. Otherwise, you will be unable to refresh or open SideStore once the old certificate expires.", value: "为确保你能继续使用 SideStore，\n现在必须使用新证书重新安装该应用。否则，旧证书过期后你将无法刷新或打开 SideStore。", comment: "")
+        let paragraph2 = NSLocalizedString("This reinstallation registers the new signature with the OS and will terminate SideStore. You can reopen SideStore immediately once reinstallation is completed.", value: "此次重新安装会向系统注册新签名，并会退出 SideStore。重新安装完成后，你可以立即重新打开 SideStore。", comment: "")
         
         let fullText = "\(header)\n\n\(paragraph1)\n\n\(paragraph2)"
         let attributedString = NSMutableAttributedString(string: fullText)
@@ -152,11 +152,11 @@ private extension ResignAltStoreViewController
                             return
                         }
                         
-                        let alertController = UIAlertController(title: NSLocalizedString("Failed to Resign SideStore", value: "重新签名 SideStore 失败", comment: ""), message: error.localizedFailureReason ?? error.localizedDescription, preferredStyle: .alert)
-                        alertController.addAction(UIAlertAction(title: NSLocalizedString("Try Again", value: "再试一次", comment: ""), style: .default, handler: { (action) in
+                        let alertController = UIAlertController(title: NSLocalizedString("Failed to Resign SideStore", value: "重签 SideStore 失败", comment: ""), message: error.localizedFailureReason ?? error.localizedDescription, preferredStyle: .alert)
+                        alertController.addAction(UIAlertAction(title: NSLocalizedString("Try Again", value: "重试", comment: ""), style: .default, handler: { (action) in
                             refresh()
                         }))
-                        alertController.addAction(UIAlertAction(title: NSLocalizedString("Resign Later", value: "稍后重新签名", comment: ""), style: .cancel, handler: { (action) in
+                        alertController.addAction(UIAlertAction(title: NSLocalizedString("Resign Later", value: "稍后重签", comment: ""), style: .cancel, handler: { (action) in
                             self.completionHandler?(.failure(error))
                         }))
                         

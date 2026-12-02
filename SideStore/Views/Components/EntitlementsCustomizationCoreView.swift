@@ -88,7 +88,7 @@ public struct EntitlementsCustomizationCoreView: View {
                 leading: SwiftUI.Button("取消") {
                     viewModel.onCancel()
                 },
-                trailing: SwiftUI.Button("Proceed") {
+                trailing: SwiftUI.Button("继续") {
                     viewModel.handleProceed()
                 }
                 .font(.system(size: 16, weight: .bold))
@@ -190,7 +190,7 @@ public struct EntitlementsCustomizationCoreView: View {
             SwiftUI.Button(action: {
                 viewModel.handleProceed()
             }) {
-                Text("Proceed")
+                Text("继续")
                     .font(.system(size: 16, weight: .bold))
                     .frame(maxWidth: .infinity)
                     .frame(height: 44)
@@ -402,7 +402,7 @@ public struct EntitlementsCustomizationCoreView: View {
                                 .background(Color.blue.opacity(0.12))
                                 .clipShape(Capsule())
                         } else {
-                            Text("Added")
+                            Text("已添加")
                                 .font(.system(size: 9, weight: .bold))
                                 .foregroundColor(.green)
                                 .padding(.horizontal, 6)
@@ -449,7 +449,7 @@ public struct EntitlementsCustomizationCoreView: View {
             }
 
             if entry.type == .string || entry.type == .number {
-                TextField("Value", text: viewModel.bindingForString(entryID: entry.id))
+                TextField("值", text: viewModel.bindingForString(entryID: entry.id))
                     .font(.system(size: 13, design: .monospaced))
                     .padding(.horizontal, 10)
                     .padding(.vertical, 6)
@@ -609,7 +609,7 @@ public struct EntitlementsCustomizationCoreView: View {
                 HStack(spacing: 4) {
                     Image(systemName: "plus")
                         .font(.system(size: 12, weight: .bold))
-                    Text("Add")
+                    Text("添加")
                         .font(.system(size: 13, weight: .bold))
                 }
                 .foregroundColor(.white)
@@ -647,7 +647,7 @@ public struct EntitlementsCustomizationCoreView: View {
         NavigationView {
             Form {
                 Section(header: Text("权限键")) {
-                    TextField("e.g. com.apple.security.application-groups", text: $viewModel.newCustomKey)
+                    TextField("例如 com.apple.security.application-groups", text: $viewModel.newCustomKey)
                         .autocapitalization(.none)
                         .disableAutocorrection(true)
                         .font(.system(size: 14, design: .monospaced))
@@ -662,12 +662,12 @@ public struct EntitlementsCustomizationCoreView: View {
                     .pickerStyle(SegmentedPickerStyle())
                 }
 
-                Section(header: Text("Value")) {
+                Section(header: Text("值")) {
                     switch viewModel.newCustomType {
                     case .boolean:
-                        Toggle("Enabled", isOn: $viewModel.newCustomBool)
+                        Toggle("已启用", isOn: $viewModel.newCustomBool)
                     case .string, .number:
-                        TextField("Value", text: $viewModel.newCustomString)
+                        TextField("值", text: $viewModel.newCustomString)
                             .autocapitalization(.none)
                             .disableAutocorrection(true)
                     case .stringArray:
@@ -683,7 +683,7 @@ public struct EntitlementsCustomizationCoreView: View {
                 leading: SwiftUI.Button("取消") {
                     viewModel.isShowingAddCustomSheet = false
                 },
-                trailing: SwiftUI.Button("Add") {
+                trailing: SwiftUI.Button("添加") {
                     viewModel.commitCustomKey()
                     viewModel.isShowingAddCustomSheet = false
                 }

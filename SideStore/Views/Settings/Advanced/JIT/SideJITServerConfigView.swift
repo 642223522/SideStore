@@ -26,7 +26,7 @@ enum SideJITConnectionStatus: Equatable {
     
     var title: String {
         switch self {
-        case .disabled: return "Disabled"
+        case .disabled: return "已停用"
         case .ready(let latency, _): return "就绪（\(latency) 毫秒）"
         case .discovering: return "正在发现 Bonjour…"
         case .checking: return "正在检查连接…"
@@ -147,7 +147,7 @@ struct SideJITServerConfigView: View {
     private var statusSection: some View {
         Section(header: Text("连接状态")) {
             HStack {
-                Text("Status")
+                Text("状态")
                 Spacer()
                 HStack(spacing: 6) {
                     Circle()
@@ -163,7 +163,7 @@ struct SideJITServerConfigView: View {
                 Text("已解析地址")
                     .layoutPriority(1)
                 Spacer()
-                Text(!isServerEnabled ? "Disabled" : (resolvedAddress.isEmpty ? "正在解析…" : resolvedAddress))
+                Text(!isServerEnabled ? "已停用" : (resolvedAddress.isEmpty ? "正在解析…" : resolvedAddress))
                     .font(.system(size: 13, design: .monospaced))
                     .foregroundColor((!isServerEnabled || resolvedAddress.isEmpty) ? .secondary : .primary)
                     .lineLimit(1)
@@ -346,7 +346,7 @@ struct SideJITServerConfigView: View {
     }
     
     private var aboutSection: some View {
-        Section(header: Text("About")) {
+        Section(header: Text("关于")) {
             VStack(alignment: .leading, spacing: 6) {
                 Text("SideJITServer 通过本地 Wi-Fi 或 USB 将 macOS 上 Apple 的 debugserver 服务附加到 iOS 17+ 上运行的应用。")
                     .font(.caption)

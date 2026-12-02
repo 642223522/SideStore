@@ -141,7 +141,7 @@ struct AppIDsListView: View {
                         newAppIDBundleID = ""
                         showRegisterSheet = false
                     },
-                    trailing: SwiftUI.Button("Register") {
+                    trailing: SwiftUI.Button("注册") {
                         let name = newAppIDName.trimmingCharacters(in: .whitespacesAndNewlines)
                         let bundleID = newAppIDBundleID.trimmingCharacters(in: .whitespacesAndNewlines)
                         guard !name.isEmpty, !bundleID.isEmpty else { return }

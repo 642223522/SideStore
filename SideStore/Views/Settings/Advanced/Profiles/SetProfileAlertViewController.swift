@@ -51,7 +51,7 @@ final class SetProfileAlertViewController: UIViewController {
         let targetProfileName = targetProfile.name
         let targetProfileBundleID = targetProfile.bundleIdentifier
         let targetProfileExpiry = formatter.string(from: targetProfile.expirationDate)
-        let targetCertName = targetCertificate?.name ?? "None"
+        let targetCertName = targetCertificate?.name ?? "无"
         let targetCertSerial = targetCertificate?.serialNumber ?? "N/A"
         let targetTeam = "\(targetProfile.teamName) (\(targetProfile.teamIdentifier))"
 

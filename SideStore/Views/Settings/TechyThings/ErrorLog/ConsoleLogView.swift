@@ -383,7 +383,7 @@ public struct ConsoleLogView: View {
                       .foregroundColor(.gray)
                       .padding(.trailing, 4)
 
-                   TextField("Search", text: $searchText)
+                   TextField("搜索", text: $searchText)
                        #if !os(tvOS)
                        .textFieldStyle(RoundedBorderTextFieldStyle())
                        #endif

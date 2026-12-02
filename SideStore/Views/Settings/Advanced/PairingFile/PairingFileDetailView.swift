@@ -98,7 +98,7 @@ struct PairingFileDetailView: View {
                         editedContent = rawContent
                         isEditing = false
                     }
-                    SwiftUI.Button("Save") {
+                    SwiftUI.Button("保存") {
                         saveEditedContent()
                     }
                     .font(.system(size: 17, weight: .bold))
@@ -123,7 +123,7 @@ struct PairingFileDetailView: View {
             }
         }
         .alert("属性列表无效", isPresented: $showingInvalidPlistAlert) {
-            SwiftUI.Button("OK", role: .cancel) { }
+            SwiftUI.Button("好", role: .cancel) { }
         } message: {
             Text(invalidPlistMessage)
         }
@@ -141,7 +141,7 @@ struct PairingFileDetailView: View {
                 divider
                 metadataRow(label: "协议类型", value: mode == .rppairing ? "RPPairing（隧道）" : "Lockdown")
                 divider
-                metadataRow(label: "Status", value: isInstalled ? "Installed" : "未找到", valueColor: isInstalled ? .green : .red)
+                metadataRow(label: "状态", value: isInstalled ? "已安装" : "未找到", valueColor: isInstalled ? .green : .red)
                 if isInstalled {
                     divider
                     metadataRow(label: "文件大小", value: ByteCountFormatter.string(fromByteCount: fileSize, countStyle: .file))
@@ -250,15 +250,15 @@ struct PairingFileDetailView: View {
         }
 
         let alert = UIAlertController(
-            title: NSLocalizedString("Warning", comment: ""),
-            message: NSLocalizedString("Editing manually may corrupt the pairing file. Are you sure you know what you are doing and want to continue?", comment: ""),
+            title: NSLocalizedString("Warning", value: "警告", comment: ""),
+            message: NSLocalizedString("Editing manually may corrupt the pairing file. Are you sure you know what you are doing and want to continue?", value: "手动编辑可能会损坏配对文件。确定你清楚自己在做什么，并要继续吗？", comment: ""),
             preferredStyle: .alert
         )
         let contentVC = PairingFileEditAlertViewController()
         alert.setValue(contentVC, forKey: "contentViewController")
 
-        let cancelAction = UIAlertAction(title: NSLocalizedString("Cancel", comment: ""), style: .cancel, handler: nil)
-        let continueAction = UIAlertAction(title: NSLocalizedString("Continue", comment: ""), style: .destructive) { _ in
+        let cancelAction = UIAlertAction(title: NSLocalizedString("Cancel", value: "取消", comment: ""), style: .cancel, handler: nil)
+        let continueAction = UIAlertAction(title: NSLocalizedString("Continue", value: "继续", comment: ""), style: .destructive) { _ in
             if contentVC.isChecked {
                 UserDefaults.standard.setPairingFileEditSuppressed(true, forHash: currentHash)
             }

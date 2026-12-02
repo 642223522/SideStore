@@ -39,7 +39,7 @@ struct CertificateRowView: View {
                 
                 if let displayIdent = viewModel.displayIdentifier(for: cert) {
                     (
-                        Text("ID: ").font(.system(size: 10))
+                        Text("ID：").font(.system(size: 10))
                         + Text(displayIdent).font(.system(size: 10, design: .monospaced))
                     )
                     .foregroundColor(.gray)
@@ -88,7 +88,7 @@ struct CertificateRowView: View {
             }
             if hasPrivateKey && !isActive {
                 SwiftUI.Button { viewModel.makeCertificateActive(cert) } label: {
-                    Label("Activate", systemImage: "key.fill")
+                    Label("激活", systemImage: "key.fill")
                 }
             }
             SwiftUI.Button {
@@ -105,7 +105,7 @@ struct CertificateRowView: View {
             }
             if isRemote {
                 SwiftUI.Button(role: .destructive) { onRevoke() } label: {
-                    Label("Revoke", systemImage: "xmark.circle")
+                    Label("撤销", systemImage: "xmark.circle")
                 }
             }
             if viewModel.isCertificateLocallyCached(cert) {

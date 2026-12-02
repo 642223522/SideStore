@@ -197,7 +197,7 @@ private extension AuthenticationViewController
             case .success((let account, let session)):
                 DispatchQueue.main.async {
                     UIView.performWithoutAnimation {
-                        let title = NSLocalizedString("Authenticated", value: "已验证", comment: "")
+                        let title = NSLocalizedString("Authenticated", value: "已通过验证", comment: "")
                         let image = UIImage(systemName: "checkmark.circle.fill")
                         self.signInButton.setTitle(title, for: .normal)
                         self.signInButton.setImage(image, for: .normal)

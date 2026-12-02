@@ -177,8 +177,8 @@ final class LaunchViewController: UIViewController {
         splashViewModel.updateStatus(NSLocalizedString("Loading apps…", value: "正在加载应用…", comment: ""))
         await AppManager.shared.reconcileInstalledApps()
         // zh-hans mod: sources removed — skip the launch-time source update
-        // (and its "Some sources were unable to load" toast) entirely.
-        splashViewModel.updateStatus(NSLocalizedString("Almost there…", value: "马上就好…", comment: ""))
+        // (and its "某些源无法加载" toast) entirely.
+        splashViewModel.updateStatus(NSLocalizedString("Almost there…", value: "就快完成了…", comment: ""))
 
         let elapsed = abs(startTime.timeIntervalSinceNow)
         let remaining = elapsed >= 1 ? 0 : 1 - elapsed

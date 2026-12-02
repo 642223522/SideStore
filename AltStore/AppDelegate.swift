@@ -416,7 +416,7 @@ extension AppDelegate
             
             let content = UNMutableNotificationContent()
             content.title = NSLocalizedString("App Refresh Tip", value: "应用刷新小贴士", comment: "")
-            content.body = NSLocalizedString("The more you open SideStore, the more chances it's given to refresh apps in the background.", value: "你越常打开 SideStore，它在后台刷新应用的机会就越多。", comment: "")
+            content.body = NSLocalizedString("The more you open SideStore, the more chances it's given to refresh apps in the background.", value: "你越常打开 SideStore，它在后台获得刷新应用的机会就越多。", comment: "")
             
             let request = UNNotificationRequest(identifier: "background-refresh-reminder5", content: content, trigger: trigger)
             UNUserNotificationCenter.current().add(request)
@@ -563,7 +563,7 @@ private extension AppDelegate
                 DispatchQueue.main.async {
                     if UIApplication.shared.applicationState == .active {
                         if !updates.isEmpty, let window = UIApplication.shared.connectedScenes.compactMap({ ($0 as? UIWindowScene)?.windows.first(where: { $0.isKeyWindow }) }).first {
-                            let toastView = ToastView(text: "New Update Available", detailText: "\(updates.count) update(s) available")
+                            let toastView = ToastView(text: "有新版本可用", detailText: "\(updates.count) update(s) available")
                             toastView.show(in: window)
                         }
                     } else {
@@ -599,7 +599,7 @@ private extension AppDelegate {
             |           UNCAUGHT NSEXCEPTION CRASH            |
             ===================================================
               • Name: \(exception.name.rawValue)
-              • Reason: \(exception.reason ?? "Unknown")
+              • Reason: \(exception.reason ?? "未知")
             
             Call Stack:
             \(stackTrace)

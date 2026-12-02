@@ -78,7 +78,7 @@ class ReviewPermissionsViewController: UICollectionViewController
         self.navigationItem.standardAppearance = appearance
         #endif
         
-        self.title = NSLocalizedString("Review Permissions", value: "查看权限", comment: "")
+        self.title = NSLocalizedString("Review Permissions", value: "检查权限", comment: "")
         
         let collectionViewLayout = self.makeLayout()
         self.collectionView.collectionViewLayout = collectionViewLayout
@@ -201,7 +201,7 @@ extension ReviewPermissionsViewController
                 
             case .unknown:
                 configuration.text = NSLocalizedString("Additional Permissions", value: "额外权限", comment: "")
-                configuration.secondaryText = String(format: NSLocalizedString("These are permissions required by “%@” that SideStore does not recognize. Make sure you understand them before continuing.", value: "这些是“%@”要求、但 SideStore 无法识别的权限。继续前请确保你了解它们。", comment: ""), self.app.name)
+                configuration.secondaryText = String(format: NSLocalizedString("These are permissions required by “%@” that SideStore does not recognize. Make sure you understand them before continuing.", value: "以下是“%@”要求但 SideStore 无法识别的权限。继续之前请确保你了解这些权限。", comment: ""), self.app.name)
                 
             case .approve: break
             }

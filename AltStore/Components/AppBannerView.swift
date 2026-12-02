@@ -171,7 +171,7 @@ extension AppBannerView
         if let developerName = values.developerName
         {
             self.subtitleLabel.text = developerName
-            self.accessibilityLabel = String(format: NSLocalizedString("%@ by %@", value: "%@ · 作者 %@", comment: ""), values.name, developerName)
+            self.accessibilityLabel = String(format: NSLocalizedString("%@ by %@", value: "%@（作者 %@）", comment: ""), values.name, developerName)
         }
         else
         {

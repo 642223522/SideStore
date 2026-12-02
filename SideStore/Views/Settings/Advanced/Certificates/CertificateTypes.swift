@@ -11,17 +11,17 @@ import SideSign
 enum SortOption: String, CaseIterable, Identifiable {
     case creationDate = "Creation Date"
     case expiryDate   = "Expiry Date"
-    case name         = "Name"
+    case name         = "名称"
     case keys         = "Keys"
     case type         = "Type"
     var id: String { rawValue }
 }
 
 enum GroupOption: String, CaseIterable, Identifiable {
-    case none         = "None"
+    case none         = "无"
     case creationDate = "Creation Date"
     case expiryDate   = "Expiry Date"
-    case name         = "Name"
+    case name         = "名称"
     case keys         = "Keys"
     case type         = "Type"
     var id: String { rawValue }

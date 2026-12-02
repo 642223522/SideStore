@@ -51,7 +51,7 @@ struct ProfilePortalDetailView: View {
         List {
             Section(header: Text("描述文件信息"), footer: Text("你可以编辑描述文件名称，并使用更新后的证书或设备关联重新生成描述文件。")) {
                 HStack {
-                    Text("Name")
+                    Text("名称")
                         .foregroundColor(.secondary)
                         .frame(width: 100, alignment: .leading)
                     TextField("描述文件名称", text: $editedName)
@@ -59,7 +59,7 @@ struct ProfilePortalDetailView: View {
 
                 InfoRow(label: "UUID", value: profile.uuid.uuidString)
                 if let identifier = profile.identifier {
-                    InfoRow(label: "Identifier", value: identifier)
+                    InfoRow(label: "标识符", value: identifier)
                 }
                 if let profType = profile.profileType {
                     InfoRow(label: "Type", value: profType.displayName)
@@ -69,7 +69,7 @@ struct ProfilePortalDetailView: View {
                 if let isTeam = profile.isTeamProfile {
                     InfoRow(label: "管理方式", value: isTeam ? "Xcode（团队描述文件）" : "手动（门户）")
                 }
-                InfoRow(label: "Status", value: isExpired ? "已过期" : (profile.status ?? "Active"), valueColor: isExpired ? .red : .primary)
+                InfoRow(label: "状态", value: isExpired ? "已过期" : (profile.status ?? "已激活"), valueColor: isExpired ? .red : .primary)
                 InfoRow(label: "到期日期", value: formatDate(profile.dateExpire), valueColor: isExpired ? .red : .primary)
             }
 
@@ -141,7 +141,7 @@ struct ProfilePortalDetailView: View {
                 HStack {
                     TextField("添加自定义证书 ID", text: $customCertInput)
                         .font(.system(.subheadline, design: .monospaced))
-                    SwiftUI.Button("Add") {
+                    SwiftUI.Button("添加") {
                         let trimmed = customCertInput.trimmingCharacters(in: .whitespacesAndNewlines)
                         if !trimmed.isEmpty {
                             selectedCertificateIDs.insert(trimmed)
@@ -205,7 +205,7 @@ struct ProfilePortalDetailView: View {
                 HStack {
                     TextField("添加自定义设备 ID / UDID", text: $customDeviceInput)
                         .font(.system(.subheadline, design: .monospaced))
-                    SwiftUI.Button("Add") {
+                    SwiftUI.Button("添加") {
                         let trimmed = customDeviceInput.trimmingCharacters(in: .whitespacesAndNewlines)
                         if !trimmed.isEmpty {
                             selectedDeviceIDs.insert(trimmed)

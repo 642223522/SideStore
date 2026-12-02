@@ -322,10 +322,10 @@ private extension BrowseViewController
     {
         if self.searchPredicate != nil
         {
-            self.placeholderView.textLabel.text = NSLocalizedString("No Apps", value: "暂无应用", comment: "")
+            self.placeholderView.textLabel.text = NSLocalizedString("No Apps", value: "无应用", comment: "")
             self.placeholderView.textLabel.isHidden = false
             
-            self.placeholderView.detailTextLabel.text = NSLocalizedString("Please make sure your spelling is correct, or try searching for another app.", value: "请确认拼写是否正确，或试着搜索其他应用。", comment: "")
+            self.placeholderView.detailTextLabel.text = NSLocalizedString("Please make sure your spelling is correct, or try searching for another app.", value: "请确认拼写无误，或尝试搜索其他应用。", comment: "")
             self.placeholderView.detailTextLabel.isHidden = false
             
             self.placeholderView.activityIndicatorView.stopAnimating()
@@ -338,7 +338,7 @@ private extension BrowseViewController
                 self.placeholderView.textLabel.isHidden = true
                 self.placeholderView.detailTextLabel.isHidden = false
                 
-                self.placeholderView.detailTextLabel.text = NSLocalizedString("Loading...", value: "正在加载…", comment: "")
+                self.placeholderView.detailTextLabel.text = NSLocalizedString("Loading...", value: "加载中...", comment: "")
                 
                 self.placeholderView.activityIndicatorView.startAnimating()
                 
@@ -352,7 +352,7 @@ private extension BrowseViewController
                 self.placeholderView.activityIndicatorView.stopAnimating()
                 
             case .success:
-                self.placeholderView.textLabel.text = NSLocalizedString("No Apps", value: "暂无应用", comment: "")
+                self.placeholderView.textLabel.text = NSLocalizedString("No Apps", value: "无应用", comment: "")
                 self.placeholderView.textLabel.isHidden = false
                 self.placeholderView.detailTextLabel.isHidden = true
                 
@@ -464,7 +464,7 @@ private extension BrowseViewController
             var sortedCategories = Set(categories).sorted(by: { $0.localizedName.localizedStandardCompare($1.localizedName) == .orderedAscending })
             if let otherIndex = sortedCategories.firstIndex(of: .other)
             {
-                // Ensure "Other" is always last
+                // Ensure "其他" is always last
                 sortedCategories.move(fromOffsets: [otherIndex], toOffset: sortedCategories.count)
             }
             

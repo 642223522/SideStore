@@ -262,7 +262,7 @@ struct CreateManualProfileView: View {
                     if viewModel.isActionLoading {
                         ProgressView()
                     } else {
-                        Text("Generate")
+                        Text("生成")
                             .bold()
                     }
                 }

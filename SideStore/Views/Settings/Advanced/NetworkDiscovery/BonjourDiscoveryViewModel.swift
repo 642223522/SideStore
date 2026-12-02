@@ -12,27 +12,27 @@ import Combine
 import Network
 
 enum ServiceTypeSortOption: String, CaseIterable {
-    case nameAscending = "Name (A to Z)"
-    case nameDescending = "Name (Z to A)"
+    case nameAscending = "名称（A 到 Z）"
+    case nameDescending = "名称（Z 到 A）"
     case rawType = "Raw Type Identifier"
 }
 
 enum ServiceTypeGroupOption: String, CaseIterable {
-    case none = "None"
+    case none = "无"
     case protocolType = "Protocol (TCP / UDP)"
     case category = "Category (Recognized / Other)"
-    case firstLetter = "First Letter"
+    case firstLetter = "首字母"
 }
 
 enum ServiceInstanceSortOption: String, CaseIterable {
-    case nameAscending = "Name (A to Z)"
-    case nameDescending = "Name (Z to A)"
+    case nameAscending = "名称（A 到 Z）"
+    case nameDescending = "名称（Z 到 A）"
 }
 
 enum ServiceInstanceGroupOption: String, CaseIterable {
     case ipVersion = "IP Version (v4/v6)"
-    case none = "None"
-    case firstLetter = "First Letter"
+    case none = "无"
+    case firstLetter = "首字母"
 }
 
 struct DomainSection: Identifiable {

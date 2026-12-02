@@ -29,7 +29,7 @@ public enum StoreCategory: String, CaseIterable
         case .lifestyle: NSLocalizedString("Lifestyle", value: "生活", comment: "")
         case .photoAndVideo: NSLocalizedString("Photo & Video", value: "照片与视频", comment: "")
         case .social: NSLocalizedString("Social", value: "社交", comment: "")
-        case .utilities: NSLocalizedString("Utilities", value: "工具", comment: "")
+        case .utilities: NSLocalizedString("Utilities", value: "实用工具", comment: "")
         case .other: NSLocalizedString("Other", value: "其他", comment: "")
         }
     }

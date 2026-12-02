@@ -38,7 +38,7 @@ final class SetCertificateAlertViewController: UIViewController {
         
         let currentName = currentCertObj?.name ?? "N/A"
         let currentMachine = currentCertObj?.machineName ?? "N/A"
-        let currentSerial = currentCertObj?.serialNumber ?? appCertSerial ?? "None"
+        let currentSerial = currentCertObj?.serialNumber ?? appCertSerial ?? "无"
         let currentEmail = currentCertObj?.requesterEmail ?? "N/A"
         let currentBrief = getBriefInfo(for: currentCertObj?.data)
         let currentType = currentBrief?.type ?? "N/A"

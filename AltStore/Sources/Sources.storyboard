@@ -218,7 +218,7 @@
                             <outlet property="delegate" destination="bbz-wy-kaK" id="RRO-hx-gbl"/>
                         </connections>
                     </collectionView>
-                    <navigationItem key="navigationItem" title="Add Source" id="v46-dC-g7e">
+                    <navigationItem key="navigationItem" title="添加源" id="v46-dC-g7e">
                         <barButtonItem key="leftBarButtonItem" systemItem="cancel" id="ozl-rj-JhC">
                             <connections>
                                 <segue destination="qr8-ss-Ghz" kind="unwind" unwindAction="unwindFromAddSource:" id="Pba-Kh-qfH"/>

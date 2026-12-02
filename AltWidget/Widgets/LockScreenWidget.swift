@@ -133,7 +133,7 @@ private struct ComplicationView: View
             }
             else if daysRemaining < 0
             {
-                Text("Expired")
+                Text("已过期")
                     .font(.system(size: 10, weight: .bold))
             }
             else

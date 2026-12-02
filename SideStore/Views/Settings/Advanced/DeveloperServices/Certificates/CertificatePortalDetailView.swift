@@ -24,7 +24,7 @@ struct CertificatePortalDetailView: View {
     var body: some View {
         List {
             Section(header: Text("证书详情")) {
-                InfoRow(label: "Name", value: certificate.name)
+                InfoRow(label: "名称", value: certificate.name)
                 InfoRow(label: "序列号", value: certificate.serialNumber)
                 if let identifier = certificate.identifier {
                     InfoRow(label: "证书 ID", value: identifier)
@@ -61,7 +61,7 @@ struct CertificatePortalDetailView: View {
                 }
                 InfoRow(label: "Created Date", value: formatDate(certificate.creationDate))
                 InfoRow(label: "到期日期", value: formatDate(certificate.expiryDate), valueColor: isExpired ? .red : .primary)
-                InfoRow(label: "Status", value: isExpired ? "已过期" : "Active", valueColor: isExpired ? .red : .green)
+                InfoRow(label: "状态", value: isExpired ? "已过期" : "已激活", valueColor: isExpired ? .red : .green)
             }
 
             Section(footer: Text("吊销证书会使其在 Apple 服务器上永久失效。仅与此证书关联的描述文件可能需要重新生成。")) {
@@ -91,7 +91,7 @@ struct CertificatePortalDetailView: View {
             Alert(
                 title: Text("吊销证书？"),
                 message: Text("确定要在 Apple 开发者门户上吊销“\(certificate.name)”吗？此操作无法撤销。"),
-                primaryButton: .destructive(Text("Revoke")) {
+                primaryButton: .destructive(Text("撤销")) {
                     Task {
                         let success = await viewModel.revokeCertificate(certificate, presentingViewController: presentingViewController)
                         if success {

@@ -22,12 +22,12 @@ struct MachOResourceViewer: View {
         List {
             if let parser = parser {
                 Section(header: Text("二进制摘要")) {
-                    InfoRow(label: "Name", value: url.lastPathComponent)
+                    InfoRow(label: "名称", value: url.lastPathComponent)
                     InfoRow(label: "Path", value: url.path)
                     InfoRow(label: "Size", value: formatSize(url))
 
                     let archs = parser.architectures()
-                    InfoRow(label: "Architectures", value: archs.isEmpty ? "Unknown" : archs.joined(separator: ", "))
+                    InfoRow(label: "Architectures", value: archs.isEmpty ? "未知" : archs.joined(separator: ", "))
 
                     if let platform = parser.platformType() {
                         InfoRow(label: "Platform", value: platform)
@@ -84,8 +84,8 @@ struct MachOResourceViewer: View {
                 }
 
                 if let ent = try? parser.entitlements(), !ent.isEmpty {
-                    Section(header: Text("Entitlements")) {
-                        NavigationLink(destination: ResourceTextViewer(title: "Entitlements", explicitContent: ent)) {
+                    Section(header: Text("权限")) {
+                        NavigationLink(destination: ResourceTextViewer(title: "权限", explicitContent: ent)) {
                             HStack {
                                 Image(systemName: "lock.doc.fill")
                                     .foregroundColor(.green)

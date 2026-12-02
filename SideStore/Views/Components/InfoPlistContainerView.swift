@@ -54,7 +54,7 @@ struct PlistNode: Identifiable {
 enum InfoPlistMode: String, CaseIterable, Identifiable {
     case semantic = "Semantic"
     case tree = "Tree"
-    case rawJSON = "Raw JSON"
+    case rawJSON = "原始 JSON"
     case rawXML = "Raw XML"
     
     var id: String { self.rawValue }
@@ -592,7 +592,7 @@ struct InfoPlistSemanticView: View {
                 Section(header: Text("通用信息")) {
                     SemanticValueRow(label: "应用名称", value: appName)
                     SemanticValueRow(label: "Bundle 标识符", value: bundleID)
-                    SemanticValueRow(label: "Version", value: version)
+                    SemanticValueRow(label: "版本", value: version)
                     SemanticValueRow(label: "最低系统版本", value: minOS)
                 }
             }
@@ -704,7 +704,7 @@ struct SemanticValueRow: View {
                 UIPasteboard.general.string = value
                 #endif
             } label: {
-                Label("Copy", systemImage: "doc.on.doc")
+                Label("复制", systemImage: "doc.on.doc")
             }
         }
     }
@@ -761,7 +761,7 @@ struct LocalCopyableValueOnlyRow: View {
                 UIPasteboard.general.string = value
                 #endif
             } label: {
-                Label("Copy", systemImage: "doc.on.doc")
+                Label("复制", systemImage: "doc.on.doc")
             }
         }
     }

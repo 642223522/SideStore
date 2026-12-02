@@ -96,7 +96,7 @@ struct ProfilesListView: View {
         #else
         .listStyle(GroupedListStyle())
         #endif
-        .navigationTitle("Profiles")
+        .navigationTitle("描述文件")
         .toolbar {
             ToolbarItem(placement: .navigationBarTrailing) {
                 SwiftUI.Button {

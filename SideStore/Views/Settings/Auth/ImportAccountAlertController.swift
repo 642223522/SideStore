@@ -16,7 +16,7 @@ class ImportAccountAlertViewController: UIViewController {
         super.viewDidLoad()
 
         passwordTextField.isSecureTextEntry = true
-        passwordTextField.placeholder = NSLocalizedString("File Password", comment: "")
+        passwordTextField.placeholder = NSLocalizedString("File Password", value: "文件密码", comment: "")
         passwordTextField.borderStyle = .none
         #if !os(tvOS)
         passwordTextField.backgroundColor = .tertiarySystemFill
@@ -59,14 +59,14 @@ class ImportAccountAlertController: UIAlertController {
         presentingViewController: UIViewController
     ) -> UIAlertController {
         let alert = UIAlertController(
-            title: NSLocalizedString("Import Account", comment: ""),
-            message: NSLocalizedString("An account configuration file was found. Enter password to import.", comment: ""),
+            title: NSLocalizedString("Import Account", value: "导入账户", comment: ""),
+            message: NSLocalizedString("An account configuration file was found. Enter password to import.", value: "发现账户配置文件。请输入密码以导入。", comment: ""),
             preferredStyle: .alert
         )
         let alertVC = ImportAccountAlertViewController()
         alert.setValue(alertVC, forKey: "contentViewController")
         
-        let importAction = UIAlertAction(title: NSLocalizedString("Import", comment: ""), style: .default) { [weak presentingViewController, weak alertVC] _ in
+        let importAction = UIAlertAction(title: NSLocalizedString("Import", value: "导入", comment: ""), style: .default) { [weak presentingViewController, weak alertVC] _ in
             guard let presentingVC = presentingViewController,
                   let password = alertVC?.passwordTextField.text,
                   !password.isEmpty else { return }
@@ -82,7 +82,7 @@ class ImportAccountAlertController: UIAlertController {
                 } catch {
                     debugLog("[ImportAccountAlertController] Failed to import account configuration: \(error)")
                     let toastView = ToastView(
-                        text: NSLocalizedString("Failed to import account configuration!", comment: ""),
+                        text: NSLocalizedString("Failed to import account configuration!", value: "导入账户配置失败！", comment: ""),
                         detailText: error.localizedDescription
                     )
                     toastView.show(in: presentingVC)
@@ -90,7 +90,7 @@ class ImportAccountAlertController: UIAlertController {
             }
         }
         
-        let cancelAction = UIAlertAction(title: NSLocalizedString("Cancel", comment: ""), style: .cancel)
+        let cancelAction = UIAlertAction(title: NSLocalizedString("Cancel", value: "取消", comment: ""), style: .cancel)
         alert.addAction(importAction)
         alert.addAction(cancelAction)
         

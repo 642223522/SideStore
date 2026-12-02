@@ -465,7 +465,7 @@ struct FullAppBundleView: View {
                 }()
 
                 InfoRow(label: "Bundle 标识符", value: bundleID)
-                InfoRow(label: "Version", value: versionStr)
+                InfoRow(label: "版本", value: versionStr)
                 if let minOS = plist?["MinimumOSVersion"] as? String {
                     InfoRow(label: "最低 iOS", value: minOS)
                 }
@@ -474,7 +474,7 @@ struct FullAppBundleView: View {
                     if FileManager.default.fileExists(atPath: execURL.path) && CodeSignKit.MachOParser.isMachOBinary(at: execURL) {
                         NavigationLink(destination: MachOResourceViewer(url: execURL)) {
                             HStack {
-                                Text("Executable")
+                                Text("可执行文件")
                                     .font(.subheadline)
                                     .foregroundColor(.primary)
                                 Spacer()
@@ -484,7 +484,7 @@ struct FullAppBundleView: View {
                             }
                         }
                     } else {
-                        InfoRow(label: "Executable", value: exec)
+                        InfoRow(label: "可执行文件", value: exec)
                     }
                 }
             }
@@ -525,7 +525,7 @@ struct FullAppBundleView: View {
                         let extName = extParser?.displayName
                             ?? extParser?.bundleName
                             ?? extURL.deletingPathExtension().lastPathComponent
-                        let extBundleID = extParser?.bundleIdentifier ?? "Unknown"
+                        let extBundleID = extParser?.bundleIdentifier ?? "未知"
                         NavigationLink(destination: BundleInspectorView(bundleURL: extURL, certificatesViewModel: certificatesViewModel)) {
                             VStack(alignment: .leading, spacing: 4) {
                                 Text(extName)
@@ -540,7 +540,7 @@ struct FullAppBundleView: View {
             }
 
             // Resources — recursive browser
-            Section(header: Text("Resources")) {
+            Section(header: Text("资源")) {
                 NavigationLink(destination: BundleResourceBrowserView(rootURL: bundleURL, title: "包内容")) {
                     Text("浏览包内容")
                         .font(.subheadline)

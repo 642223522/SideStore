@@ -157,7 +157,7 @@ private struct ActiveAppsWidgetView: View
                                 
                                 let text = if entry.date > app.expirationDate
                                 {
-                                    Text("Expired")
+                                    Text("已过期")
                                 }
                                 else
                                 {
@@ -227,7 +227,7 @@ private struct ActiveAppsWidgetView: View
     
     private var placeholder: some View {
         VStack(spacing: 4) {
-            Text("Open SideStore")
+            Text("打开 SideStore")
                 .font(.system(.body, design: .rounded))
                 .fontWeight(.semibold)
                 .foregroundColor(Color.white.opacity(0.8))

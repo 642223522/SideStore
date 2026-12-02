@@ -86,7 +86,7 @@ public struct StorageExplorerItem: Identifiable, Hashable {
 // MARK: - Sorting & Grouping Enums
 
 public enum StorageSortOption: String, CaseIterable, Identifiable {
-    case name = "Name"
+    case name = "名称"
     case date = "Date Modified"
     case size = "Size"
     case type = "Type"
@@ -174,7 +174,7 @@ public final class StorageExplorerViewModel: ObservableObject {
             }
             #endif
         } catch {}
-        return "Unknown"
+        return "未知"
     }
     
     private var loadTask: Task<Void, Never>?

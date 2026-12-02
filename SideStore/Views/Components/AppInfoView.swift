@@ -113,8 +113,8 @@ struct AppInfoView: View {
                 
                 // Metadata Section
                 Section(header: Text("通用元数据")) {
-                    InfoRow(label: "Status", value: installedApp.isActive ? "Active" : "Inactive", valueColor: installedApp.isActive ? .green : .red)
-                    InfoRow(label: "Version", value: installedApp.localizedVersion)
+                    InfoRow(label: "状态", value: installedApp.isActive ? "已激活" : "未激活", valueColor: installedApp.isActive ? .green : .red)
+                    InfoRow(label: "版本", value: installedApp.localizedVersion)
                     if let team = installedApp.team {
                         InfoRow(label: "团队名称", value: team.name)
                         InfoRow(label: "团队 ID", value: team.identifier)
@@ -130,7 +130,7 @@ struct AppInfoView: View {
                         if FileManager.default.fileExists(atPath: execURL.path) && MachOParser.isMachOBinary(at: execURL) {
                             NavigationLink(destination: MachOResourceViewer(url: execURL)) {
                                 HStack {
-                                    Text("Executable")
+                                    Text("可执行文件")
                                         .font(.subheadline)
                                         .foregroundColor(.primary)
                                     Spacer()
@@ -140,7 +140,7 @@ struct AppInfoView: View {
                                 }
                             }
                         } else {
-                            InfoRow(label: "Executable", value: execName)
+                            InfoRow(label: "可执行文件", value: execName)
                         }
                     }
                     InfoRow(label: "使用主描述文件", value: installedApp.useMainProfile ? "Yes" : "No")
@@ -281,7 +281,7 @@ struct AppInfoView: View {
                 }
 
                 // Resources Section
-                Section(header: Text("Resources")) {
+                Section(header: Text("资源")) {
                     NavigationLink(destination: BundleResourceBrowserView(rootURL: appBundleURL, title: "包内容")) {
                         Text("浏览包内容")
                             .font(.subheadline)
@@ -343,10 +343,10 @@ struct ProvisioningProfileDetailView: View {
     var body: some View {
         List {
             Section(header: Text("描述文件元数据")) {
-                ProfileInfoRow(label: "Name", value: profile.name)
+                ProfileInfoRow(label: "名称", value: profile.name)
                 ProfileInfoRow(label: "UUID", value: profile.uuid.uuidString)
                 if let identifier = profile.identifier {
-                    ProfileInfoRow(label: "Identifier", value: identifier)
+                    ProfileInfoRow(label: "标识符", value: identifier)
                 }
                 ProfileInfoRow(label: "团队名称", value: profile.teamName)
                 ProfileInfoRow(label: "团队标识符", value: profile.teamIdentifier)
@@ -495,7 +495,7 @@ struct ProfileInfoRow: View {
             SwiftUI.Button {
                 UIPasteboard.general.string = value
             } label: {
-                Label("Copy", systemImage: "doc.on.doc")
+                Label("复制", systemImage: "doc.on.doc")
             }
         }
         #endif
@@ -676,9 +676,9 @@ struct ExtensionInfoView: View {
                     return shortVer ?? buildVer ?? "N/A"
                 }()
 
-                InfoRow(label: "Name", value: bundleName)
+                InfoRow(label: "名称", value: bundleName)
                 InfoRow(label: "Bundle 标识符", value: bundleID)
-                InfoRow(label: "Version", value: versionStr)
+                InfoRow(label: "版本", value: versionStr)
 
                 if let minOS = plist?["MinimumOSVersion"] as? String {
                     InfoRow(label: "最低 iOS", value: minOS)
@@ -688,7 +688,7 @@ struct ExtensionInfoView: View {
                     if FileManager.default.fileExists(atPath: execURL.path) && MachOParser.isMachOBinary(at: execURL) {
                         NavigationLink(destination: MachOResourceViewer(url: execURL)) {
                             HStack {
-                                Text("Executable")
+                                Text("可执行文件")
                                     .font(.subheadline)
                                     .foregroundColor(.primary)
                                 Spacer()
@@ -698,7 +698,7 @@ struct ExtensionInfoView: View {
                             }
                         }
                     } else {
-                        InfoRow(label: "Executable", value: exec)
+                        InfoRow(label: "可执行文件", value: exec)
                     }
                 }
 
@@ -837,7 +837,7 @@ struct ExtensionInfoView: View {
                         let subName = subParser?.displayName
                             ?? subParser?.bundleName
                             ?? subURL.deletingPathExtension().lastPathComponent
-                        let subBundleID = subParser?.bundleIdentifier ?? "Unknown"
+                        let subBundleID = subParser?.bundleIdentifier ?? "未知"
                         NavigationLink(destination: BundleInspectorView(bundleURL: subURL, certificatesViewModel: certificatesViewModel)) {
                             VStack(alignment: .leading, spacing: 4) {
                                 Text(subName)
@@ -905,7 +905,7 @@ struct BundleInspectorView: View {
     }
 
     private var bundleID: String {
-        infoPlist?["CFBundleIdentifier"] as? String ?? "Unknown"
+        infoPlist?["CFBundleIdentifier"] as? String ?? "未知"
     }
 
     private var version: String {
@@ -918,15 +918,15 @@ struct BundleInspectorView: View {
     var body: some View {
         List {
             Section(header: Text("包元数据")) {
-                InfoRow(label: "Name", value: displayName)
+                InfoRow(label: "名称", value: displayName)
                 InfoRow(label: "Bundle ID", value: bundleID)
-                InfoRow(label: "Version", value: version)
+                InfoRow(label: "版本", value: version)
                 if let execName = infoPlist?["CFBundleExecutable"] as? String {
                     let execURL = bundleURL.appendingPathComponent(execName)
                     if FileManager.default.fileExists(atPath: execURL.path) && MachOParser.isMachOBinary(at: execURL) {
                         NavigationLink(destination: MachOResourceViewer(url: execURL)) {
                             HStack {
-                                Text("Executable")
+                                Text("可执行文件")
                                     .font(.subheadline)
                                     .foregroundColor(.primary)
                                 Spacer()
@@ -936,7 +936,7 @@ struct BundleInspectorView: View {
                             }
                         }
                     } else {
-                        InfoRow(label: "Executable", value: execName)
+                        InfoRow(label: "可执行文件", value: execName)
                     }
                 }
                 if let minOS = infoPlist?["MinimumOSVersion"] as? String {
@@ -977,7 +977,7 @@ struct BundleInspectorView: View {
                         let subName = subParser?.displayName
                             ?? subParser?.bundleName
                             ?? subURL.deletingPathExtension().lastPathComponent
-                        let subBundleID = subParser?.bundleIdentifier ?? "Unknown"
+                        let subBundleID = subParser?.bundleIdentifier ?? "未知"
                         NavigationLink(destination: BundleInspectorView(bundleURL: subURL, certificatesViewModel: certificatesViewModel)) {
                             VStack(alignment: .leading, spacing: 4) {
                                 Text(subName)
@@ -992,7 +992,7 @@ struct BundleInspectorView: View {
             }
 
             // Resources
-            Section(header: Text("Resources")) {
+            Section(header: Text("资源")) {
                 NavigationLink(destination: BundleResourceBrowserView(rootURL: bundleURL, title: "包内容")) {
                     Text("浏览包内容")
                         .font(.subheadline)

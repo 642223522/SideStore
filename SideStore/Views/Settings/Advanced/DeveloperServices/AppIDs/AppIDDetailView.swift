@@ -31,7 +31,7 @@ struct AppIDDetailView: View {
     var body: some View {
         List {
             Section(header: Text("App ID 元数据")) {
-                InfoRow(label: "Name", value: currentAppID.name)
+                InfoRow(label: "名称", value: currentAppID.name)
                 InfoRow(label: "Bundle 标识符", value: currentAppID.bundleIdentifier)
                 InfoRow(label: "App ID（标识符）", value: currentAppID.identifier)
                 if let expiration = currentAppID.expirationDate {
@@ -130,7 +130,7 @@ struct AppIDDetailView: View {
                 }
             }
 
-            Section(header: Text("Actions")) {
+            Section(header: Text("操作")) {
                 SwiftUI.Button {
                     Task {
                         _ = await viewModel.downloadProfile(for: currentAppID, presentingViewController: presentingViewController)
@@ -180,7 +180,7 @@ struct AppIDDetailView: View {
 
     private func displayName(for feature: Feature) -> String {
         switch feature {
-        case .appGroups: return "App Groups"
+        case .appGroups: return "App 群组"
         case .gameCenter: return "Game Center"
         case .inAppPurchase: return "App 内购买"
         case .pushNotifications: return "推送通知"

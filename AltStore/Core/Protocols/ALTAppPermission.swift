@@ -16,7 +16,7 @@ extension ALTAppPermissionType
         switch self
         {
         case .unknown: return NSLocalizedString("Permission", value: "权限", comment: "")
-        case .entitlement: return NSLocalizedString("Entitlement", value: "权限（Entitlement）", comment: "")
+        case .entitlement: return NSLocalizedString("Entitlement", value: "授权", comment: "")
         case .privacy: return NSLocalizedString("Privacy Permission", value: "隐私权限", comment: "")
         default: return nil
         }

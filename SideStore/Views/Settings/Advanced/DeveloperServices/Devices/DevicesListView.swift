@@ -79,7 +79,7 @@ struct DevicesListView: View {
                                         .foregroundColor(.primary)
                                     Spacer()
                                     if device.status == "d" {
-                                        Text("Disabled")
+                                        Text("已停用")
                                             .font(.caption2)
                                             .padding(.horizontal, 6)
                                             .padding(.vertical, 2)
@@ -116,7 +116,7 @@ struct DevicesListView: View {
                                 SwiftUI.Button {
                                     activeAlert = .disable(device)
                                 } label: {
-                                    Label("Disable", systemImage: "slash.circle")
+                                    Label("停用", systemImage: "slash.circle")
                                 }
                                 .tint(.orange)
                             }
@@ -167,7 +167,7 @@ struct DevicesListView: View {
         #else
         .listStyle(GroupedListStyle())
         #endif
-        .navigationTitle("Devices")
+        .navigationTitle("设备")
         .toolbar {
             ToolbarItem(placement: .navigationBarTrailing) {
                 SwiftUI.Button {
@@ -266,7 +266,7 @@ struct DevicesListView: View {
                     leading: SwiftUI.Button("取消") {
                         showRegisterSheet = false
                     },
-                    trailing: SwiftUI.Button("Register") {
+                    trailing: SwiftUI.Button("注册") {
                         let name = newDeviceName.trimmingCharacters(in: .whitespacesAndNewlines)
                         let udid = newDeviceUDID.trimmingCharacters(in: .whitespacesAndNewlines)
                         guard !name.isEmpty, !udid.isEmpty else { return }
@@ -299,7 +299,7 @@ struct DevicesListView: View {
 
                     Section(header: Text("设备详情")) {
                         InfoRow(label: "Type", value: device.type.displayName)
-                        InfoRow(label: "Status", value: device.status == "d" ? "Disabled" : "Active", valueColor: device.status == "d" ? .red : .green)
+                        InfoRow(label: "状态", value: device.status == "d" ? "已停用" : "已激活", valueColor: device.status == "d" ? .red : .green)
                         if let devID = device.deviceID, !devID.isEmpty {
                             InfoRow(label: "门户 ID", value: devID)
                         }
@@ -339,7 +339,7 @@ struct DevicesListView: View {
                     leading: SwiftUI.Button("取消") {
                         deviceToEdit = nil
                     },
-                    trailing: SwiftUI.Button("Save") {
+                    trailing: SwiftUI.Button("保存") {
                         let trimmed = editDeviceName.trimmingCharacters(in: .whitespacesAndNewlines)
                         guard !trimmed.isEmpty else { return }
                         Task {
@@ -357,7 +357,7 @@ struct DevicesListView: View {
                     Alert(
                         title: Text("停用设备？"),
                         message: Text("确定要在 Apple 开发者门户上停用“\(device.name)”吗？已停用的设备不会包含在新生成的描述文件中。"),
-                        primaryButton: .default(Text("Disable")) {
+                        primaryButton: .default(Text("停用")) {
                             Task {
                                 let success = await viewModel.disableDevice(device, presentingViewController: presentingViewController)
                                 if success {
@@ -391,7 +391,7 @@ struct DevicesListView: View {
                 return Alert(
                     title: Text("停用设备？"),
                     message: Text("确定要在 Apple 开发者门户上停用“\(device.name)”吗？已停用的设备不会包含在新生成的描述文件中。"),
-                    primaryButton: .default(Text("Disable")) {
+                    primaryButton: .default(Text("停用")) {
                         Task {
                             _ = await viewModel.disableDevice(device, presentingViewController: presentingViewController)
                         }

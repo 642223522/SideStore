@@ -191,7 +191,7 @@ struct WirelessPairView: View {
         .alert("输入配对 PIN", isPresented: $viewModel.isPinPromptPresented) {
             TextField("6 位 PIN", text: $viewModel.enteredPin)
                 .keyboardType(.numberPad)
-            SwiftUI.Button("Pair") {
+            SwiftUI.Button("配对") {
                 viewModel.submitEnteredPin()
             }
             SwiftUI.Button("取消", role: .cancel) {

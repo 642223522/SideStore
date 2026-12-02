@@ -217,7 +217,7 @@ extension MergePolicy{
                 
             default:
                 // Unknown context-level conflict.
-                let entityName = conflict.conflictingObjects.first?.entity.name ?? "Unknown"
+                let entityName = conflict.conflictingObjects.first?.entity.name ?? "未知"
                 assertionFailure("Context Conflict Detected for table '\(entityName)': is there ambiguous data?\nConflict:\(conflict)")
             }
         }

@@ -123,10 +123,10 @@ class AppDetailCollectionViewController: UICollectionViewController
                 
                 configuration.secondaryTextProperties.font = UIFont.preferredFont(forTextStyle: .callout)
                 configuration.textToSecondaryTextVerticalPadding = 8
-                configuration.secondaryText = NSLocalizedString("Entitlements are additional permissions that grant access to certain system services, including potentially sensitive information.", value: "权限（Entitlements）是授予应用访问某些系统服务的额外许可，可能涉及敏感信息。", comment: "")
+                configuration.secondaryText = NSLocalizedString("Entitlements are additional permissions that grant access to certain system services, including potentially sensitive information.", value: "授权（Entitlements）是额外的权限，可授予对某些系统服务的访问权，其中可能包含敏感信息。", comment: "")
                 
             case .unknownEntitlements:
-                configuration.text = NSLocalizedString("Other Entitlements", value: "其他权限", comment: "")
+                configuration.text = NSLocalizedString("Other Entitlements", value: "其他授权", comment: "")
                 
                 let action = UIAction(image: UIImage(systemName: "questionmark.circle")) { _ in
                     self?.showUnknownEntitlementsAlert()
@@ -275,7 +275,7 @@ private extension AppDetailCollectionViewController
     
     func showUnknownEntitlementsAlert()
     {
-        let alertController = UIAlertController(title: NSLocalizedString("Other Entitlements", value: "其他权限", comment: ""), message: NSLocalizedString("SideStore does not have detailed information for these entitlements.", value: "SideStore 没有这些权限的详细信息。", comment: ""), preferredStyle: .alert)
+        let alertController = UIAlertController(title: NSLocalizedString("Other Entitlements", value: "其他授权", comment: ""), message: NSLocalizedString("SideStore does not have detailed information for these entitlements.", value: "SideStore 没有这些授权项的详细信息。", comment: ""), preferredStyle: .alert)
         alertController.addAction(.ok)
         self.present(alertController, animated: true)
     }

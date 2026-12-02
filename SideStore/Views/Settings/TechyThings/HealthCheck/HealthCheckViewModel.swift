@@ -113,7 +113,7 @@ final class HealthCheckViewModel: ObservableObject {
         case .lockdown:
             protocolStr = "Lockdown"
         case .unknown:
-            protocolStr = "Unknown"
+            protocolStr = "未知"
         }
         
         let targetIp = mode == .localVPN ? (overrideTunnelPeerEffective ? overrideTunnelPeerIp : (ConnectionConfig.shared.tunnelPeerIp ?? "")) : remoteServerIp

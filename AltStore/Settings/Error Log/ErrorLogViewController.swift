@@ -178,7 +178,7 @@ private extension ErrorLogViewController
         }
         
         let placeholderView = PlaceholderView()
-        placeholderView.textLabel.text = NSLocalizedString("No Errors", value: "暂无错误", comment: "")
+        placeholderView.textLabel.text = NSLocalizedString("No Errors", value: "无错误", comment: "")
         placeholderView.detailTextLabel.text = NSLocalizedString("Errors that occur when sideloading or refreshing apps will appear here.", value: "侧载或刷新应用时发生的错误会显示在这里。", comment: "")
         dataSource.placeholderView = placeholderView
         

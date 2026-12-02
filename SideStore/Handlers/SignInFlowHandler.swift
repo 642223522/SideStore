@@ -134,7 +134,7 @@ class SignInFlowHandler: AnyObject, SignInHandler, AnisetteServerHandler {
 
         case .trustedDevice:
             return try await promptCodeEntry(
-                title: NSLocalizedString("Please enter the 6-digit verification code that was sent to your Apple devices.", comment: ""),
+                title: NSLocalizedString("Please enter the 6-digit verification code that was sent to your Apple devices.", value: "请输入发送到你的 Apple 设备的 6 位验证码。", comment: ""),
                 phoneNumbers: [],
                 activePhoneID: "",
                 currentDeliveryMode: nil,
@@ -145,9 +145,9 @@ class SignInFlowHandler: AnyObject, SignInHandler, AnisetteServerHandler {
             let activePhone = phoneNumbers.first(where: { $0.id == activeID })
             let title: String
             if let activePhone, !activePhone.number.isEmpty {
-                title = String(format: NSLocalizedString("Please enter the 6-digit verification code sent via SMS to %@.", comment: ""), activePhone.number)
+                title = String(format: NSLocalizedString("Please enter the 6-digit verification code sent via SMS to %@.", value: "请输入发送到 %@ 的 6 位短信验证码。", comment: ""), activePhone.number)
             } else {
-                title = NSLocalizedString("Please enter the 6-digit verification code sent via SMS to your phone.", comment: "")
+                title = NSLocalizedString("Please enter the 6-digit verification code sent via SMS to your phone.", value: "请输入通过短信发送到你手机的 6 位验证码。", comment: "")
             }
             return try await promptCodeEntry(
                 title: title,
@@ -161,9 +161,9 @@ class SignInFlowHandler: AnyObject, SignInHandler, AnisetteServerHandler {
             let activePhone = phoneNumbers.first(where: { $0.id == activeID })
             let title: String
             if let activePhone, !activePhone.number.isEmpty {
-                title = String(format: NSLocalizedString("Please enter the 6-digit verification code sent via phone call to %@.", comment: ""), activePhone.number)
+                title = String(format: NSLocalizedString("Please enter the 6-digit verification code sent via phone call to %@.", value: "请输入通过电话发送到 %@ 的 6 位验证码。", comment: ""), activePhone.number)
             } else {
-                title = NSLocalizedString("Please enter the 6-digit verification code sent via phone call.", comment: "")
+                title = NSLocalizedString("Please enter the 6-digit verification code sent via phone call.", value: "请输入通过电话语音告知的 6 位验证码。", comment: "")
             }
             return try await promptCodeEntry(
                 title: title,
@@ -179,12 +179,12 @@ class SignInFlowHandler: AnyObject, SignInHandler, AnisetteServerHandler {
     private func showErrorRetryAlert(message: String) async throws -> Bool {
         return try await withCheckedThrowingContinuation { continuation in
             let alert = UIAlertController(
-                title: NSLocalizedString("Verification Failed", comment: ""),
+                title: NSLocalizedString("Verification Failed", value: "验证失败", comment: ""),
                 message: message,
                 preferredStyle: .alert
             )
             
-            alert.addAction(UIAlertAction(title: NSLocalizedString("Retry", comment: ""), style: .default) { _ in
+            alert.addAction(UIAlertAction(title: NSLocalizedString("Retry", value: "重试", comment: ""), style: .default) { _ in
                 continuation.resume(returning: true)
             })
 
@@ -208,26 +208,26 @@ class SignInFlowHandler: AnyObject, SignInHandler, AnisetteServerHandler {
             let displayMessage = """
                 \(baseMessage)
 
-                \(NSLocalizedString("Warning: Repeatedly skipping this without completing required verification or terms may lead to your account being restricted by Apple over time.", comment: ""))
+                \(NSLocalizedString("Warning: Repeatedly skipping this without completing required verification or terms may lead to your account being restricted by Apple over time.", value: "警告：反复跳过而不完成所需的验证或条款，可能会导致你的账户逐渐被 Apple 限制。", comment: ""))
                 """
 
             let alert = UIAlertController(
-                title: NSLocalizedString("Account Repair Required", comment: ""),
+                title: NSLocalizedString("Account Repair Required", value: "需要修复账户", comment: ""),
                 message: displayMessage,
                 preferredStyle: .alert
             )
 
-            alert.addAction(UIAlertAction(title: NSLocalizedString("Open Developer Account", comment: ""), style: .default) { [weak self] _ in
+            alert.addAction(UIAlertAction(title: NSLocalizedString("Open Developer Account", value: "打开开发者账户", comment: ""), style: .default) { [weak self] _ in
                 self?.activePresenter?.openWebURL(url)
                 continuation.resume(returning: .cancel)
             })
 
-            alert.addAction(UIAlertAction(title: NSLocalizedString("Open Apple Account", comment: ""), style: .default) { [weak self] _ in
+            alert.addAction(UIAlertAction(title: NSLocalizedString("Open Apple Account", value: "打开 Apple 账户", comment: ""), style: .default) { [weak self] _ in
                 self?.activePresenter?.openWebURL(appleAccountURL)
                 continuation.resume(returning: .cancel)
             })
 
-            alert.addAction(UIAlertAction(title: NSLocalizedString("Skip & Continue", comment: ""), style: .default) { _ in
+            alert.addAction(UIAlertAction(title: NSLocalizedString("Skip & Continue", value: "跳过并继续", comment: ""), style: .default) { _ in
                 continuation.resume(returning: .proceed)
             })
 
@@ -260,7 +260,7 @@ class SignInFlowHandler: AnyObject, SignInHandler, AnisetteServerHandler {
                 }
             }
             
-            let submitAction = UIAlertAction(title: NSLocalizedString("Continue", comment: ""), style: .default) { _ in
+            let submitAction = UIAlertAction(title: NSLocalizedString("Continue", value: "继续", comment: ""), style: .default) { _ in
                 if let observer = observer {
                     NotificationCenter.default.removeObserver(observer)
                 }
@@ -272,7 +272,7 @@ class SignInFlowHandler: AnyObject, SignInHandler, AnisetteServerHandler {
             alertController.addAction(submitAction)
 
             if isTrustedDevice {
-                let otherMethodsAction = UIAlertAction(title: NSLocalizedString("Other Options…", comment: ""), style: .default) { [weak self] _ in
+                let otherMethodsAction = UIAlertAction(title: NSLocalizedString("Other Options…", value: "其他选项…", comment: ""), style: .default) { [weak self] _ in
                     if let observer = observer {
                         NotificationCenter.default.removeObserver(observer)
                     }
@@ -285,8 +285,8 @@ class SignInFlowHandler: AnyObject, SignInHandler, AnisetteServerHandler {
                 alertController.addAction(otherMethodsAction)
             } else if let mode = currentDeliveryMode {
                 let resendTitle = (mode == .sms)
-                    ? NSLocalizedString("Resend SMS", comment: "")
-                    : NSLocalizedString("Call Again", comment: "")
+                    ? NSLocalizedString("Resend SMS", value: "重新发送短信", comment: "")
+                    : NSLocalizedString("Call Again", value: "重新拨打", comment: "")
                 let resendAction = UIAlertAction(title: resendTitle, style: .default) { _ in
                     if let observer = observer {
                         NotificationCenter.default.removeObserver(observer)
@@ -300,7 +300,7 @@ class SignInFlowHandler: AnyObject, SignInHandler, AnisetteServerHandler {
                 }
                 alertController.addAction(resendAction)
 
-                let otherMethodsAction = UIAlertAction(title: NSLocalizedString("Other Options…", comment: ""), style: .default) { [weak self] _ in
+                let otherMethodsAction = UIAlertAction(title: NSLocalizedString("Other Options…", value: "其他选项…", comment: ""), style: .default) { [weak self] _ in
                     if let observer = observer {
                         NotificationCenter.default.removeObserver(observer)
                     }
@@ -313,7 +313,7 @@ class SignInFlowHandler: AnyObject, SignInHandler, AnisetteServerHandler {
                 alertController.addAction(otherMethodsAction)
 
                 if phoneNumbers.count > 1 {
-                    let changeNumberAction = UIAlertAction(title: NSLocalizedString("Choose Different Number", comment: ""), style: .default) { [weak self] _ in
+                    let changeNumberAction = UIAlertAction(title: NSLocalizedString("Choose Different Number", value: "选择其他号码", comment: ""), style: .default) { [weak self] _ in
                         if let observer = observer {
                             NotificationCenter.default.removeObserver(observer)
                         }
@@ -345,15 +345,15 @@ class SignInFlowHandler: AnyObject, SignInHandler, AnisetteServerHandler {
                                           continuation: CheckedContinuation<TwoFactorResponse, Error>)
     {
         let alert = UIAlertController(
-            title: NSLocalizedString("Verification Method", comment: ""),
-            message: NSLocalizedString("How would you like to receive your verification code?", comment: ""),
+            title: NSLocalizedString("Verification Method", value: "验证方式", comment: ""),
+            message: NSLocalizedString("How would you like to receive your verification code?", value: "你希望如何接收验证码？", comment: ""),
             preferredStyle: .alert
         )
 
         let isAppleDefault = (preferredMode == .trustedDevice)
         let trustedDeviceTitle = isAppleDefault
-            ? NSLocalizedString("Apple Devices (Recommended)", comment: "")
-            : NSLocalizedString("Apple Devices", comment: "")
+            ? NSLocalizedString("Apple Devices (Recommended)", value: "Apple 设备（推荐）", comment: "")
+            : NSLocalizedString("Apple Devices", value: "Apple 设备", comment: "")
         let trustedDeviceAction = UIAlertAction(title: trustedDeviceTitle, style: .default) { _ in
             continuation.resume(returning: .requestTrustedDevice)
         }
@@ -361,8 +361,8 @@ class SignInFlowHandler: AnyObject, SignInHandler, AnisetteServerHandler {
 
         let isSMSDefault = (preferredMode == .sms)
         let smsTitle = isSMSDefault
-            ? NSLocalizedString("Text Message (SMS) (Recommended)", comment: "")
-            : NSLocalizedString("Text Message (SMS)", comment: "")
+            ? NSLocalizedString("Text Message (SMS) (Recommended)", value: "短信 (SMS)（推荐）", comment: "")
+            : NSLocalizedString("Text Message (SMS)", value: "短信（SMS）", comment: "")
         let smsAction = UIAlertAction(title: smsTitle, style: .default) { [weak self] _ in
             guard let self = self else {
                 continuation.resume(returning: .cancel)
@@ -379,8 +379,8 @@ class SignInFlowHandler: AnyObject, SignInHandler, AnisetteServerHandler {
 
         let isVoiceDefault = (preferredMode == .voice)
         let voiceTitle = isVoiceDefault
-            ? NSLocalizedString("Phone Call (Recommended)", comment: "")
-            : NSLocalizedString("Phone Call", comment: "")
+            ? NSLocalizedString("Phone Call (Recommended)", value: "电话呼叫（推荐）", comment: "")
+            : NSLocalizedString("Phone Call", value: "电话", comment: "")
         let voiceAction = UIAlertAction(title: voiceTitle, style: .default) { [weak self] _ in
             guard let self = self else {
                 continuation.resume(returning: .cancel)
@@ -418,8 +418,8 @@ class SignInFlowHandler: AnyObject, SignInHandler, AnisetteServerHandler {
                                                  continuation: CheckedContinuation<TwoFactorResponse, Error>)
     {
         let alert = UIAlertController(
-            title: NSLocalizedString("Select Phone Number", comment: ""),
-            message: NSLocalizedString("Choose a phone number to receive your verification code:", comment: ""),
+            title: NSLocalizedString("Select Phone Number", value: "选择电话号码", comment: ""),
+            message: NSLocalizedString("Choose a phone number to receive your verification code:", value: "选择一个接收验证码的电话号码：", comment: ""),
             preferredStyle: .alert
         )
 
@@ -452,22 +452,22 @@ class SignInFlowHandler: AnyObject, SignInHandler, AnisetteServerHandler {
 
         return try await withCheckedThrowingContinuation { continuation in
             let alertController = UIAlertController(
-                title: NSLocalizedString("Revoke Certificates", comment: ""),
-                message: NSLocalizedString("Select iOS Development certificate(s) to revoke:", comment: ""),
+                title: NSLocalizedString("Revoke Certificates", value: "吊销证书", comment: ""),
+                message: NSLocalizedString("Select iOS Development certificate(s) to revoke:", value: "选择要撤销的 iOS Development 证书：", comment: ""),
                 preferredStyle: .alert
             )
             
             let revokeVC = RevokeCertificatesAlertViewController(certificates: certificates, teamType: teamType)
             alertController.setValue(revokeVC, forKey: "contentViewController")
             
-            let cancelAction = UIAlertAction(title: NSLocalizedString("Cancel", comment: ""), style: .cancel) { _ in
+            let cancelAction = UIAlertAction(title: NSLocalizedString("Cancel", value: "取消", comment: ""), style: .cancel) { _ in
                 if teamType == .free {
                     let warningAlert = UIAlertController(
-                        title: NSLocalizedString("Warning", comment: ""),
-                        message: NSLocalizedString("SideStore cannot manage the existing certificate without owning its private key. The apps signed with the existing certificate will expire soon unless they are resigned and renewed explicitly by SideStore.", comment: ""),
+                        title: NSLocalizedString("Warning", value: "警告", comment: ""),
+                        message: NSLocalizedString("SideStore cannot manage the existing certificate without owning its private key. The apps signed with the existing certificate will expire soon unless they are resigned and renewed explicitly by SideStore.", value: "SideStore 不持有现有证书的私钥，因此无法管理该证书。除非由 SideStore 显式重新签名并续期，否则使用现有证书签名的应用很快就会过期。", comment: ""),
                         preferredStyle: .alert
                     )
-                    warningAlert.addAction(UIAlertAction(title: NSLocalizedString("OK", comment: ""), style: .default) { _ in
+                    warningAlert.addAction(UIAlertAction(title: NSLocalizedString("OK", value: "好", comment: ""), style: .default) { _ in
                         warningAlert.dismiss(animated: true) {
                             continuation.resume(returning: .keepExisting)
                         }
@@ -482,9 +482,9 @@ class SignInFlowHandler: AnyObject, SignInHandler, AnisetteServerHandler {
             let initialCount = revokeVC.getSelectedCertificates().count
             let initialTitle: String
             if isPaid {
-                initialTitle = (initialCount == 0) ? "Continue Without Revoking" : "Revoke Selected (\(initialCount))"
+                initialTitle = (initialCount == 0) ? "不撤销，继续" : "Revoke Selected (\(initialCount))"
             } else {
-                initialTitle = "Revoke"
+                initialTitle = "撤销"
             }
             let actionStyle: UIAlertAction.Style = (isPaid && initialCount == 0) ? .default : .destructive
             let revokeAction = UIAlertAction(title: initialTitle, style: actionStyle) { _ in
@@ -498,7 +498,7 @@ class SignInFlowHandler: AnyObject, SignInHandler, AnisetteServerHandler {
                 revokeAction.isEnabled = true
                 revokeVC.onSelectionChanged = { selected in
                     if selected.isEmpty {
-                        revokeAction.setValue(NSLocalizedString("Continue Without Revoking", comment: ""), forKey: "title")
+                        revokeAction.setValue(NSLocalizedString("Continue Without Revoking", value: "不撤销，继续", comment: ""), forKey: "title")
                         revokeAction.setValue(nil, forKey: "titleTextColor")
                     } else {
                         revokeAction.setValue("Revoke Selected (\(selected.count))", forKey: "title")
@@ -554,9 +554,9 @@ class SignInFlowHandler: AnyObject, SignInHandler, AnisetteServerHandler {
     func resolveDeviceRegistrationErrors(_ error: Error) async -> ProvisioningErrorDecision {
         let title: String
         if error is OperationError {
-            title = NSLocalizedString("Device Registration Error", comment: "")
+            title = NSLocalizedString("Device Registration Error", value: "设备注册错误", comment: "")
         } else {
-            title = NSLocalizedString("Developer Portal Error", comment: "")
+            title = NSLocalizedString("Developer Portal Error", value: "开发者门户错误", comment: "")
         }
 
         return await withCheckedContinuation { continuation in
@@ -567,12 +567,12 @@ class SignInFlowHandler: AnyObject, SignInHandler, AnisetteServerHandler {
             )
             
             if self.showsDoItLater {
-                let retryAction = UIAlertAction(title: NSLocalizedString("Retry", comment: ""), style: .default) { _ in
+                let retryAction = UIAlertAction(title: NSLocalizedString("Retry", value: "重试", comment: ""), style: .default) { _ in
                     alertController.dismiss(animated: true) {
                         continuation.resume(returning: .retry)
                     }
                 }
-                let laterAction = UIAlertAction(title: NSLocalizedString("Do It Later", comment: ""), style: .cancel) { _ in
+                let laterAction = UIAlertAction(title: NSLocalizedString("Do It Later", value: "稍后再说", comment: ""), style: .cancel) { _ in
                     alertController.dismiss(animated: true) {
                         continuation.resume(returning: .cancel)
                     }
@@ -580,19 +580,19 @@ class SignInFlowHandler: AnyObject, SignInHandler, AnisetteServerHandler {
                 alertController.addAction(retryAction)
                 alertController.addAction(laterAction)
             } else {
-                let cancelAction = UIAlertAction(title: NSLocalizedString("Cancel", comment: ""), style: .cancel) { _ in
+                let cancelAction = UIAlertAction(title: NSLocalizedString("Cancel", value: "取消", comment: ""), style: .cancel) { _ in
                     alertController.dismiss(animated: true) {
                         continuation.resume(returning: .cancel)
                     }
                 }
                 
-                let skipAction = UIAlertAction(title: NSLocalizedString("Skip", comment: ""), style: .default) { _ in
+                let skipAction = UIAlertAction(title: NSLocalizedString("Skip", value: "跳过", comment: ""), style: .default) { _ in
                     alertController.dismiss(animated: true) {
                         continuation.resume(returning: .skip)
                     }
                 }
                 
-                let retryAction = UIAlertAction(title: NSLocalizedString("Retry", comment: ""), style: .default) { _ in
+                let retryAction = UIAlertAction(title: NSLocalizedString("Retry", value: "重试", comment: ""), style: .default) { _ in
                     alertController.dismiss(animated: true) {
                         continuation.resume(returning: .retry)
                     }
@@ -611,18 +611,18 @@ class SignInFlowHandler: AnyObject, SignInHandler, AnisetteServerHandler {
     func resolveProvisioningError(_ error: Error) async -> ProvisioningErrorDecision {
         return await withCheckedContinuation { continuation in
             let alertController = UIAlertController(
-                title: NSLocalizedString("Developer Portal Error", comment: ""),
+                title: NSLocalizedString("Developer Portal Error", value: "开发者门户错误", comment: ""),
                 message: error.localizedDescription,
                 preferredStyle: .alert
             )
             
             if self.showsDoItLater {
-                let retryAction = UIAlertAction(title: NSLocalizedString("Retry", comment: ""), style: .default) { _ in
+                let retryAction = UIAlertAction(title: NSLocalizedString("Retry", value: "重试", comment: ""), style: .default) { _ in
                     alertController.dismiss(animated: true) {
                         continuation.resume(returning: .retry)
                     }
                 }
-                let laterAction = UIAlertAction(title: NSLocalizedString("Do It Later", comment: ""), style: .cancel) { _ in
+                let laterAction = UIAlertAction(title: NSLocalizedString("Do It Later", value: "稍后再说", comment: ""), style: .cancel) { _ in
                     alertController.dismiss(animated: true) {
                         continuation.resume(returning: .cancel)
                     }
@@ -630,19 +630,19 @@ class SignInFlowHandler: AnyObject, SignInHandler, AnisetteServerHandler {
                 alertController.addAction(retryAction)
                 alertController.addAction(laterAction)
             } else {
-                let cancelAction = UIAlertAction(title: NSLocalizedString("Cancel", comment: ""), style: .cancel) { _ in
+                let cancelAction = UIAlertAction(title: NSLocalizedString("Cancel", value: "取消", comment: ""), style: .cancel) { _ in
                     alertController.dismiss(animated: true) {
                         continuation.resume(returning: .cancel)
                     }
                 }
                 
-                let skipAction = UIAlertAction(title: NSLocalizedString("Skip", comment: ""), style: .default) { _ in
+                let skipAction = UIAlertAction(title: NSLocalizedString("Skip", value: "跳过", comment: ""), style: .default) { _ in
                     alertController.dismiss(animated: true) {
                         continuation.resume(returning: .skip)
                     }
                 }
                 
-                let retryAction = UIAlertAction(title: NSLocalizedString("Retry", comment: ""), style: .default) { _ in
+                let retryAction = UIAlertAction(title: NSLocalizedString("Retry", value: "重试", comment: ""), style: .default) { _ in
                     alertController.dismiss(animated: true) {
                         continuation.resume(returning: .retry)
                     }
@@ -661,11 +661,11 @@ class SignInFlowHandler: AnyObject, SignInHandler, AnisetteServerHandler {
     func showCertificateSkipAcknowledgment() async {
         await withCheckedContinuation { continuation in
             let alertController = UIAlertController(
-                title: NSLocalizedString("Certificate Setup Skipped", comment: ""),
-                message: NSLocalizedString("Active signing certificate is not present and wasn't fetched/setup properly. You can complete the pending actions later or go into Settings -> Certificate Management and setup certificates manually.", comment: ""),
+                title: NSLocalizedString("Certificate Setup Skipped", value: "已跳过证书设置", comment: ""),
+                message: NSLocalizedString("Active signing certificate is not present and wasn't fetched/setup properly. You can complete the pending actions later or go into Settings -> Certificate Management and setup certificates manually.", value: "当前签名证书不存在，且未正确获取或设置。你可以稍后完成待处理操作，或前往「设置」→「证书管理」手动设置证书。", comment: ""),
                 preferredStyle: .alert
             )
-            alertController.addAction(UIAlertAction(title: NSLocalizedString("OK", comment: ""), style: .default) { _ in
+            alertController.addAction(UIAlertAction(title: NSLocalizedString("OK", value: "好", comment: ""), style: .default) { _ in
                 alertController.dismiss(animated: true) {
                     continuation.resume()
                 }
@@ -678,11 +678,11 @@ class SignInFlowHandler: AnyObject, SignInHandler, AnisetteServerHandler {
     func showDeviceRegistrationSkipAcknowledgment() async {
         await withCheckedContinuation { continuation in
             let alertController = UIAlertController(
-                title: NSLocalizedString("Device Registration Skipped", comment: ""),
-                message: NSLocalizedString("Your device is not yet registered under this developer team. Apps cannot be installed or refreshed until registration is completed. You can complete this later in Settings.", comment: ""),
+                title: NSLocalizedString("Device Registration Skipped", value: "已跳过设备注册", comment: ""),
+                message: NSLocalizedString("Your device is not yet registered under this developer team. Apps cannot be installed or refreshed until registration is completed. You can complete this later in Settings.", value: "你的设备尚未在此开发者团队下注册。注册完成前无法安装或刷新应用。你可以稍后在“设置”中完成注册。", comment: ""),
                 preferredStyle: .alert
             )
-            alertController.addAction(UIAlertAction(title: NSLocalizedString("OK", comment: ""), style: .default) { _ in
+            alertController.addAction(UIAlertAction(title: NSLocalizedString("OK", value: "好", comment: ""), style: .default) { _ in
                 alertController.dismiss(animated: true) {
                     continuation.resume()
                 }
@@ -759,10 +759,10 @@ class SignInFlowHandler: AnyObject, SignInHandler, AnisetteServerHandler {
         
         return await withCheckedContinuation { continuation in
             let alert = UIAlertController(title: "WARNING: Outdated anisette server", message: "We've detected you are using an older anisette server. Using this server has a higher likelihood of locking your account and causing other issues. Are you sure you want to continue?", preferredStyle: UIAlertController.Style.alert)
-            alert.addAction(UIAlertAction(title: "Continue", style: UIAlertAction.Style.destructive, handler: { action in
+            alert.addAction(UIAlertAction(title: "继续", style: UIAlertAction.Style.destructive, handler: { action in
                 continuation.resume(returning: true)
             }))
-            alert.addAction(UIAlertAction(title: "Cancel", style: UIAlertAction.Style.cancel, handler: { action in
+            alert.addAction(UIAlertAction(title: "取消", style: UIAlertAction.Style.cancel, handler: { action in
                 continuation.resume(returning: false)
             }))
             

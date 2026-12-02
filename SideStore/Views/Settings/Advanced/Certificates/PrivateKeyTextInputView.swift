@@ -147,7 +147,7 @@ struct PrivateKeyTextInputView: View {
             }
             #endif
             .alert("密钥已添加", isPresented: $showSuccessAlert) {
-                SwiftUI.Button("OK") {
+                SwiftUI.Button("好") {
                     onCancel()
                 }
             } message: {

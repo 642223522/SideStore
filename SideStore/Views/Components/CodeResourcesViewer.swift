@@ -43,7 +43,7 @@ struct CodeResourcesViewer: View {
     enum FilterMode: String, CaseIterable {
         case all = "All"
         case required = "Required"
-        case optional = "Optional"
+        case optional = "可选"
         case rules = "Rules"
     }
 
@@ -103,7 +103,7 @@ struct CodeResourcesViewer: View {
                                             .foregroundColor(.primary)
                                         Spacer()
                                         if rule.isOmitted {
-                                            Text("Omit")
+                                            Text("省略")
                                                 .font(.caption)
                                                 .foregroundColor(.red)
                                                 .padding(.horizontal, 6)
@@ -111,7 +111,7 @@ struct CodeResourcesViewer: View {
                                                 .background(Color.red.opacity(0.1))
                                                 .cornerRadius(6)
                                         } else {
-                                            Text("Seal")
+                                            Text("封印")
                                                 .font(.caption)
                                                 .foregroundColor(.green)
                                                 .padding(.horizontal, 6)
@@ -154,7 +154,7 @@ struct CodeResourcesViewer: View {
                                                     .foregroundColor(.primary)
                                                 Spacer()
                                                 if entry.isOptional {
-                                                    Text("Optional")
+                                                    Text("可选")
                                                         .font(.caption2)
                                                         .foregroundColor(.orange)
                                                         .padding(.horizontal, 5)

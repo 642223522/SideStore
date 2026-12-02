@@ -53,7 +53,7 @@ struct CertificatesListView: View {
                                 SwiftUI.Button(role: .destructive) {
                                     onRevoke(cert)
                                 } label: {
-                                    Label("Revoke", systemImage: "xmark.circle")
+                                    Label("撤销", systemImage: "xmark.circle")
                                 }
                             }
                             if viewModel.isCertificateLocallyCached(cert) {
@@ -69,14 +69,14 @@ struct CertificatesListView: View {
                                 SwiftUI.Button {
                                     viewModel.deactivateActiveCertificate()
                                 } label: {
-                                    Label("Deactivate", systemImage: "xmark.seal")
+                                    Label("停用", systemImage: "xmark.seal")
                                 }
                                 .tint(.gray)
                             } else {
                                 SwiftUI.Button {
                                     viewModel.makeCertificateActive(cert)
                                 } label: {
-                                    Label("Activate", systemImage: "checkmark.seal")
+                                    Label("激活", systemImage: "checkmark.seal")
                                 }
                                 .tint(.green)
                             }
@@ -104,7 +104,7 @@ private struct CertGroupHeaderView: View {
     #endif
     
     private var headerTitle: String {
-        if group.name == "Certificates" {
+        if group.name == "证书" {
             let localCount = viewModel.certificates.count
             if viewModel.hasFetchedRemote {
                 let remoteCount = viewModel.remoteSerials.count

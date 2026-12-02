@@ -154,7 +154,7 @@ public struct InfoPlistCustomizationCoreView: View {
             var entries: [RawPlistEntry] = []
             for (key, val) in target.initialPlist where !standardKeys.contains(key) {
                 if let boolVal = val as? Bool {
-                    entries.append(RawPlistEntry(key: key, value: boolVal ? "YES" : "NO", type: .boolean))
+                    entries.append(RawPlistEntry(key: key, value: boolVal ? "是" : "否", type: .boolean))
                 } else if let numVal = val as? NSNumber {
                     entries.append(RawPlistEntry(key: key, value: numVal.stringValue, type: .number))
                 } else if let strVal = val as? String {
@@ -279,7 +279,7 @@ public struct InfoPlistCustomizationCoreView: View {
                 leading: SwiftUI.Button("取消") {
                     onCancel()
                 },
-                trailing: SwiftUI.Button("Proceed") {
+                trailing: SwiftUI.Button("继续") {
                     handleProceed()
                 }
                 .font(.system(size: 16, weight: .bold))
@@ -626,7 +626,7 @@ public struct InfoPlistCustomizationCoreView: View {
             VStack(spacing: 0) {
                 HStack(spacing: 0) {
                     VStack(alignment: .leading, spacing: 4) {
-                        Text("Version")
+                        Text("版本")
                             .font(.caption)
                             .foregroundColor(.secondary)
                         TextField("1.0.0", text: $versionString)
@@ -642,7 +642,7 @@ public struct InfoPlistCustomizationCoreView: View {
                     Divider().frame(height: 38)
 
                     VStack(alignment: .leading, spacing: 4) {
-                        Text("Build")
+                        Text("构建号")
                             .font(.caption)
                             .foregroundColor(.secondary)
                         TextField("1", text: $buildNumber)
@@ -766,7 +766,7 @@ public struct InfoPlistCustomizationCoreView: View {
                         SwiftUI.Button(action: { isShowingAddKeySheet = true }) {
                             HStack(spacing: 4) {
                                 Image(systemName: "plus")
-                                Text("Add")
+                                Text("添加")
                             }
                             .font(.system(size: 14, weight: .semibold))
                             .foregroundColor(.blue)
@@ -841,15 +841,15 @@ public struct InfoPlistCustomizationCoreView: View {
             if let targetIdx = rawEntries.firstIndex(where: { $0.key == item.key }) {
                 if item.type == .boolean {
                     Picker("", selection: Binding(
-                        get: { rawEntries[targetIdx].value == "YES" },
-                        set: { rawEntries[targetIdx].value = $0 ? "YES" : "NO" }
+                        get: { rawEntries[targetIdx].value == "是" },
+                        set: { rawEntries[targetIdx].value = $0 ? "是" : "否" }
                     )) {
-                        Text("YES").tag(true)
-                        Text("NO").tag(false)
+                        Text("是").tag(true)
+                        Text("否").tag(false)
                     }
                     .pickerStyle(.segmented)
                 } else {
-                    TextField("Value", text: $rawEntries[targetIdx].value)
+                    TextField("值", text: $rawEntries[targetIdx].value)
                         .font(.system(size: 13, design: .monospaced))
                         .padding(.horizontal, 10)
                         .padding(.vertical, 6)
@@ -878,7 +878,7 @@ public struct InfoPlistCustomizationCoreView: View {
             .buttonStyle(.plain)
 
             SwiftUI.Button(action: handleProceed) {
-                Text("Proceed")
+                Text("继续")
                     .font(.system(size: 16, weight: .semibold))
                     .frame(maxWidth: .infinity)
                     .padding(.vertical, 12)
@@ -897,7 +897,7 @@ public struct InfoPlistCustomizationCoreView: View {
         NavigationView {
             Form {
                 Section(header: Text("键名")) {
-                    TextField("e.g. CFBundleURLTypes", text: $newKeyName)
+                    TextField("例如 CFBundleURLTypes", text: $newKeyName)
                         .autocapitalization(.none)
                 }
 
@@ -910,15 +910,15 @@ public struct InfoPlistCustomizationCoreView: View {
                     .pickerStyle(.segmented)
                 }
 
-                Section(header: Text("Value")) {
+                Section(header: Text("值")) {
                     if newKeyType == .boolean {
                         Picker("布尔值", selection: $newKeyValue) {
-                            Text("YES").tag("YES")
-                            Text("NO").tag("NO")
+                            Text("是").tag("是")
+                            Text("否").tag("否")
                         }
                         .pickerStyle(.segmented)
                     } else {
-                        TextField("Value", text: $newKeyValue)
+                        TextField("值", text: $newKeyValue)
                             .autocapitalization(.none)
                     }
                 }
@@ -930,11 +930,11 @@ public struct InfoPlistCustomizationCoreView: View {
                     newKeyValue = ""
                     isShowingAddKeySheet = false
                 },
-                trailing: SwiftUI.Button("Add") {
+                trailing: SwiftUI.Button("添加") {
                     let trimmed = newKeyName.trimmingCharacters(in: .whitespacesAndNewlines)
                     guard !trimmed.isEmpty else { return }
                     rawEntries.removeAll { $0.key == trimmed }
-                    let finalVal = newKeyType == .boolean && newKeyValue.isEmpty ? "YES" : newKeyValue
+                    let finalVal = newKeyType == .boolean && newKeyValue.isEmpty ? "是" : newKeyValue
                     rawEntries.append(RawPlistEntry(key: trimmed, value: finalVal, type: newKeyType))
                     newKeyName = ""
                     newKeyValue = ""
@@ -1010,7 +1010,7 @@ public struct InfoPlistCustomizationCoreView: View {
             guard !key.isEmpty else { continue }
             switch entry.type {
             case .boolean:
-                updated[key] = (entry.value.uppercased() == "YES" || entry.value == "1" || entry.value.lowercased() == "true")
+                updated[key] = (entry.value.uppercased() == "是" || entry.value == "1" || entry.value.lowercased() == "true")
             case .number:
                 if let intVal = Int(entry.value) {
                     updated[key] = intVal

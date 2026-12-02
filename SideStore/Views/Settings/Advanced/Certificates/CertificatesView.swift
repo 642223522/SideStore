@@ -82,7 +82,7 @@ struct CertificatesView: View {
                     }
                 }
             }
-            .navigationTitle("Certificates")
+            .navigationTitle("证书")
             .toolbar {
                 ToolbarItemGroup(placement: .navigationBarTrailing) {
                     SwiftUI.Button {
@@ -117,7 +117,7 @@ struct CertificatesView: View {
             if viewModel.isLoading { LoadingOverlay() }
         }
         .alert("错误", isPresented: $viewModel.showErrorAlert) {
-            SwiftUI.Button("OK", role: .cancel) { viewModel.errorMessage = nil }
+            SwiftUI.Button("好", role: .cancel) { viewModel.errorMessage = nil }
         } message: {
             Text(viewModel.errorMessage ?? "发生未知错误。")
         }
@@ -129,7 +129,7 @@ struct CertificatesView: View {
             )
         }
         .alert("停用证书", isPresented: $showDeactivateConfirmation) {
-            SwiftUI.Button("Deactivate", role: .destructive) { viewModel.deactivateActiveCertificate() }
+            SwiftUI.Button("停用", role: .destructive) { viewModel.deactivateActiveCertificate() }
             SwiftUI.Button("取消", role: .cancel) {}
         } message: {
             Text("确定要在本地停用当前签名证书吗？")
@@ -143,14 +143,14 @@ struct CertificatesView: View {
             Text("确定要在本地删除此证书吗？这会将它从本地缓存中移除。")
         }
         .alert("导入证书密码", isPresented: $viewModel.showPasswordPromptForImport) {
-            SecureField("Password", text: $viewModel.importPasswordInput)
-            SwiftUI.Button("Import") { viewModel.submitImportPassword() }
+            SecureField("密码", text: $viewModel.importPasswordInput)
+            SwiftUI.Button("导入") { viewModel.submitImportPassword() }
             SwiftUI.Button("取消", role: .cancel) { viewModel.cancelImport() }
         } message: {
             Text("输入密码以解密导入的证书文件。\n\n文件：\(viewModel.currentImportFilename)")
         }
-        .alert("Success", isPresented: $viewModel.showAlert) {
-            SwiftUI.Button("OK", role: .cancel) { viewModel.alertMessage = nil }
+        .alert("成功", isPresented: $viewModel.showAlert) {
+            SwiftUI.Button("好", role: .cancel) { viewModel.alertMessage = nil }
         } message: {
             Text(viewModel.alertMessage ?? "")
         }
@@ -161,9 +161,9 @@ struct CertificatesView: View {
                         viewModel.showFailuresAlert = true
                     }
                 }
-                SwiftUI.Button("OK", role: .cancel) {}
+                SwiftUI.Button("好", role: .cancel) {}
             } else {
-                SwiftUI.Button("OK", role: .cancel) {}
+                SwiftUI.Button("好", role: .cancel) {}
             }
         } message: {
             Text(viewModel.importSummaryMessage)
@@ -191,8 +191,8 @@ struct CertificatesView: View {
             }
         }
         .alert("导出证书密码", isPresented: $showExportPasswordPrompt) {
-            SecureField("Password", text: $exportPasswordInput)
-            SwiftUI.Button("Export") {
+            SecureField("密码", text: $exportPasswordInput)
+            SwiftUI.Button("导出") {
                 if let cert = certificateToExport, let signable = viewModel.getSignableCertificate(for: cert.serialNumber) {
                     CertificateExporter.shareP12(signable, password: exportPasswordInput, onShare: { viewModel.shareURL = $0 }) { viewModel.errorMessage = $0 }
                 }
@@ -300,15 +300,15 @@ struct CertificatesView: View {
         let contentVC = RevokeAlertViewController()
         
         let alertController = UIAlertController(
-            title: NSLocalizedString("Revoke Certificate", comment: ""),
-            message: NSLocalizedString("Are you sure you want to revoke this certificate? This will permanently delete the certificate on Apple's servers.", comment: ""),
+            title: NSLocalizedString("Revoke Certificate", value: "撤销证书", comment: ""),
+            message: NSLocalizedString("Are you sure you want to revoke this certificate? This will permanently delete the certificate on Apple's servers.", value: "确定要撤销此证书吗？这将永久删除 Apple 服务器上的该证书。", comment: ""),
             preferredStyle: .alert
         )
         
         alertController.setValue(contentVC, forKey: "contentViewController")
         
-        let cancelAction = UIAlertAction(title: NSLocalizedString("Cancel", comment: ""), style: .cancel, handler: nil)
-        let revokeAction = UIAlertAction(title: NSLocalizedString("Revoke", comment: ""), style: .destructive) { _ in
+        let cancelAction = UIAlertAction(title: NSLocalizedString("Cancel", value: "取消", comment: ""), style: .cancel, handler: nil)
+        let revokeAction = UIAlertAction(title: NSLocalizedString("Revoke", value: "撤销", comment: ""), style: .destructive) { _ in
             let keepLocal = contentVC.isKeepLocalChecked
             viewModel.revokeCertificate(cert, keepLocal: keepLocal, presentingViewController: presentingViewController)
         }
@@ -419,7 +419,7 @@ private struct CreateCertificateSheetView: View {
                     }
                 }
                 ToolbarItem(placement: .confirmationAction) {
-                    SwiftUI.Button("Create") {
+                    SwiftUI.Button("创建") {
                         let name = machineName.trimmingCharacters(in: .whitespacesAndNewlines)
                         guard !name.isEmpty else { return }
                         isPresented = false

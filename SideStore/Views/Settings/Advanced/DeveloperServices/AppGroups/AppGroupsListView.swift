@@ -129,7 +129,7 @@ struct AppGroupsListView: View {
         #else
         .listStyle(GroupedListStyle())
         #endif
-        .navigationTitle("App Groups")
+        .navigationTitle("App 群组")
         .toolbar {
             ToolbarItem(placement: .navigationBarTrailing) {
                 SwiftUI.Button {
@@ -159,7 +159,7 @@ struct AppGroupsListView: View {
                     leading: SwiftUI.Button("取消") {
                         showCreateSheet = false
                     },
-                    trailing: SwiftUI.Button("Create") {
+                    trailing: SwiftUI.Button("创建") {
                         let name = newGroupName.trimmingCharacters(in: .whitespacesAndNewlines)
                         let groupID = newGroupIdentifier.trimmingCharacters(in: .whitespacesAndNewlines)
                         guard !name.isEmpty, !groupID.isEmpty else { return }
@@ -184,7 +184,7 @@ struct AppGroupsListView: View {
                         TextField("Description", text: $editGroupName)
                     }
 
-                    Section(header: Text("Identifier")) {
+                    Section(header: Text("标识符")) {
                         Text(group.groupIdentifier)
                             .foregroundColor(.secondary)
                     }
@@ -208,7 +208,7 @@ struct AppGroupsListView: View {
                     leading: SwiftUI.Button("取消") {
                         groupToEdit = nil
                     },
-                    trailing: SwiftUI.Button("Save") {
+                    trailing: SwiftUI.Button("保存") {
                         let trimmed = editGroupName.trimmingCharacters(in: .whitespacesAndNewlines)
                         guard !trimmed.isEmpty else { return }
                         Task {

@@ -166,16 +166,16 @@ public extension NSError
             let keyName: String
             switch key
             {
-            case NSDebugDescriptionErrorKey: keyName = NSLocalizedString("Debug Description", comment: "")
-            case NSLocalizedDescriptionKey: keyName = NSLocalizedString("Error Description", comment: "")
-            case NSLocalizedFailureErrorKey: keyName = NSLocalizedString("Failure", comment: "")
-            case NSLocalizedFailureReasonErrorKey: keyName = NSLocalizedString("Failure Reason", comment: "")
-            case NSLocalizedRecoverySuggestionErrorKey: keyName = NSLocalizedString("Recovery Suggestion", comment: "")
-            case ALTLocalizedTitleErrorKey: keyName = NSLocalizedString("Title", comment: "")
-            case _ where key == ALTSourceFileErrorKey as String: keyName = NSLocalizedString("Source File", comment: "")
-            case _ where key == ALTSourceLineErrorKey as String: keyName = NSLocalizedString("Source Line", comment: "")
-            case NSUnderlyingErrorKey: keyName = NSLocalizedString("Underlying Error", comment: "")
-            case NSMultipleUnderlyingErrorsKey: keyName = NSLocalizedString("Underlying Errors", comment: "")
+            case NSDebugDescriptionErrorKey: keyName = NSLocalizedString("Debug Description", value: "调试描述", comment: "")
+            case NSLocalizedDescriptionKey: keyName = NSLocalizedString("Error Description", value: "错误描述", comment: "")
+            case NSLocalizedFailureErrorKey: keyName = NSLocalizedString("Failure", value: "失败", comment: "")
+            case NSLocalizedFailureReasonErrorKey: keyName = NSLocalizedString("Failure Reason", value: "失败原因", comment: "")
+            case NSLocalizedRecoverySuggestionErrorKey: keyName = NSLocalizedString("Recovery Suggestion", value: "恢复建议", comment: "")
+            case ALTLocalizedTitleErrorKey: keyName = NSLocalizedString("Title", value: "标题", comment: "")
+            case _ where key == ALTSourceFileErrorKey as String: keyName = NSLocalizedString("Source File", value: "源文件", comment: "")
+            case _ where key == ALTSourceLineErrorKey as String: keyName = NSLocalizedString("Source Line", value: "源代码行", comment: "")
+            case NSUnderlyingErrorKey: keyName = NSLocalizedString("Underlying Error", value: "底层错误", comment: "")
+            case NSMultipleUnderlyingErrorsKey: keyName = NSLocalizedString("Underlying Errors", value: "底层错误", comment: "")
             default: keyName = key
             }
 
@@ -229,7 +229,7 @@ public extension NSError
                     return localizedDescription
                 }
 
-                // Otherwise, return failureReason for localizedDescription to avoid system prepending "Operation Failed" message.
+                // Otherwise, return failureReason for localizedDescription to avoid system prepending "操作失败" message.
                 // Do NOT return provider(NSLocalizedFailureReason), which might be unexpectedly nil if unrecognized error code.
                 return nsError.localizedFailureReason
 

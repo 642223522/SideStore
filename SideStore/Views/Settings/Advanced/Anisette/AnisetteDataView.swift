@@ -289,8 +289,8 @@ struct AnisetteDataView: View {
         ScrollView {
             VStack(alignment: .leading, spacing: 24) {
                 Picker("查看模式", selection: $viewModel.viewMode) {
-                    Text("Interactive").tag(0)
-                    Text("Raw JSON").tag(1)
+                    Text("交互式").tag(0)
+                    Text("原始 JSON").tag(1)
                 }
                 .pickerStyle(.segmented)
                 .padding(.horizontal, 16)
@@ -513,7 +513,7 @@ struct AnisetteDataView: View {
                                         } label: {
                                             HStack(spacing: 4) {
                                                 Image(systemName: isCopiedServer ? "checkmark" : "doc.on.doc")
-                                                Text(isCopiedServer ? "Copied" : "Copy")
+                                                Text(isCopiedServer ? "Copied" : "复制")
                                             }
                                             .font(.footnote.weight(.semibold))
                                             .foregroundColor(isCopiedServer ? .green : .accentColor)
@@ -562,7 +562,7 @@ struct AnisetteDataView: View {
                                     } label: {
                                         HStack(spacing: 4) {
                                             Image(systemName: "arrow.clockwise")
-                                            Text("Fetch")
+                                            Text("获取")
                                         }
                                         .font(.footnote.weight(.semibold))
                                         .foregroundColor(.accentColor)
@@ -655,7 +655,7 @@ struct AnisetteDataView: View {
                             .frame(height: 50)
                         }
                         .alert("恢复默认？", isPresented: $showingResetAlert) {
-                            SwiftUI.Button("Reset", role: .destructive) {
+                            SwiftUI.Button("重置", role: .destructive) {
                                 Task {
                                     await viewModel.reset()
                                 }

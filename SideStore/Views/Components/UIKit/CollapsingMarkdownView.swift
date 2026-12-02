@@ -141,7 +141,7 @@ final class CollapsingMarkdownView: UIView {
         // Disable animations for this update
         UIView.performWithoutAnimation {
             // Update the button title
-            let title = isCollapsed ? NSLocalizedString("More", comment: "") : NSLocalizedString("Less", comment: "")
+            let title = isCollapsed ? NSLocalizedString("More", value: "更多", comment: "") : NSLocalizedString("Less", value: "收起", comment: "")
             toggleButton.setTitle(title, for: .normal)
             
             // Set max lines based on collapsed state
