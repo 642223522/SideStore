@@ -166,8 +166,7 @@ final class LaunchViewController: UIViewController {
         #if !os(tvOS)
             if !UserDefaults.standard.hasCompletedOnboarding {
                 await AppManager.shared.reconcileInstalledApps()
-                AppManager.shared.updateAllSources { _ in }
-                updateKnownSources()
+                // zh-hans mod: sources removed — no source update on launch.
                 didFinishLaunching = true
                 return
             }
@@ -177,19 +176,8 @@ final class LaunchViewController: UIViewController {
         
         splashViewModel.updateStatus(NSLocalizedString("Loading apps…", value: "正在加载应用…", comment: ""))
         await AppManager.shared.reconcileInstalledApps()
-        splashViewModel.updateStatus(NSLocalizedString("Updating sources…", value: "正在更新源…", comment: ""))
-        AppManager.shared.updateAllSources { result in
-            guard case .failure(let error) = result else { return }
-            debugLog("Failed to update sources on launch. \(error.localizedDescription)")
-            
-            let errorDesc = ErrorProcessing(.fullError).getDescription(error: error as NSError)
-            debugLog("Failed to update sources on launch. \(errorDesc)")
-            
-            let toastView = ToastView(text: NSLocalizedString("Some sources were unable to load", value: "部分源无法加载", comment: ""), detailText: nil)
-            toastView.addTarget(self.destinationViewController, action: #selector(TabBarController.presentSources), for: .touchUpInside)
-            toastView.show(in: self.destinationViewController!.selectedViewController ?? self.destinationViewController!)
-        }
-        updateKnownSources()
+        // zh-hans mod: sources removed — skip the launch-time source update
+        // (and its "Some sources were unable to load" toast) entirely.
         splashViewModel.updateStatus(NSLocalizedString("Almost there…", value: "马上就好…", comment: ""))
 
         let elapsed = abs(startTime.timeIntervalSinceNow)
@@ -236,29 +224,6 @@ final class LaunchViewController: UIViewController {
         }
     }
 
-    func updateKnownSources() {
-        AppManager.shared.updateKnownSources { result in
-            switch result {
-            case .failure(let error): debugLog("[SideStore] Failed to update known sources: \(error)")
-            case .success((_, let blockedSources)):
-                DatabaseManager.shared.persistentContainer.performBackgroundTask { context in
-                    let blockedSourceIDs = Set(blockedSources.lazy.map { $0.identifier })
-                    let blockedSourceURLs = Set(blockedSources.lazy.compactMap { $0.sourceURL })
-                    let predicate = NSPredicate(format: "%K IN %@ OR %K IN %@", #keyPath(Source.identifier), blockedSourceIDs, #keyPath(Source.sourceURL), blockedSourceURLs)
-                    let sourceErrors = Source.all(satisfying: predicate, in: context).map { source in
-                        let blocked = blockedSources.first { $0.identifier == source.identifier }
-                        return SourceError.blocked(source, bundleIDs: blocked?.bundleIDs, existingSource: source)
-                    }
-                    guard !sourceErrors.isEmpty else { return }
-                    Task {
-                        for error in sourceErrors {
-                            let title = String(format: NSLocalizedString("“%@” Blocked", value: "“%@”已被拦截", comment: ""), error.$source.name)
-                            let message = [error.localizedDescription, error.recoverySuggestion].compactMap { $0 }.joined(separator: "\n\n")
-                            await self.presentAlert(title: title, message: message)
-                        }
-                    }
-                }
-            }
-        }
-    }
+    // zh-hans mod: the launch-time known/blocked-sources check was removed
+    // together with the rest of the sources feature.
 }
